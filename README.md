@@ -4,8 +4,8 @@ A reusable agent skill for building **one connected, source-grounded semantic
 knowledge graph** in Turtle, with offline HTML, SVG, Mermaid, and Markdown views.
 
 Give the agent a resource and its sources. The skill
-provides a parameterized construction prompt, evidence and modeling guidance,
-a structural validator, and Python visualization tools. Graph construction is
+provides a parameterized construction prompt, a structural validator, and
+Python visualization tools. Graph construction is
 performed by the agent; the Python scripts validate existing RDF and export it to HTML, SVG, Mermaid,
 and Markdown.
 
@@ -134,10 +134,7 @@ See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configurati
 ## What's included
 
 - [SKILL.md](SKILL.md): agent workflow and resource routing.
-- [Parameterized prompt](references/prompt-template.md): domain, sources, scope,
-  namespace, and destination.
-- [Graph contract](references/graph-contract.md): identity, evidence, conditional
-  reasoning, open-world interpretation, and validation boundaries.
+- [Parameterized prompt](references/prompt-template.md): resource and destination.
 - `scripts/validate_graph.py`: local Turtle parsing, resource connectivity, and
   optional local-definition checks.
 - `scripts/export_graph.py` and `assets/viewer.html`: complete graph exports and
@@ -146,8 +143,7 @@ See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configurati
   and anonymous RDF resources.
 
 The validator does not certify factual correctness, source coverage, domain
-semantics, executable rules, or example-code execution. Source contradictions
-and unverified examples must remain explicit in the graph.
+semantics, executable rules, or example-code execution.
 
 ## Development
 

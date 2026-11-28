@@ -36,11 +36,13 @@ git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
 
 ## Use the skill
 
+### Create the graph
+
 Invoke the installed skill:
 
 > Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
 
-### Anatomy of the prompt
+#### Anatomy of the creation prompt
 
 | Part | Example | Purpose |
 | --- | --- | --- |
@@ -53,11 +55,33 @@ optimized for AI reasoning, in Turtle. Users do not need to repeat these fixed
 requirements.
 
 You can include a reference URL or supply materials with the request.
-To request visualizations, add: “Also generate an offline HTML explorer and SVG.”
 
 The skill writes `AGENTS.md` only when explicitly requested. Platform-specific
 considerations for that destination appear under
 [Configuration and troubleshooting](#configuration-and-troubleshooting).
+
+### Visualize the graph
+
+Use an existing Turtle graph as the input:
+
+> Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the views to [output directory].
+
+#### Anatomy of the visualization prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill; invocation syntax may vary by agent |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
+| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
+| Output directory | `[output directory]` | Chooses where to save the generated views |
+
+For example:
+
+> Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to results/.
+
+Open the generated HTML in a browser to explore the graph offline, or open the
+SVG to view a static diagram. You can also request views while creating a graph
+by adding: “Also generate an offline HTML explorer and SVG.”
 
 ## Try the tools
 

@@ -141,9 +141,9 @@ See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configurati
 | File or directory | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | Agent workflow and resource routing |
-| [Construction template](references/construction-template.md) | Resource and destination |
-| [Visualization template](references/visualization-template.md) | Graph path, formats, and output directory |
-| [Visualization tools](references/visualization-tools.md) | Exporter usage and limitations |
+| [references/construction-template.md](references/construction-template.md) | Resource and destination |
+| [references/visualization-template.md](references/visualization-template.md) | Graph path, formats, and output directory |
+| [references/visualization-tools.md](references/visualization-tools.md) | Exporter usage and limitations |
 | [scripts/validate_graph.py](scripts/validate_graph.py) | Turtle parsing, resource connectivity, and optional local-definition checks |
 | [scripts/export_graph.py](scripts/export_graph.py) | Complete graph exports |
 | [assets/viewer.html](assets/viewer.html) | Offline graph exploration |
@@ -165,8 +165,12 @@ python -m unittest discover -s tests -v
 Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). No package is installed by
 opening the HTML. Scripts read explicitly supplied local Turtle files and do
 not dereference source URLs or imports. Use trusted graph inputs and normal
-resource limits for very large files. See [LICENSE](LICENSE) for the MIT license.
+resource limits for very large files.
 
 Before the next release, add `metadata.version` to `SKILL.md` as a quoted string
 matching that release version. It is currently omitted because `main` has
 changed since the published release.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

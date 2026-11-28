@@ -60,9 +60,7 @@ Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save
 
 For example:
 
-```text
-Use $semantic-knowledge-graph to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
-```
+> Use $semantic-knowledge-graph to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
@@ -95,9 +93,7 @@ Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the v
 
 For example:
 
-```text
-Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
-```
+> Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
 Generating the files does not require a browser. If one is available, open the
 HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for

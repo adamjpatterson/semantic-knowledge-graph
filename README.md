@@ -15,17 +15,14 @@ into a directory named `semantic-knowledge-graph` there):
 
 ```bash
 git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
-  "${CODEX_HOME:-$HOME/.codex}/skills/semantic-knowledge-graph"
-cd "${CODEX_HOME:-$HOME/.codex}/skills/semantic-knowledge-graph"
+  "$HOME/.agents/skills/semantic-knowledge-graph"
 ```
 
-Other agents that support `SKILL.md` can use the same skill folder. Python 3.10+
-is required for the optional helpers. Install their single direct dependency in
-your chosen Python environment:
+Codex discovers personal skills in `$HOME/.agents/skills`. Other agents may use
+a different discovery directory; place the skill folder in the location your
+agent supports.
 
-```bash
-python -m pip install -r requirements.txt
-```
+## Use the skill
 
 Invoke the installed skill:
 
@@ -38,7 +35,16 @@ replace `AGENTS.md` unless you explicitly choose that destination.
 
 ## Try the tools
 
-From this repository, use the bundled fictional Queue API example:
+The optional Python helpers require Python 3.10+ and RDFLib. From the installed
+skill directory, install their single direct dependency in your chosen Python
+environment:
+
+```bash
+cd "$HOME/.agents/skills/semantic-knowledge-graph"
+python -m pip install -r requirements.txt
+```
+
+Then use the bundled fictional Queue API example:
 
 ```bash
 python scripts/validate_graph.py tests/fixtures/queue.ttl --namespace urn:example:queue:

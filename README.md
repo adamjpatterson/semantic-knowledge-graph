@@ -97,6 +97,9 @@ a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
 The **Complete graph** view includes every subject/object node and one directed
 edge per triple. Export the current view as SVG.
 
+Output filenames follow the input graph name. Existing outputs require an
+explicit replacement request or a different output directory or filename stem.
+
 Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid
 `.md`, and Mermaid host configuration `.mermaid-config.json`, alongside HTML.
 The HTML visualizes the RDF directly and is independent of Mermaid.

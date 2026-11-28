@@ -38,12 +38,12 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
         output = self.directory / 'visualizations'
-        expected = {output / ('knowledge-graph' + suffix) for suffix in
+        expected = {output / ('AGENTS' + suffix) for suffix in
                     ['.html', '.svg', '.mmd', '.md', '.mermaid-config.json']}
         self.assertEqual(set(map(Path, report['outputs'])), expected)
         self.assertEqual(set(output.iterdir()), expected)
         self.assertTrue(all(path.stat().st_size for path in expected))
-        ET.parse(output / 'knowledge-graph.svg')
+        ET.parse(output / 'AGENTS.svg')
         self.assertEqual(self.source.read_bytes(), original)
 
     def test_requested_formats_title_and_output_path(self):
@@ -94,3 +94,33 @@ class CommandLineTests(unittest.TestCase):
         result = self.run_command('validate_graph.py', self.source)
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(json.loads(result.stdout)['resource_components'], 2)
+
+    def test_existing_outputs_need_explicit_replacement(self):
+        first = self.run_command('export_graph.py', self.source, '--formats', 'svg')
+        self.assertEqual(first.returncode, 0, first.stderr)
+        output = self.directory / 'visualizations' / 'AGENTS.svg'
+        original = output.read_bytes()
+        again = self.run_command('export_graph.py', self.source, '--formats', 'svg', '--title', 'Revised')
+        self.assertNotEqual(again.returncode, 0)
+        self.assertIn('--force', again.stderr)
+        self.assertEqual(output.read_bytes(), original)
+        forced = self.run_command('export_graph.py', self.source, '--formats', 'svg', '--title', 'Revised', '--force')
+        self.assertEqual(forced.returncode, 0, forced.stderr)
+        self.assertEqual(ET.parse(output).getroot().find('{http://www.w3.org/2000/svg}title').text, 'Revised')
+
+    def test_different_inputs_get_different_default_outputs(self):
+        other = self.directory / 'portfolio.ttl'
+        other.write_text(TURTLE, encoding='utf-8')
+        for source in [self.source, other]:
+            result = self.run_command('export_graph.py', source, '--formats', 'svg')
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual({p.name for p in (self.directory / 'visualizations').iterdir()},
+                         {'AGENTS.svg', 'portfolio.svg'})
+
+    def test_force_never_overwrites_the_source_graph(self):
+        original = self.source.read_bytes()
+        result = self.run_command('export_graph.py', self.source, '--formats', 'markdown',
+                                  '--output-dir', self.source.parent, '--force')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('overwrite input', result.stderr)
+        self.assertEqual(self.source.read_bytes(), original)

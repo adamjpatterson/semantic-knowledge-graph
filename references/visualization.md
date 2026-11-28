@@ -3,9 +3,12 @@
 Run from any working directory:
 
 ```bash
-python <skill-dir>/scripts/export_graph.py path/to/graph.ttl \
-  --output-dir path/to/visualizations --stem knowledge-graph --title "My API graph"
+python <skill-dir>/scripts/export_graph.py KNOWLEDGE.ttl \
+  --output-dir visualizations --stem knowledge-graph --title "My knowledge graph"
 ```
+
+Replace `KNOWLEDGE.ttl` with the chosen graph path when different. The default
+output directory is `visualizations/`; override it with `--output-dir`.
 
 The exporter reads a local Turtle file and never fetches remote graph resources.
 It uses RDFLib plus Python's standard library. Generated HTML embeds its dataset,

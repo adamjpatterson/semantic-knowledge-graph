@@ -54,7 +54,6 @@ Invoke the installed skill:
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
 
-
 The skill writes `AGENTS.md` only when explicitly requested. Platform-specific
 considerations for that destination appear under
 [Configuration and troubleshooting](#configuration-and-troubleshooting).

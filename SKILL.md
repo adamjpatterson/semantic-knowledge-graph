@@ -55,7 +55,7 @@ The helpers require Python 3.10+ and RDFLib:
 
 ```bash
 python -m pip install -r <skill-dir>/requirements.txt
-python <skill-dir>/scripts/validate_graph.py OUTPUT.ttl --namespace urn:my-domain:
+python <skill-dir>/scripts/validate_graph.py KNOWLEDGE.ttl --namespace urn:my-domain:
 ```
 
 Choose `--namespace` to match the graph's local vocabulary, not its sources.
@@ -68,11 +68,12 @@ Report verification limits honestly.
 ## Visualize
 
 Read [references/visualization.md](references/visualization.md) when exporting.
+Use the requested output directory, defaulting to `visualizations/`.
 Use the bundled helper; it derives counts, labels, namespace-independent roles,
 and stable node identities from the input graph:
 
 ```bash
-python <skill-dir>/scripts/export_graph.py OUTPUT.ttl --output-dir visualizations --stem knowledge-graph
+python <skill-dir>/scripts/export_graph.py KNOWLEDGE.ttl --output-dir visualizations --stem knowledge-graph
 ```
 
 This writes one HTML viewer, SVG, Mermaid `.mmd`, fenced Mermaid `.md`, and
@@ -87,6 +88,7 @@ an HTML viewer is a Mermaid render: it visualizes the same RDF directly.
 
 ## Deliver
 
-Link the graph and requested views. Summarize scope, validation, unresolved
+For construction tasks, link the graph; for visualization tasks, link the generated
+views. Summarize scope, validation, unresolved
 contradictions, and material gaps. Do not publish, upload, or send artifacts
 externally unless the user authorizes that action.

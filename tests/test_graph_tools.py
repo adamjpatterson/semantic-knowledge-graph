@@ -142,7 +142,7 @@ class GraphToolsTests(unittest.TestCase):
             source = Path(directory) / 'source.md'
             original = FIXTURE.read_text()
             source.write_text(original)
-            with patch('os.path.expanduser', side_effect=lambda value: directory if value == '~' else value):
+            with patch('os.path.expanduser', side_effect=lambda value: directory + value[1:] if value == '~' or value.startswith('~/') else value):
                 with self.assertRaisesRegex(ValueError, 'overwrite input'):
                     export(self.graph, directory, stem='source', formats=['markdown'], input_path='~/source.md')
             self.assertEqual(source.read_text(), original)

@@ -82,35 +82,15 @@ Open the generated HTML in a browser to explore the graph offline, or open the
 SVG to view a static diagram. Create and validate the graph first; request
 visualization as a separate task.
 
-## Try the tools
+The HTML viewer embeds everything it needs: no server, network access,
+JavaScript package installation, or CDN is needed. Search for an entity, click
+a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
+The **Complete graph** view includes every subject/object node and one directed
+edge per triple. Export the current view as SVG.
 
-The optional Python helpers require Python 3.10+ and RDFLib. From the installed
-skill directory, install their single direct dependency in your chosen Python
-environment:
-
-```bash
-cd "$HOME/.agents/skills/semantic-knowledge-graph"
-python -m pip install -r requirements.txt
-```
-
-Then use the bundled fictional Queue API example:
-
-```bash
-python scripts/validate_graph.py tests/fixtures/queue.ttl --namespace urn:example:queue:
-python scripts/export_graph.py tests/fixtures/queue.ttl \
-  --output-dir visualizations --stem queue --title "Example Queue API"
-```
-
-Open `visualizations/queue.html` in a browser. Everything is embedded: no server,
-network access, JavaScript package installation, or CDN is needed. Search for
-`enqueue`, click a node to inspect its neighbors and all RDF facts, drag to pan,
-and scroll to zoom. The **Complete graph** view includes every subject/object
-node and one directed edge per triple. Export the current view as SVG.
-
-The exporter also writes a complete static `.svg`, Mermaid `.mmd`, a fenced
-Mermaid `.md`, and `.mermaid-config.json`. Limit output with `--formats html svg`
-or another subset. The HTML visualizes the RDF directly; it is independent of
-Mermaid and uses deterministic grouping rather than a Mermaid layout.
+Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid
+`.md`, and Mermaid host configuration `.mermaid-config.json`, alongside HTML.
+The HTML visualizes the RDF directly and is independent of Mermaid.
 
 Large graphs may be too dense for a useful static image. Use search and local
 neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
@@ -171,7 +151,11 @@ and unverified examples must remain explicit in the graph.
 
 ## Development
 
+The Python helpers require Python 3.10+ and RDFLib. From the repository root,
+install dependencies in your chosen Python environment and run the tests:
+
 ```bash
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 

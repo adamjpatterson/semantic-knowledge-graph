@@ -3,14 +3,14 @@
 Replace the braces using the user's task. Optional fields may be omitted.
 
 > Construct a **single, self-contained, connected semantic knowledge graph** of
-> **{subject}**, optimized for AI reasoning, using **Turtle**.
+> **{resource}**, optimized for AI reasoning, using **Turtle**.
 >
 > Sources: {authoritative_reference_urls_or_supplied_materials}.
 > Coverage: {scope_and_exclusions}.
 > Output: {output_path, default KNOWLEDGE.ttl}.
 > Local namespace: {stable_absolute_namespace, e.g. urn:subject:}.
 >
-> Model the subject's entities, categories, types, operations, ordered arguments,
+> Model the resource's entities, categories, types, operations, ordered arguments,
 > defaults, constants, execution contexts, dependencies, constraints, conditional
 > rules, and pitfalls where supported. Connect them through meaningful semantic
 > relationships, not only shared membership. Include the vocabulary definitions

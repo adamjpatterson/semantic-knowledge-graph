@@ -4,7 +4,7 @@ Run from any working directory:
 
 ```bash
 python <skill-dir>/scripts/export_graph.py path/to/graph.ttl \
-  --output-dir path/to/results --stem knowledge-graph --title "My API graph"
+  --output-dir path/to/visualizations --stem knowledge-graph --title "My API graph"
 ```
 
 The exporter reads a local Turtle file and never fetches remote graph resources.

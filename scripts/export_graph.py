@@ -155,7 +155,7 @@ def export(graph, output_dir, stem='knowledge-graph', title='Semantic knowledge 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', help='Local Turtle file')
-    parser.add_argument('--output-dir', default='results')
+    parser.add_argument('--output-dir', default='visualizations')
     parser.add_argument('--stem', default='knowledge-graph')
     parser.add_argument('--title', default='Semantic knowledge graph')
     parser.add_argument('--formats', nargs='+', choices=['html', 'svg', 'mermaid', 'markdown'])

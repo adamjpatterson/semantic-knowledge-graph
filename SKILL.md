@@ -63,7 +63,7 @@ Use the bundled helper; it derives counts, labels, namespace-independent roles,
 and stable node identities from the input graph:
 
 ```bash
-python <skill-dir>/scripts/export_graph.py OUTPUT.ttl --output-dir results --stem knowledge-graph
+python <skill-dir>/scripts/export_graph.py OUTPUT.ttl --output-dir visualizations --stem knowledge-graph
 ```
 
 This writes one HTML viewer, SVG, Mermaid `.mmd`, fenced Mermaid `.md`, and

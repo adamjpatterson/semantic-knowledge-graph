@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Export one local Turtle graph to offline HTML, SVG, Mermaid, and Markdown."""
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -13,10 +14,7 @@ from rdflib import Literal, RDF, RDFS
 
 from graph_io import load_graph, local_name, local_path, ordered_terms, ordered_triples, term_label
 
-COLORS = {'Function': '#2563eb', 'Method': '#2563eb', 'Constant': '#b56916',
-          'ConstantFamily': '#b56916', 'Rule': '#7c3aed', 'Hazard': '#b91c1c',
-          'Concept': '#0f766e', 'Category': '#0f766e', 'Literal': '#a3a3a3',
-          'ReferenceDocument': '#94a3b8'}
+PALETTE = ['#2563eb', '#b56916', '#7c3aed', '#b91c1c', '#0f766e', '#475569']
 ASSET = Path(__file__).resolve().parents[1] / 'assets' / 'viewer.html'
 
 
@@ -50,17 +48,16 @@ def graph_data(graph, title):
     ids = {term: i for i, term in enumerate(terms)}
     nodes = []
     for term in terms:
-        types = sorted(local_name(t) for t in graph.objects(term, RDF.type))
-        kind = ('Literal' if isinstance(term, Literal) else 'Method' if 'Method' in types
-                else next((t for t in types if t not in ['Ontology', 'Class']), 'Vocabulary'))
+        types = sorted(graph.objects(term, RDF.type), key=str)
+        kind = 'Literal' if isinstance(term, Literal) else term_label(graph, types[0]) if types else 'Resource'
+        group = str(types[0]) if types and not isinstance(term, Literal) else kind
+        color = '#a3a3a3' if isinstance(term, Literal) else PALETTE[int.from_bytes(hashlib.sha256(group.encode()).digest()[:4], 'big') % len(PALETTE)]
         labels = sorted(str(label) for label in graph.objects(term, RDFS.label))
         label = labels[0] if labels else term_label(graph, term)
         if isinstance(term, Literal):
             label = term.n3()
-        parents = sorted(str(o) for p, o in graph.predicate_objects(term) if local_name(p) == 'partOf')
-        group = parents[0] if parents else kind
         nodes.append({'id': ids[term], 'label': label, 'term': term.n3(), 'kind': kind,
-                      'group': group, 'color': COLORS.get(kind, '#475569')})
+                      'group': group, 'color': color})
     # Radial clusters are a deterministic grouping, not a semantic-distance metric.
     groups = sorted({n['group'] for n in nodes})
     population = Counter(n['group'] for n in nodes)

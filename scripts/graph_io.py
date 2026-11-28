@@ -6,10 +6,7 @@ from rdflib.compare import to_canonical_graph
 
 
 def local_path(value):
-    path = Path(value).expanduser()
-    if '.archive' in path.parts or '.archive' in path.resolve().parts:
-        raise ValueError('.archive paths are excluded')
-    return path
+    return Path(value).expanduser()
 
 
 def load_graph(path):

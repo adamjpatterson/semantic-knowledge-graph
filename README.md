@@ -26,12 +26,26 @@ agent supports.
 
 Invoke the installed skill:
 
-> Use $semantic-knowledge-graph to construct a connected Turtle knowledge graph
-> of this API from its official reference. Save it to `results/api.ttl` and
-> generate an offline HTML explorer and SVG.
+> Use $semantic-knowledge-graph to construct a single, self-contained, connected
+> semantic knowledge graph of [language or API], optimized for AI reasoning,
+> using Turtle format. Save it to `results/api.ttl`.
 
-The default graph destination is `knowledge-graph.ttl`. The skill does not
-replace `AGENTS.md` unless you explicitly choose that destination.
+### Anatomy of the prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill instruction | `Use $semantic-knowledge-graph` | Selects the skill |
+| Subject | `[language or API]` | Identifies what to model; replace the placeholder with your subject |
+| Graph requirements | `single, self-contained, connected semantic knowledge graph` | Specifies one graph with its vocabulary included and its entities connected |
+| Intended use | `optimized for AI reasoning` | States how the graph will be used |
+| Format | `using Turtle format` | Specifies the RDF serialization |
+| Destination | `Save it to results/api.ttl` | Chooses where to save the graph |
+
+You can include a reference URL or supply documentation with the request.
+To request visualizations, add: “Also generate an offline HTML explorer and SVG.”
+
+If you omit the destination, the default is `knowledge-graph.ttl`. The skill does
+not replace `AGENTS.md` unless you explicitly choose that destination.
 
 ## Try the tools
 

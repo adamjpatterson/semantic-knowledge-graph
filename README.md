@@ -38,7 +38,8 @@ git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
 
 ### Create the graph
 
-Invoke the installed skill:
+Invoke the installed skill, replacing square-bracket placeholders with your
+values:
 
 > Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
 
@@ -48,7 +49,7 @@ Invoke the installed skill:
 | --- | --- | --- |
 | Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill; invocation syntax may vary by agent |
 | Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
-| Sources | A reference URL or supplied materials | Optionally provides source material with the request |
+| Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
 | Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 
 The skill's instructions specify a single, self-contained, connected graph,

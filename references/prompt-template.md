@@ -1,42 +1,40 @@
 # Parameterized construction prompt
 
-Replace the braces using the user's task. Optional fields may be omitted.
+Square brackets mark placeholders for the agent to interpret using the user's
+task; no template engine or automatic substitution is required. Use the same
+placeholder names as the README examples.
+
+| Placeholder | Meaning |
+| --- | --- |
+| `[resource]` | The book, directory, documentation, language, API, or other materials to model |
+| `[sources]` | Optional reference URLs or supplied source materials |
+| `[coverage]` | Optional scope and exclusions |
+| `[destination]` | Output path; defaults to `KNOWLEDGE.ttl` in the task output directory |
+| `[namespace]` | Stable absolute namespace for local terms, such as `urn:subject:`; choose one if unspecified |
+
+Omit unspecified optional fields and resolve the destination and namespace before
+using the prompt.
 
 > Construct a **single, self-contained, connected semantic knowledge graph** of
-> **{resource}**, optimized for AI reasoning, using **Turtle**.
+> **[resource]**, optimized for AI reasoning, using **Turtle**.
 >
-> Sources: {authoritative_reference_urls_or_supplied_materials}.
-> Coverage: {scope_and_exclusions}.
-> Output: {output_path, default KNOWLEDGE.ttl}.
-> Local namespace: {stable_absolute_namespace, e.g. urn:subject:}.
+> Sources: [sources].
+> Coverage: [coverage].
+> Save it to [destination].
+> Local namespace: [namespace].
 >
-> Model the resource's entities, categories, types, operations, ordered arguments,
-> defaults, constants, execution contexts, dependencies, constraints, conditional
-> rules, and pitfalls where supported. Connect them through meaningful semantic
-> relationships, not only shared membership. Include the vocabulary definitions
-> in the same graph and use stable, unambiguous entity identifiers.
+> Model the resource's entities and meaningful relationships, including types,
+> operations, constraints, dependencies, and conditional rules where supported.
+> Apply the representation, evidence, and reasoning requirements in the graph
+> contract read alongside this template.
 >
-> Ground documented assertions in specific source material. Record the actual
-> retrieval or source dates and the scope inspected. Distinguish documented
-> behavior, authored inference, and unresolved contradictions. Preserve exact
-> API spellings and formal signatures where available; avoid guessing types,
-> defaults, availability, or accepted argument values. Keep illustrative code
-> separate from confirmed runtime behavior and state how it was verified.
->
-> Use an open-world interpretation: missing information is unknown, not false.
-> Give rules explicit preconditions, consequences, participating entities, and
-> provenance. State whether rules are executable or natural-language guidance.
-> Describe the graph's coverage honestly; do not claim an exhaustive API from
-> an incomplete crawl. Do not turn navigation links into semantic dependencies.
->
-> Produce raw Turtle without Markdown fences or named-graph partitions. Source
-> URLs may remain external provenance links; no external imports are needed to
-> interpret the graph's local vocabulary. Preserve existing repository guidance
-> if the user explicitly chooses an instruction file as the output destination.
+> Preserve existing repository guidance if the user explicitly chooses an
+> instruction file as the destination. Produce raw Turtle without Markdown
+> fences or named-graph partitions.
 >
 > Validate parsing, resource connectivity, and local definitions. Review evidence
 > and domain semantics separately from structural validation. Report limitations
-> and link the graph. Visualization is a separate task after graph completion.
+> and link the graph.
 
-For an existing graph, replace “Construct” with “Update,” identify the new source
-material or correction, and preserve stable IRIs and unrelated facts.
+For an existing graph, replace “Construct” with “Update” and identify the new
+source material or correction. Follow the update instructions in `SKILL.md`.

@@ -95,7 +95,7 @@ The HTML visualizes the RDF directly and is independent of Mermaid.
 
 Large graphs may be too dense for a useful static image. Use search and local
 neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
-out even when syntax is valid; see [visualization notes](references/visualization.md).
+out even when syntax is valid; see [visualization tools](references/visualization-tools.md).
 
 ## Configuration and troubleshooting
 
@@ -135,7 +135,10 @@ See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configurati
 ## What's included
 
 - [SKILL.md](SKILL.md): agent workflow and resource routing.
-- [Parameterized prompt](references/prompt-template.md): resource and destination.
+- [Construction template](references/construction-template.md): resource and destination.
+- [Visualization template](references/visualization-template.md): graph path, formats,
+  and output directory.
+- [Visualization tools](references/visualization-tools.md): exporter usage and limitations.
 - `scripts/validate_graph.py`: local Turtle parsing, resource connectivity, and
   optional local-definition checks.
 - `scripts/export_graph.py` and `assets/viewer.html`: complete graph exports and

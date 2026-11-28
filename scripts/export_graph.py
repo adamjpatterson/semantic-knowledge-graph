@@ -139,8 +139,10 @@ def export(graph, output_dir, stem='knowledge-graph', title='Semantic knowledge 
         outputs['.mermaid-config.json'] = json.dumps(config, indent=2) + '\n'
     paths = [local_path(output_dir / (stem + suffix)) for suffix in outputs]
     for path in paths:
-        if input_path and path.resolve() == Path(input_path).resolve():
-            raise ValueError(f'Output would overwrite input: {path}')
+        if input_path:
+            source = local_path(input_path)
+            if path.resolve() == source.resolve() or (path.exists() and source.exists() and path.samefile(source)):
+                raise ValueError(f'Output would overwrite input: {path}')
         if path.exists() and not path.is_file():
             raise ValueError(f'Output is not a regular file: {path}')
     output_dir.mkdir(parents=True, exist_ok=True)

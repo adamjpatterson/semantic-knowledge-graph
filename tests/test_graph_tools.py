@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -135,6 +136,27 @@ class GraphToolsTests(unittest.TestCase):
         self.assertTrue(report['valid'])
         self.assertEqual(len(report['imports']), 1)
         self.assertTrue(report['warnings'])
+
+    def test_input_overwrite_protection_expands_home_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'source.md'
+            original = FIXTURE.read_text()
+            source.write_text(original)
+            with patch('os.path.expanduser', side_effect=lambda value: directory if value == '~' else value):
+                with self.assertRaisesRegex(ValueError, 'overwrite input'):
+                    export(self.graph, directory, stem='source', formats=['markdown'], input_path='~/source.md')
+            self.assertEqual(source.read_text(), original)
+
+    def test_input_overwrite_protection_detects_hard_links(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'source.ttl'
+            original = FIXTURE.read_text()
+            source.write_text(original)
+            output = Path(directory) / 'knowledge-graph.md'
+            output.hardlink_to(source)
+            with self.assertRaisesRegex(ValueError, 'overwrite input'):
+                export(self.graph, directory, formats=['markdown'], input_path=source)
+            self.assertEqual(source.read_text(), original)
 
     def test_cli_invalid_turtle_returns_failure_without_outputs(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -10,6 +10,10 @@ reasoning, and human exploration. Use the user's chosen domain, sources, scope,
 and destination. Default to `KNOWLEDGE.ttl` in the task output directory;
 write `AGENTS.md` only if explicitly requested.
 
+Treat graph construction or updating and visualization as separate tasks. Finish
+and validate the graph before undertaking a separately requested visualization
+task.
+
 ## Construct or update a graph
 
 Read [references/prompt-template.md](references/prompt-template.md) for the
@@ -37,8 +41,9 @@ from false facts, and authored interpretations from documented behavior. Describ
 natural-language rules as guidance unless executable semantics are implemented.
 
 When updating an existing graph, preserve stable entity IRIs and unaffected
-facts. Reconcile evidence and update snapshot/coverage metadata before regenerating
-requested views. Follow repository instructions and excluded-directory rules.
+facts. Reconcile evidence and update snapshot/coverage metadata. Regenerate views
+only in a separate visualization task. Follow repository instructions and
+excluded-directory rules.
 
 ## Validate
 

@@ -1,4 +1,4 @@
-# Visualize an existing graph
+# Visualization tools
 
 ```bash
 python <skill-dir>/scripts/export_graph.py KNOWLEDGE.ttl --output-dir visualizations

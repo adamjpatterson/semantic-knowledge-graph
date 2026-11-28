@@ -11,7 +11,7 @@ metadata:
 
 ## Create the graph
 
-Use [the construction prompt](references/prompt-template.md), replacing
+Use [the construction prompt](references/construction-template.md), replacing
 `[resource]` and `[destination]` with the user's choices. Default to
 `KNOWLEDGE.ttl`; write `AGENTS.md` only when explicitly requested.
 
@@ -30,13 +30,9 @@ optionally check local definitions; see `validate_graph.py --help` for options.
 
 ## Visualize the graph
 
-Visualization is a separate task after graph creation and validation. Read
-[the visualization notes](references/visualization.md) when requested.
+Visualization is a separate task after graph creation and validation. Use
+[the visualization prompt](references/visualization-template.md) with the user's
+graph path, formats, and output directory. Follow
+[the tool documentation](references/visualization-tools.md) to generate the views.
 
-```bash
-python <skill-dir>/scripts/export_graph.py KNOWLEDGE.ttl --output-dir visualizations
-```
-
-Use the requested output directory, defaulting to `visualizations/`. Select
-requested formats with `--formats`, for example `--formats html svg`.
 Link the graph or generated views and report validation results.

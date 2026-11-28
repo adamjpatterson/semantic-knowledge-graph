@@ -97,9 +97,25 @@ Large graphs may be too dense for a useful static image. Use search and local
 neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
 out even when syntax is valid; see [visualization tools](references/visualization-tools.md).
 
-## Assumptions
+## Assumptions and limitations
 
-If no destination is specified, the skill uses `KNOWLEDGE.ttl`.
+- **Resource access:** The agent needs access to the resource or supplied materials.
+- **Scope:** The request should identify the resource and intended scope clearly
+  enough for the agent to determine what to model.
+- **Destination:** If none is specified, the skill uses `KNOWLEDGE.ttl`. If the
+  destination already exists, the agent asks whether to update it, replace it,
+  or use another path, unless the user has already specified how to proceed.
+- **Visualization input:** The supplied graph must be Turtle, regardless of its
+  filename.
+- **Helper requirements:** Validation and visualization require Python 3.10+
+  and RDFLib in an available Python environment.
+- **Validation limits:** Structural checks do not establish factual correctness
+  or completeness.
+- **Visualization limits:** Large graphs can be difficult to read in static
+  views or impractical to render with Mermaid.
+- **AI reasoning:** “Optimized for AI reasoning” is an intended outcome, not a
+  measured guarantee. What makes a graph effective for that purpose remains
+  to be tested through actual use before prescribing a particular structure.
 
 ## Configuration and troubleshooting
 

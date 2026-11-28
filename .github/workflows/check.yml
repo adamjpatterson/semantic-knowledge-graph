@@ -1,4 +1,4 @@
-name: Validate skill helpers
+name: Test suite
 on:
   push:
   pull_request:
@@ -6,16 +6,27 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ['3.10', '3.13']
+        os: [ubuntu-latest, macos-latest]
+        python-version: ['3.10', '3.14']
+        include:
+          - os: ubuntu-latest
+            python-version: '3.13'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -v
-      - run: |
-          python scripts/validate_graph.py tests/fixtures/queue.ttl --namespace urn:example:queue:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install development dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Python unit, integration, and package checks
+        run: python -m unittest discover -s tests -v
+      - name: Viewer JavaScript unit tests
+        run: node --test tests/test_viewer.cjs

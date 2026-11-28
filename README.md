@@ -79,10 +79,6 @@ The validator does not certify factual correctness, source coverage, domain
 semantics, executable rules, or example-code execution. Source contradictions
 and unverified examples must remain explicit in the graph.
 
-The initial workflow grew out of a thinkScript knowledge-graph project. This
-repository contains the generalized skill and an authored fictional example;
-it does not redistribute a scraped vendor manual or a prebuilt API catalog.
-
 ## Development
 
 ```bash

@@ -17,11 +17,11 @@ Use [the construction prompt](references/construction-template.md), replacing
 
 ## Validate the graph
 
-The Python helpers require Python 3.10+ and RDFLib. Replace `<skill-dir>` with
-the installed skill directory and use the chosen graph path:
+Use an available Python 3.10+ environment, respecting the user’s chosen
+environment. Install RDFLib from `requirements.txt` only if missing. Replace
+`<skill-dir>` with the installed skill directory and use the chosen graph path:
 
 ```bash
-python -m pip install -r <skill-dir>/requirements.txt
 python <skill-dir>/scripts/validate_graph.py KNOWLEDGE.ttl
 ```
 

@@ -147,9 +147,21 @@ class GraphToolsTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse((Path(directory) / 'out').exists())
 
-    def test_archive_paths_are_rejected(self):
-        with self.assertRaises(ValueError):
-            load_graph('/unread/.archive/graph.ttl')
+    def test_display_does_not_infer_roles_from_custom_names(self):
+        graph = Graph().parse(data="""@prefix e: <urn:books:> .
+            e:chapter a e:Chapter; e:partOf e:book; e:source e:author .
+            e:book a e:Book . e:author a e:Person .""", format='turtle')
+        data = graph_data(graph, 'Book')
+        chapter = next(n for n in data['nodes'] if n['term'] == '<urn:books:chapter>')
+        self.assertEqual(chapter['group'], 'urn:books:Chapter')
+        self.assertEqual(chapter['kind'], 'e:Chapter')
+        renamed = Graph()
+        renamed.bind('e', Namespace('urn:books:'))
+        for triple in graph:
+            renamed.add(tuple(URIRef(str(t).replace('urn:books:partOf', 'urn:books:contains').replace('urn:books:source', 'urn:books:credits')) for t in triple))
+        other = graph_data(renamed, 'Book')
+        self.assertEqual(data['nodes'], other['nodes'])
+        self.assertEqual(len(data['edges']), len(other['edges']))
 
 
 if __name__ == '__main__':

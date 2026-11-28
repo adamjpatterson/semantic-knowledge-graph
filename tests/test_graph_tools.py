@@ -8,7 +8,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from rdflib import Graph, Literal, Namespace, RDF, URIRef
+from rdflib import Graph, Literal, Namespace, RDF, URIRef, XSD
 from rdflib.util import from_n3
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +58,43 @@ class GraphToolsTests(unittest.TestCase):
             reconstructed.add((from_n3(data['nodes'][a]['term']), URIRef(predicate), from_n3(data['nodes'][b]['term'])))
         self.assertEqual(set(self.graph), set(reconstructed))
         self.assertEqual(len(data['edges']), len(self.graph))
+
+    def test_loading_and_export_preserve_distinct_literal_spellings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'lexical.ttl'
+            source.write_text('''@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+                <urn:a> <urn:p> "01"^^xsd:integer, "1"^^xsd:integer,
+                    "true"^^xsd:boolean, "1"^^xsd:boolean, "Résumé"@fr .''', encoding='utf-8')
+            expected = {
+                (URIRef('urn:a'), URIRef('urn:p'), literal) for literal in [
+                    Literal('01', datatype=XSD.integer, normalize=False),
+                    Literal('1', datatype=XSD.integer, normalize=False),
+                    Literal('true', datatype=XSD.boolean, normalize=False),
+                    Literal('1', datatype=XSD.boolean, normalize=False),
+                    Literal('Résumé', lang='fr'),
+                ]
+            }
+            graph = load_graph(source)
+            self.assertEqual(set(graph), expected)
+            paths = export(graph, Path(directory) / 'views', formats=['html', 'mermaid'])
+            html = next(p for p in paths if p.suffix == '.html').read_text(encoding='utf-8')
+            data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
+            self.assertEqual({n['term'] for n in data['nodes'] if n['kind'] == 'Literal'},
+                             {literal.n3() for _, _, literal in expected})
+            self.assertEqual(len(data['edges']), len(expected))
+            self.assertEqual(len(re.findall(r'^    n\d+ -->', to_mermaid(graph), re.M)), len(expected))
+
+    def test_svg_escapes_xml_forbidden_characters_without_changing_graph_data(self):
+        graph = Graph()
+        graph.add((URIRef('urn:a'), URIRef('urn:p'), Literal('before\x01after\ufffe')))
+        data = graph_data(graph, 'Title\x02')
+        root = ET.fromstring(svg_text(data))
+        self.assertIn('\\u0001', ''.join(root.itertext()))
+        self.assertIn('\\uFFFE', ''.join(root.itertext()))
+        self.assertEqual(root.find('{http://www.w3.org/2000/svg}title').text, 'Title\\u0002')
+        html = html_text(data)
+        payload = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
+        self.assertEqual(payload, data)
 
     def test_mermaid_has_one_edge_per_triple_and_complete_literals(self):
         graph = Graph().parse(data='@prefix e: <urn:e:> . e:a e:p "quote \\\" | <tag> # Ω"@en .', format='turtle')

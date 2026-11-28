@@ -27,3 +27,6 @@ in SVG or impractical for Mermaid layout. When a browser is available, the HTML
 viewer's search and neighborhoods can make those graphs easier to explore.
 
 Link the generated files and describe the checks actually performed.
+
+Characters XML cannot represent are displayed as Unicode escapes in SVG. The
+HTML dataset retains the original RDF terms and literal spellings.

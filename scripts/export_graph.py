@@ -78,6 +78,16 @@ def graph_data(graph, title):
     return {'title': title, 'nodes': nodes, 'edges': edges}
 
 
+
+def xml_escape(text):
+    # XML 1.0 cannot represent these characters, even as numeric references.
+    # Show an explicit Unicode escape in SVG; retain original terms in HTML data.
+    text = ''.join(char if ord(char) in (9, 10, 13) or 0x20 <= ord(char) <= 0xD7FF
+                   or 0xE000 <= ord(char) <= 0xFFFD or 0x10000 <= ord(char) <= 0x10FFFF
+                   else f'\\u{ord(char):04X}' for char in str(text))
+    return escape(text)
+
+
 def svg_text(data):
     nodes = data['nodes']
     xs, ys = [n['x'] for n in nodes], [n['y'] for n in nodes]
@@ -85,18 +95,18 @@ def svg_text(data):
     width = max(xs, default=0)-left+400
     height = max(ys, default=0)-top+100
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{math.ceil(width)}" height="{math.ceil(height)}" viewBox="{left} {top} {width} {height}" role="img" aria-labelledby="title desc">',
-           f'<title id="title">{escape(data["title"])}</title>',
+           f'<title id="title">{xml_escape(data["title"])}</title>',
            f'<desc id="desc">{len(nodes)} nodes and {len(data["edges"])} directed edges. Labels may be shortened; tooltips contain full RDF terms.</desc>',
            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="13" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#94a3b8"/></marker></defs>',
            f'<rect x="{left}" y="{top}" width="{width}" height="{height}" fill="#f8fafc"/>',
            '<g stroke="#94a3b8" stroke-width="0.7" stroke-opacity="0.15" marker-end="url(#arrow)">']
     for a, b, predicate, _, full_iri in data['edges']:
         s, t = nodes[a], nodes[b]
-        out.append(f'<line x1="{s["x"]}" y1="{s["y"]}" x2="{t["x"]}" y2="{t["y"]}"><title>{escape(predicate)} ({escape(full_iri)})</title></line>')
+        out.append(f'<line x1="{s["x"]}" y1="{s["y"]}" x2="{t["x"]}" y2="{t["y"]}"><title>{xml_escape(predicate)} ({xml_escape(full_iri)})</title></line>')
     out.append('</g>')
     for node in nodes:
         label = node['label'][:42] + ('…' if len(node['label']) > 42 else '')
-        out.append(f'<g><title>{escape(node["term"])}</title><circle cx="{node["x"]}" cy="{node["y"]}" r="4" fill="{node["color"]}"/><text x="{node["x"]+6}" y="{node["y"]+3}" font-family="sans-serif" font-size="9" fill="#172033">{escape(label)}</text></g>')
+        out.append(f'<g><title>{xml_escape(node["term"])}</title><circle cx="{node["x"]}" cy="{node["y"]}" r="4" fill="{node["color"]}"/><text x="{node["x"]+6}" y="{node["y"]+3}" font-family="sans-serif" font-size="9" fill="#172033">{xml_escape(label)}</text></g>')
     out.append('</svg>')
     return '\n'.join(out) + '\n'
 

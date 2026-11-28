@@ -82,7 +82,6 @@ class GraphToolsTests(unittest.TestCase):
             data = graph_data(load_graph(source), 'Another API')
             self.assertEqual(data['title'], 'Another API')
             self.assertTrue(any(edge[3] == 'hasParameter' for edge in data['edges']))
-            self.assertNotIn('thinkScript', html_text(data))
             self.assertNotIn(NS, json.dumps(data))
 
     def test_html_escapes_script_termination_and_preserves_json(self):

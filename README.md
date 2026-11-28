@@ -47,6 +47,17 @@ To request visualizations, add: “Also generate an offline HTML explorer and SV
 If you omit the destination, the default is `knowledge-graph.ttl`. The skill does
 not replace `AGENTS.md` unless you explicitly choose that destination.
 
+Saving the graph to `AGENTS.md` may be preferable when it should inform every
+session: Codex loads applicable `AGENTS.md` instructions at startup, placing the
+graph early in context rather than after a later file-reading tool call. Keeping
+that content stable can improve opportunities for prompt-prefix cache reuse.
+Caching is based on matching eligible input prefixes, not filenames, so this
+placement does not guarantee a cache hit; other included content can also be
+cached. See the [Codex instruction guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+and [prompt-caching guide](https://developers.openai.com/api/docs/guides/prompt-caching).
+Large graphs may require increasing the instruction-loading limit described in
+[Configuration and troubleshooting](#configuration-and-troubleshooting).
+
 ## Try the tools
 
 The optional Python helpers require Python 3.10+ and RDFLib. From the installed

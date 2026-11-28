@@ -48,13 +48,12 @@ Invoke the installed skill:
 | --- | --- | --- |
 | Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill; invocation syntax may vary by agent |
 | Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Sources | A reference URL or supplied materials | Optionally provides source material with the request |
 | Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 
 The skill's instructions specify a single, self-contained, connected graph,
-optimized for AI reasoning, in Turtle. Users do not need to repeat these fixed
-requirements.
+optimized for AI reasoning, in Turtle.
 
-You can include a reference URL or supply materials with the request.
 
 The skill writes `AGENTS.md` only when explicitly requested. Platform-specific
 considerations for that destination appear under
@@ -73,11 +72,11 @@ Use an existing Turtle graph as the input:
 | Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill; invocation syntax may vary by agent |
 | Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
 | Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
-| Output directory | `[output directory]` | Chooses where to save the generated views |
+| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 For example:
 
-> Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to results/.
+> Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
 Open the generated HTML in a browser to explore the graph offline, or open the
 SVG to view a static diagram. You can also request views while creating a graph
@@ -99,10 +98,10 @@ Then use the bundled fictional Queue API example:
 ```bash
 python scripts/validate_graph.py tests/fixtures/queue.ttl --namespace urn:example:queue:
 python scripts/export_graph.py tests/fixtures/queue.ttl \
-  --output-dir results --stem queue --title "Example Queue API"
+  --output-dir visualizations --stem queue --title "Example Queue API"
 ```
 
-Open `results/queue.html` in a browser. Everything is embedded: no server,
+Open `visualizations/queue.html` in a browser. Everything is embedded: no server,
 network access, JavaScript package installation, or CDN is needed. Search for
 `enqueue`, click a node to inspect its neighbors and all RDF facts, drag to pan,
 and scroll to zoom. The **Complete graph** view includes every subject/object

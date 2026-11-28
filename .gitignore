@@ -226,3 +226,5 @@ __marimo__/
 /results/
 /.playwright-mcp/
 /.browser-validation/
+
+/visualizations/

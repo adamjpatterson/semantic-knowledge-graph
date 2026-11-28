@@ -178,13 +178,18 @@ semantics, executable rules, or example-code execution.
 
 ## Development
 
-The Python helpers require Python 3.10+ and RDFLib. From the repository root,
-install dependencies in your chosen Python environment and run the tests:
+The full test suite requires Python 3.10+ and Node.js 22+. From the repository
+root, use your chosen Python environment and run:
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
+node --test tests/test_viewer.cjs
 ```
+
+Both test commands must pass. CI runs them on Linux and macOS with Python 3.10
+and 3.14, plus Python 3.13 on Linux. See [tests/README.md](tests/README.md) for
+coverage and verification limits. No browser is required for these checks.
 
 Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). No package is installed by
 opening the HTML. Scripts read explicitly supplied local Turtle files and do

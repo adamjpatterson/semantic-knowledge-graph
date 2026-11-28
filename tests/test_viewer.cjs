@@ -46,6 +46,12 @@ test('search ignores case and surrounding whitespace and ranks exact matches fir
   assert.equal(results.textContent, 'No matching entities.');
   assert.deepEqual(search('  '), []);
   assert.equal(results.textContent, '');
+  nodes.push({id: 4, label: 'Résumé', term: '<urn:example:cv>', kind: 'Resource'});
+  assert.deepEqual(search('RÉSUMÉ'), ['Résumé · Resource']);
+  for (let i = 0; i < 50; i++) {
+    nodes.push({id: i + 5, label: `Project ${i}`, term: `<urn:example:item${i}>`, kind: 'Resource'});
+  }
+  assert.equal(search('Project').length, 40);
 });
 
 test('bounds calculation handles large graphs without argument spreading', () => {

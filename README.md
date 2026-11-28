@@ -97,6 +97,10 @@ Large graphs may be too dense for a useful static image. Use search and local
 neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
 out even when syntax is valid; see [visualization tools](references/visualization-tools.md).
 
+## Assumptions
+
+If no destination is specified, the skill uses `KNOWLEDGE.ttl`.
+
 ## Configuration and troubleshooting
 
 ### Codex
@@ -134,17 +138,16 @@ See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configurati
 
 ## What's included
 
-- [SKILL.md](SKILL.md): agent workflow and resource routing.
-- [Construction template](references/construction-template.md): resource and destination.
-- [Visualization template](references/visualization-template.md): graph path, formats,
-  and output directory.
-- [Visualization tools](references/visualization-tools.md): exporter usage and limitations.
-- `scripts/validate_graph.py`: local Turtle parsing, resource connectivity, and
-  optional local-definition checks.
-- `scripts/export_graph.py` and `assets/viewer.html`: complete graph exports and
-  offline exploration, independent of any specific documentation domain.
-- `tests/`: structural and export behavior checks, including adversarial labels
-  and anonymous RDF resources.
+| File or directory | Purpose |
+| --- | --- |
+| [SKILL.md](SKILL.md) | Agent workflow and resource routing |
+| [Construction template](references/construction-template.md) | Resource and destination |
+| [Visualization template](references/visualization-template.md) | Graph path, formats, and output directory |
+| [Visualization tools](references/visualization-tools.md) | Exporter usage and limitations |
+| [scripts/validate_graph.py](scripts/validate_graph.py) | Turtle parsing, resource connectivity, and optional local-definition checks |
+| [scripts/export_graph.py](scripts/export_graph.py) | Complete graph exports |
+| [assets/viewer.html](assets/viewer.html) | Offline graph exploration |
+| [tests/](tests/) | Structural and export behavior checks |
 
 The validator does not certify factual correctness, source coverage, domain
 semantics, executable rules, or example-code execution.

@@ -79,8 +79,8 @@ For example:
 > Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
 Open the generated HTML in a browser to explore the graph offline, or open the
-SVG to view a static diagram. You can also request views while creating a graph
-by adding: “Also generate an offline HTML explorer and SVG.”
+SVG to view a static diagram. Create and validate the graph first; request
+visualization as a separate task.
 
 ## Try the tools
 
@@ -155,7 +155,7 @@ See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configurati
 
 - [SKILL.md](SKILL.md): agent workflow and resource routing.
 - [Parameterized prompt](references/prompt-template.md): domain, sources, scope,
-  namespace, destination, and optional output views.
+  namespace, and destination.
 - [Graph contract](references/graph-contract.md): identity, evidence, conditional
   reasoning, open-world interpretation, and validation boundaries.
 - `scripts/validate_graph.py`: local Turtle parsing, resource connectivity, and

@@ -9,7 +9,6 @@ Replace the braces using the user's task. Optional fields may be omitted.
 > Coverage: {scope_and_exclusions}.
 > Output: {output_path, default KNOWLEDGE.ttl}.
 > Local namespace: {stable_absolute_namespace, e.g. urn:subject:}.
-> Optional views: {html, svg, mermaid, markdown; or none}.
 >
 > Model the subject's entities, categories, types, operations, ordered arguments,
 > defaults, constants, execution contexts, dependencies, constraints, conditional
@@ -36,9 +35,8 @@ Replace the braces using the user's task. Optional fields may be omitted.
 > if the user explicitly chooses an instruction file as the output destination.
 >
 > Validate parsing, resource connectivity, and local definitions. Review evidence
-> and domain semantics separately from structural validation. Generate requested
-> views with the bundled Python exporter, preserving every original triple in
-> the complete representations. Report limitations and link the outputs.
+> and domain semantics separately from structural validation. Report limitations
+> and link the graph. Visualization is a separate task after graph completion.
 
 For an existing graph, replace “Construct” with “Update,” identify the new source
 material or correction, and preserve stable IRIs and unrelated facts.

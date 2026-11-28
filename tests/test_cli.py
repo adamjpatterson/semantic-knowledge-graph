@@ -15,7 +15,7 @@ class CommandLineTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.directory = Path(self.temporary.name)
+        self.directory = Path(self.temporary.name).resolve()
         self.source = self.directory / 'materials with spaces' / 'AGENTS.md'
         self.source.parent.mkdir()
         self.source.write_text('# Existing project guidance\n' + TURTLE, encoding='utf-8')

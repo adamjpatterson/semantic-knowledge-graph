@@ -3,59 +3,60 @@
 A reusable agent skill for building **one connected, source-grounded semantic
 knowledge graph** in Turtle, with offline HTML, SVG, Mermaid, and Markdown views.
 
-Give the agent a language, API, or documented domain and its sources. The skill
+Give the agent a resource and its sources. The skill
 provides a parameterized construction prompt, evidence and modeling guidance,
 a structural validator, and Python visualization tools. Graph construction is
-performed by the agent; the Python scripts validate and export existing RDF.
+performed by the agent; the Python scripts validate existing RDF and export it to HTML, SVG, Mermaid,
+and Markdown.
 
 ## Install the skill
 
-Clone this repository into your personal skills directory (or copy its contents
-into a directory named `semantic-knowledge-graph` there):
+Some agents discover skills in `.agents/skills`. Others use a different
+directory; use the location supported by your agent. Choose either installation
+scope below, or copy this repository's contents into a folder named
+`semantic-knowledge-graph` in the appropriate skills directory.
+
+### User-level installation
+
+Install for use across projects:
 
 ```bash
 git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
   "$HOME/.agents/skills/semantic-knowledge-graph"
 ```
 
-Codex discovers personal skills in `$HOME/.agents/skills`. Other agents may use
-a different discovery directory; place the skill folder in the location your
-agent supports.
+### Project-level installation
+
+Run from your project root to install for that project:
+
+```bash
+git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
+  .agents/skills/semantic-knowledge-graph
+```
 
 ## Use the skill
 
 Invoke the installed skill:
 
-> Use $semantic-knowledge-graph to construct a single, self-contained, connected
-> semantic knowledge graph of [language or API], optimized for AI reasoning,
-> using Turtle format. Save it to `results/api.ttl`.
+> Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
 
 ### Anatomy of the prompt
 
 | Part | Example | Purpose |
 | --- | --- | --- |
-| Skill instruction | `Use $semantic-knowledge-graph` | Selects the skill |
-| Subject | `[language or API]` | Identifies what to model; replace the placeholder with your subject |
-| Graph requirements | `single, self-contained, connected semantic knowledge graph` | Specifies one graph with its vocabulary included and its entities connected |
-| Intended use | `optimized for AI reasoning` | States how the graph will be used |
-| Format | `using Turtle format` | Specifies the RDF serialization |
-| Destination | `Save it to results/api.ttl` | Chooses where to save the graph |
+| Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill; invocation syntax may vary by agent |
+| Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 
-You can include a reference URL or supply documentation with the request.
+The skill's instructions specify a single, self-contained, connected graph,
+optimized for AI reasoning, in Turtle. Users do not need to repeat these fixed
+requirements.
+
+You can include a reference URL or supply materials with the request.
 To request visualizations, add: “Also generate an offline HTML explorer and SVG.”
 
-If you omit the destination, the default is `knowledge-graph.ttl`. The skill does
-not replace `AGENTS.md` unless you explicitly choose that destination.
-
-Saving the graph to `AGENTS.md` may be preferable when it should inform every
-session: Codex loads applicable `AGENTS.md` instructions at startup, placing the
-graph early in context rather than after a later file-reading tool call. Keeping
-that content stable can improve opportunities for prompt-prefix cache reuse.
-Caching is based on matching eligible input prefixes, not filenames, so this
-placement does not guarantee a cache hit; other included content can also be
-cached. See the [Codex instruction guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-and [prompt-caching guide](https://developers.openai.com/api/docs/guides/prompt-caching).
-Large graphs may require increasing the instruction-loading limit described in
+The skill writes `AGENTS.md` only when explicitly requested. Platform-specific
+considerations for that destination appear under
 [Configuration and troubleshooting](#configuration-and-troubleshooting).
 
 ## Try the tools
@@ -94,7 +95,20 @@ out even when syntax is valid; see [visualization notes](references/visualizatio
 
 ## Configuration and troubleshooting
 
-### A graph saved to AGENTS.md is not fully loaded
+### Codex
+
+#### Choosing AGENTS.md as the destination
+
+Saving the graph to `AGENTS.md` may be preferable when it should inform every
+session: Codex loads applicable `AGENTS.md` instructions at startup, placing the
+graph early in context rather than after a later file-reading tool call. Keeping
+that content stable can improve opportunities for prompt-prefix cache reuse.
+Caching is based on matching eligible input prefixes, not filenames, so this
+placement does not guarantee a cache hit; other included content can also be
+cached. See the [Codex instruction guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+and [prompt-caching guide](https://developers.openai.com/api/docs/guides/prompt-caching).
+
+#### A graph saved to AGENTS.md is not fully loaded
 
 Codex's `project_doc_max_bytes` setting limits the combined instruction content
 loaded from applicable instruction files; the default is 32 KiB. A large graph

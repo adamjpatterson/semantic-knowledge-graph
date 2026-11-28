@@ -1,13 +1,13 @@
 ---
 name: semantic-knowledge-graph
-description: Build source-grounded, connected semantic knowledge graphs from language, API, or domain documentation in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use for explicit knowledge-graph construction or visualization, rather than ordinary documentation summaries.
+description: Build source-grounded, connected semantic knowledge graphs from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use for explicit knowledge-graph construction or visualization, rather than ordinary documentation summaries.
 ---
 
 # Semantic Knowledge Graph
 
 Turn documented concepts into one self-contained RDF graph that supports lookup,
 reasoning, and human exploration. Use the user's chosen domain, sources, scope,
-and destination. Default to `knowledge-graph.ttl` in the task output directory;
+and destination. Default to `KNOWLEDGE.ttl` in the task output directory;
 write `AGENTS.md` only if explicitly requested.
 
 ## Construct or update a graph

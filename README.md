@@ -38,6 +38,10 @@ git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
 
 ### Create the graph
 
+The agent reads the resource, constructs and saves the Turtle graph, then runs
+structural validation and reports the results. Validation checks structure, not
+factual accuracy.
+
 Invoke the installed skill, replacing square-bracket placeholders with your
 values:
 
@@ -67,6 +71,9 @@ valid Turtle. Platform-specific considerations for that destination appear under
 
 ### Visualize the graph
 
+In a separate task, the agent reads the saved graph and exports the requested
+views. You can then open them in a compatible viewer.
+
 Use an existing Turtle graph as the input:
 
 > Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the views to [output directory].
@@ -84,7 +91,6 @@ For example:
 
 > Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
-Create and validate the graph first; request visualization as a separate task.
 Generating the files does not require a browser. If one is available, open the
 HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for
 the static diagram or a Mermaid-capable viewer for the Mermaid exports.

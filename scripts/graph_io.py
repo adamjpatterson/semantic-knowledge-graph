@@ -3,17 +3,29 @@ from pathlib import Path
 
 from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.compare import to_canonical_graph
+from rdflib.plugins.parsers.notation3 import RDFSink, SinkParser
 
 
 def local_path(value):
     return Path(value).expanduser()
 
 
+class LexicalSink(RDFSink):
+    """Keep typed literal spellings instead of RDFLib's value normalization."""
+    def newLiteral(self, value, datatype, language):
+        return Literal(value, datatype=datatype, lang=language, normalize=False)
+
+
 def load_graph(path):
     path = local_path(path)
     if not path.is_file():
         raise ValueError(f'Input is not a local file: {path}')
-    original = Graph().parse(path, format='turtle')
+    original = Graph()
+    parser = SinkParser(LexicalSink(original), baseURI=path.resolve().as_uri(), turtle=True)
+    with path.open('rb') as stream:
+        parser.loadStream(stream)
+    for prefix, namespace in parser._bindings.items():
+        original.bind(prefix, namespace)
     graph = Graph()
     for prefix, namespace in original.namespaces():
         graph.bind(prefix, namespace)

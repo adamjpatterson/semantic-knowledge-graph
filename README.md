@@ -163,3 +163,7 @@ Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). No package is installed 
 opening the HTML. Scripts read explicitly supplied local Turtle files and do
 not dereference source URLs or imports. Use trusted graph inputs and normal
 resource limits for very large files. See [LICENSE](LICENSE) for the MIT license.
+
+Before the next release, add `metadata.version` to `SKILL.md` as a quoted string
+matching that release version. It is currently omitted because `main` has
+changed since the published release.

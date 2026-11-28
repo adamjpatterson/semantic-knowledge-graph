@@ -78,9 +78,10 @@ For example:
 
 > Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
-Open the generated HTML in a browser to explore the graph offline, or open the
-SVG to view a static diagram. Create and validate the graph first; request
-visualization as a separate task.
+Create and validate the graph first; request visualization as a separate task.
+Generating the files does not require a browser. If one is available, open the
+HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for
+the static diagram or a Mermaid-capable viewer for the Mermaid exports.
 
 The HTML viewer embeds everything it needs: no server, network access,
 JavaScript package installation, or CDN is needed. Search for an entity, click

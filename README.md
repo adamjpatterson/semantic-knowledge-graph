@@ -57,8 +57,10 @@ Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
 
-The skill writes `AGENTS.md` only when explicitly requested. Platform-specific
-considerations for that destination appear under
+The skill writes `AGENTS.md` only when explicitly requested. When an existing
+file is updated or replaced with authorization, applicable project guidance is
+preserved as Turtle comments or graph statements, keeping the complete file
+valid Turtle. Platform-specific considerations for that destination appear under
 [Configuration and troubleshooting](#configuration-and-troubleshooting).
 
 ### Visualize the graph

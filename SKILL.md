@@ -31,19 +31,6 @@ intended scope before claiming coverage. Avoid navigation chrome, previous/next
 links, and unrelated cross-links as semantic evidence. Where collection is
 incomplete, record the actual coverage and remaining unknowns.
 
-Build explicit relationships beyond catalog membership: argument types and order,
-constraints scoped to contexts, dependencies, equivalences with stated scope,
-and conditional rules with provenance. Preserve unresolved source contradictions
-instead of choosing a plausible interpretation silently. Do not infer that an
-argument accepts every member of a constant family when individual restrictions
-exist. Name collisions require distinct identifiers.
-
-Use one connected RDF graph with meaningful domain relationships. A membership
-hub alone does not make a useful semantic graph. Keep the vocabulary in the same
-file; external source links are evidence, not imports. Distinguish missing facts
-from false facts, and authored interpretations from documented behavior. Describe
-natural-language rules as guidance unless executable semantics are implemented.
-
 When updating an existing graph, preserve stable entity IRIs and unaffected
 facts. Reconcile evidence and update snapshot/coverage metadata. Regenerate views
 only in a separate visualization task. Follow repository instructions and

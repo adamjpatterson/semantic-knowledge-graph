@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated graph exports and local browser validation
+/results/
+/.playwright-mcp/
+/.browser-validation/

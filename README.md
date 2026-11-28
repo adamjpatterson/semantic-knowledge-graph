@@ -41,9 +41,7 @@ git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
 Invoke the installed skill, replacing square-bracket placeholders with your
 values:
 
-```text
-Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
-```
+> Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
 
 #### Anatomy of the creation prompt
 
@@ -53,6 +51,10 @@ Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save
 | Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
 | Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
 | Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
+
+For example:
+
+> Use $semantic-knowledge-graph to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
@@ -67,9 +69,7 @@ valid Turtle. Platform-specific considerations for that destination appear under
 
 Use an existing Turtle graph as the input:
 
-```text
-Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the views to [output directory].
-```
+> Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the views to [output directory].
 
 #### Anatomy of the visualization prompt
 
@@ -82,9 +82,7 @@ Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the v
 
 For example:
 
-```text
-Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
-```
+> Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
 Create and validate the graph first; request visualization as a separate task.
 Generating the files does not require a browser. If one is available, open the

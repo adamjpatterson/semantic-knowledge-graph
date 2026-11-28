@@ -45,7 +45,9 @@ factual accuracy.
 Invoke the installed skill, replacing square-bracket placeholders with your
 values:
 
-> Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
+```text
+Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
+```
 
 #### Anatomy of the creation prompt
 
@@ -58,7 +60,9 @@ values:
 
 For example:
 
-> Use $semantic-knowledge-graph to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+```text
+Use $semantic-knowledge-graph to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+```
 
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
@@ -76,7 +80,9 @@ views. You can then open them in a compatible viewer.
 
 Use an existing Turtle graph as the input:
 
-> Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the views to [output directory].
+```text
+Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the views to [output directory].
+```
 
 #### Anatomy of the visualization prompt
 
@@ -89,7 +95,9 @@ Use an existing Turtle graph as the input:
 
 For example:
 
-> Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+```text
+Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+```
 
 Generating the files does not require a browser. If one is available, open the
 HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for

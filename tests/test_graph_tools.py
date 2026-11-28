@@ -1,0 +1,157 @@
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from rdflib import Graph, Literal, Namespace, RDF, URIRef
+from rdflib.util import from_n3
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from export_graph import export, graph_data, html_text, svg_text, to_mermaid
+from graph_io import load_graph, resource_components
+from validate_graph import validate
+
+FIXTURE = ROOT / 'tests' / 'fixtures' / 'queue.ttl'
+NS = 'urn:example:queue:'
+
+
+class GraphToolsTests(unittest.TestCase):
+    def setUp(self):
+        self.graph = load_graph(FIXTURE)
+
+    def test_connected_and_defined_fixture(self):
+        report = validate(self.graph, [NS])
+        self.assertTrue(report['valid'], report)
+        self.assertEqual(report['resource_components'], 1)
+        self.assertEqual(report['triples'], len(self.graph))
+
+    def test_shared_literal_does_not_connect_resources(self):
+        graph = Graph().parse(data='@prefix e: <urn:e:> . e:a e:p "same" . e:b e:p "same" .', format='turtle')
+        report = validate(graph)
+        self.assertFalse(report['valid'])
+        self.assertEqual(report['resource_components'], 2)
+
+    def test_missing_local_definition_includes_predicates_and_datatypes(self):
+        q = Namespace(NS)
+        self.graph.add((q.Queue, q.undefinedProperty, Literal('value', datatype=q.undefinedType)))
+        report = validate(self.graph, [NS])
+        self.assertEqual(set(report['undefined_local_terms']), {str(q.undefinedProperty), str(q.undefinedType)})
+        self.assertFalse(report['valid'])
+
+    def test_empty_graph_fails_validation_and_export(self):
+        self.assertFalse(validate(Graph())['valid'])
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                export(Graph(), directory)
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_viewer_data_roundtrips_every_triple(self):
+        data = graph_data(self.graph, 'Queue')
+        reconstructed = Graph()
+        for a, b, _, _, predicate in data['edges']:
+            reconstructed.add((from_n3(data['nodes'][a]['term']), URIRef(predicate), from_n3(data['nodes'][b]['term'])))
+        self.assertEqual(set(self.graph), set(reconstructed))
+        self.assertEqual(len(data['edges']), len(self.graph))
+
+    def test_mermaid_has_one_edge_per_triple_and_complete_literals(self):
+        graph = Graph().parse(data='@prefix e: <urn:e:> . e:a e:p "quote \\\" | <tag> # Ω"@en .', format='turtle')
+        text = to_mermaid(graph)
+        self.assertEqual(len(re.findall(r'^    n\d+ -->', text, re.M)), len(graph))
+        self.assertIn('#34;', text)
+        self.assertIn('#124;', text)
+        self.assertIn('#937;', text)
+        self.assertIn('#64;en', text)
+
+    def test_blank_nodes_have_stable_exports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'anonymous.ttl'
+            source.write_text('@prefix e: <urn:e:> . e:root e:has [ e:value "x" ; e:next [ e:value 2 ] ] .')
+            a, b = load_graph(source), load_graph(source)
+            self.assertEqual(to_mermaid(a), to_mermaid(b))
+            self.assertEqual(graph_data(a, 'test'), graph_data(b, 'test'))
+
+    def test_namespace_and_title_are_parameterized(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'other.ttl'
+            source.write_text(FIXTURE.read_text().replace(NS, 'https://example.test/api#'))
+            data = graph_data(load_graph(source), 'Another API')
+            self.assertEqual(data['title'], 'Another API')
+            self.assertTrue(any(edge[3] == 'hasParameter' for edge in data['edges']))
+            self.assertNotIn('thinkScript', html_text(data))
+            self.assertNotIn(NS, json.dumps(data))
+
+    def test_html_escapes_script_termination_and_preserves_json(self):
+        value = '</script><script>window.pwned=true</script>'
+        q = Namespace(NS)
+        self.graph.add((q.Queue, q.status, Literal(value)))
+        data = graph_data(self.graph, value)
+        html = html_text(data)
+        self.assertNotIn(value, html)
+        payload = re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1)
+        self.assertEqual(json.loads(payload), data)
+        self.assertNotRegex(html, r'<script[^>]+src=')
+
+    def test_svg_matches_graph_and_has_viewbox_for_every_node(self):
+        data = graph_data(self.graph, 'Queue & <work>')
+        root = ET.fromstring(svg_text(data))
+        ns = {'s': 'http://www.w3.org/2000/svg'}
+        circles = root.findall('.//s:circle', ns)
+        self.assertEqual(len(circles), len(data['nodes']))
+        self.assertEqual(len(root.findall('.//s:line', ns)), len(self.graph))
+        x, y, w, h = map(float, root.attrib['viewBox'].split())
+        for circle in circles:
+            self.assertTrue(x <= float(circle.attrib['cx']) <= x+w)
+            self.assertTrue(y <= float(circle.attrib['cy']) <= y+h)
+
+    def test_markdown_contains_exact_mermaid_and_config_is_large_enough(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = export(self.graph, directory)
+            self.assertEqual(len(paths), 5)
+            mmd = (Path(directory) / 'knowledge-graph.mmd').read_text()
+            md = (Path(directory) / 'knowledge-graph.md').read_text()
+            self.assertEqual(md.split('```mermaid\n', 1)[1].rsplit('```', 1)[0], mmd)
+            config = json.loads((Path(directory) / 'knowledge-graph.mermaid-config.json').read_text())
+            self.assertGreater(config['maxEdges'], len(self.graph))
+            self.assertGreater(config['maxTextSize'], len(mmd.encode('utf-8')))
+
+    def test_export_subset_and_prevent_source_overwrite(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = export(self.graph, directory, formats=['html'])
+            self.assertEqual([p.suffix for p in paths], ['.html'])
+            source = Path(directory) / 'source.md'
+            source.write_text(FIXTURE.read_text())
+            with self.assertRaises(ValueError):
+                export(self.graph, directory, stem='source', formats=['markdown'], input_path=source)
+            self.assertEqual(source.read_text(), FIXTURE.read_text())
+            self.assertFalse((Path(directory) / 'source.mermaid-config.json').exists())
+
+    def test_imports_are_reported_without_dereferencing(self):
+        graph = Graph().parse(data='@prefix owl: <http://www.w3.org/2002/07/owl#> . <urn:root> owl:imports <https://does-not-exist.invalid/import.ttl> .', format='turtle')
+        report = validate(graph)
+        self.assertTrue(report['valid'])
+        self.assertEqual(len(report['imports']), 1)
+        self.assertTrue(report['warnings'])
+
+    def test_cli_invalid_turtle_returns_failure_without_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bad = Path(directory) / 'bad.ttl'
+            bad.write_text('not valid turtle !!')
+            result = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'validate_graph.py'), str(bad)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse(json.loads(result.stdout)['valid'])
+            result = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'export_graph.py'), str(bad), '--output-dir', str(Path(directory) / 'out')], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertFalse((Path(directory) / 'out').exists())
+
+    def test_archive_paths_are_rejected(self):
+        with self.assertRaises(ValueError):
+            load_graph('/unread/.archive/graph.ttl')
+
+
+if __name__ == '__main__':
+    unittest.main()

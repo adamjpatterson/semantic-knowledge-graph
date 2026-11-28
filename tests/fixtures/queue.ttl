@@ -1,0 +1,50 @@
+@prefix q: <urn:example:queue:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+q:Entity a owl:Class ; rdfs:label "Entity" .
+q:Category a owl:Class ; rdfs:subClassOf q:Entity .
+q:Function a owl:Class ; rdfs:subClassOf q:Entity .
+q:Parameter a owl:Class ; rdfs:subClassOf q:Entity .
+q:Rule a owl:Class ; rdfs:subClassOf q:Entity .
+q:ReferenceDocument a owl:Class ; rdfs:subClassOf q:Entity .
+q:partOf a owl:ObjectProperty .
+q:source a owl:ObjectProperty .
+q:hasParameter a owl:ObjectProperty .
+q:appliesTo a owl:ObjectProperty .
+q:position a owl:DatatypeProperty ; rdfs:range xsd:integer .
+q:defaultExpression a owl:DatatypeProperty .
+q:antecedent a owl:DatatypeProperty .
+q:consequent a owl:DatatypeProperty .
+q:status a owl:DatatypeProperty .
+
+q:Queue a q:Category ; rdfs:label "Queue" ;
+    rdfs:comment "Stores pending work items." ; q:source q:reference .
+q:enqueue a q:Function ; rdfs:label "enqueue" ;
+    rdfs:comment "Adds an item to a writable queue." ;
+    q:partOf q:Queue ; q:source q:reference ;
+    q:hasParameter q:enqueue-item, q:enqueue-priority .
+q:enqueue-item a q:Parameter ; rdfs:label "item" ; q:position 1 .
+q:enqueue-priority a q:Parameter ; rdfs:label "priority" ;
+    q:position 2 ; q:defaultExpression "0" ;
+    rdfs:comment "Integer priority." .
+q:ReadOnly a q:Rule ; rdfs:label "Read-only restriction" ;
+    q:appliesTo q:enqueue ; q:source q:reference ;
+    q:antecedent "The queue is in read-only mode." ;
+    q:consequent "enqueue is not permitted." ;
+    q:status "Natural-language guidance; not an executable rule." .
+q:reference a q:ReferenceDocument ; rdfs:label "Bundled fictional queue reference" ;
+    q:status "Authored sample; tests/fixtures/queue-reference.md" .
+
+# Vocabulary links connect the schema through its intended domain and range.
+q:partOf rdfs:domain q:Entity ; rdfs:range q:Entity .
+q:source rdfs:domain q:Entity ; rdfs:range q:ReferenceDocument .
+q:hasParameter rdfs:domain q:Function ; rdfs:range q:Parameter .
+q:appliesTo rdfs:domain q:Rule ; rdfs:range q:Entity .
+q:position rdfs:domain q:Parameter .
+q:defaultExpression rdfs:domain q:Parameter .
+q:antecedent rdfs:domain q:Rule .
+q:consequent rdfs:domain q:Rule .
+q:status rdfs:domain q:Entity .

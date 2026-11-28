@@ -17,6 +17,9 @@ Use [the construction prompt](references/construction-template.md), replacing
 
 ## Validate the graph
 
+Run structural validation after construction and address any reported errors
+before delivery.
+
 Use an available Python 3.10+ environment, respecting the user’s chosen
 environment. Install RDFLib from `requirements.txt` only if missing. Replace
 `<skill-dir>` with the installed skill directory and use the chosen graph path:

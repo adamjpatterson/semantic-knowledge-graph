@@ -18,7 +18,7 @@ requirements; graph export needs only Python and RDFLib.
 | `test_graph_tools.py` | Structural validation, RDF preservation, deterministic exports, escaping, file protection, and generic display grouping |
 | `test_cli.py` | Public command exit codes and JSON reports, default and selected outputs, paths with spaces, Turtle in `AGENTS.md`, and failure behavior |
 | `test_skill_metadata.py` | Supported frontmatter fields, metadata types, UI invocation, and local documentation links |
-| `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, and large-graph bounds calculations |
+| `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, large-graph bounds calculations, search result counts, and SVG text escaping |
 
 File-writing tests use temporary directories. Fixtures are synthetic and contain
 no personal materials. Existing regressions should be retained when behavior is

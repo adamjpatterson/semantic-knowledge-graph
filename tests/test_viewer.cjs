@@ -24,9 +24,10 @@ test('search ignores case and surrounding whitespace and ranks exact matches fir
     append(child) { this.children.push(child); },
   };
   const input = {value: ''};
+  const status = {textContent: ''};
   let selected;
   const context = vm.createContext({nodes, select: id => selected = id,
-    $: id => id === 'search' ? input : results,
+    $: id => id === 'search' ? input : id === 'searchStatus' ? status : results,
     document: {createElement: () => ({addEventListener(event, callback) { this.click = callback; }})},
   });
   const start = script.indexOf('function search()');
@@ -43,7 +44,7 @@ test('search ignores case and surrounding whitespace and ranks exact matches fir
   assert.equal(selected, 1);
   assert.deepEqual(search('transcript'), ['Education · Resource']);
   assert.deepEqual(search('unknown'), []);
-  assert.equal(results.textContent, 'No matching entities.');
+  assert.equal(results.textContent, 'No matching resource labels or identifiers.');
   assert.deepEqual(search('  '), []);
   assert.equal(results.textContent, '');
   nodes.push({id: 4, label: 'Résumé', term: '<urn:example:cv>', kind: 'Resource'});
@@ -52,6 +53,9 @@ test('search ignores case and surrounding whitespace and ranks exact matches fir
     nodes.push({id: i + 5, label: `Project ${i}`, term: `<urn:example:item${i}>`, kind: 'Resource'});
   }
   assert.equal(search('Project').length, 40);
+  assert.equal(status.textContent, 'Showing 40 of 51 matching resources.');
+  search('');
+  assert.equal(status.textContent, '');
 });
 
 test('bounds calculation handles large graphs without argument spreading', () => {
@@ -61,4 +65,14 @@ test('bounds calculation handles large graphs without argument spreading', () =>
   vm.runInContext(script.slice(start, end), context);
   const result = vm.runInContext('bounds(points)', context);
   assert.deepEqual({...result}, {minX: 0, maxX: 199999, minY: -199999, maxY: -0});
+});
+
+test('SVG download text escapes XML-forbidden characters and retains Unicode', () => {
+  const context = vm.createContext({});
+  const start = script.indexOf('function xmlSafeText(');
+  const end = script.indexOf('function bounds(', start);
+  vm.runInContext(script.slice(start, end), context);
+  const convert = vm.runInContext('xmlSafeText', context);
+  assert.equal(convert('before\x01after\ufffe'), 'before\\u0001after\\uFFFE');
+  assert.equal(convert('Résumé 😀\n\t'), 'Résumé 😀\n\t');
 });

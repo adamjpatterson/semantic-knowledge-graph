@@ -1,0 +1,58 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+const html = fs.readFileSync(path.join(__dirname, '../assets/viewer.html'), 'utf8');
+const script = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+
+test('viewer script has valid JavaScript syntax', () => {
+  new vm.Script(script);
+});
+
+test('search ignores case and surrounding whitespace and ranks exact matches first', () => {
+  const nodes = [
+    {id: 0, label: 'Portfolio design', term: '<urn:example:project>', kind: 'Resource'},
+    {id: 1, label: 'Portfolio', term: '<urn:example:work>', kind: 'Resource'},
+    {id: 2, label: 'Education', term: '<urn:example:TRANSCRIPT>', kind: 'Resource'},
+    {id: 3, label: 'portfolio literal', term: '"portfolio literal"', kind: 'Literal'},
+  ];
+  const results = {
+    children: [], textContent: '',
+    replaceChildren() { this.children = []; this.textContent = ''; },
+    append(child) { this.children.push(child); },
+  };
+  const input = {value: ''};
+  let selected;
+  const context = vm.createContext({nodes, select: id => selected = id,
+    $: id => id === 'search' ? input : results,
+    document: {createElement: () => ({addEventListener(event, callback) { this.click = callback; }})},
+  });
+  const start = script.indexOf('function search()');
+  const end = script.indexOf("$('search').addEventListener", start);
+  vm.runInContext(script.slice(start, end), context);
+  function search(query) {
+    input.value = query;
+    vm.runInContext('search()', context);
+    return results.children.map(child => child.textContent);
+  }
+  assert.deepEqual(search('  PORTFOLIO  '), ['Portfolio · Resource', 'Portfolio design · Resource']);
+  assert.deepEqual(search('portfolio'), search('PoRtFoLiO'));
+  results.children[0].click();
+  assert.equal(selected, 1);
+  assert.deepEqual(search('transcript'), ['Education · Resource']);
+  assert.deepEqual(search('unknown'), []);
+  assert.equal(results.textContent, 'No matching entities.');
+  assert.deepEqual(search('  '), []);
+  assert.equal(results.textContent, '');
+});
+
+test('bounds calculation handles large graphs without argument spreading', () => {
+  const context = vm.createContext({points: Array.from({length: 200000}, (_, i) => ({x: i, y: -i}))});
+  const start = script.indexOf('function bounds(');
+  const end = script.indexOf('function fit()', start);
+  vm.runInContext(script.slice(start, end), context);
+  const result = vm.runInContext('bounds(points)', context);
+  assert.deepEqual({...result}, {minX: 0, maxX: 199999, minY: -199999, maxY: -0});
+});

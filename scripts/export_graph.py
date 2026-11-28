@@ -117,7 +117,7 @@ def html_text(data):
     return ASSET.read_text(encoding='utf-8').replace('__GRAPH_DATA__', payload)
 
 
-def export(graph, output_dir, stem='knowledge-graph', title='Semantic knowledge graph', formats=None, input_path=None):
+def export(graph, output_dir, stem='knowledge-graph', title='Semantic knowledge graph', formats=None, input_path=None, force=False):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', stem):
         raise ValueError('Stem must be a filename without directory separators')
     if not len(graph):
@@ -155,9 +155,12 @@ def export(graph, output_dir, stem='knowledge-graph', title='Semantic knowledge 
                 raise ValueError(f'Output would overwrite input: {path}')
         if path.exists() and not path.is_file():
             raise ValueError(f'Output is not a regular file: {path}')
+        if path.exists() and not force:
+            raise FileExistsError(f'Output already exists: {path}; choose another directory/stem or use --force to replace it')
     output_dir.mkdir(parents=True, exist_ok=True)
     for path, text in zip(paths, outputs.values()):
-        path.write_text(text, encoding='utf-8')
+        with path.open('w' if force else 'x', encoding='utf-8') as stream:
+            stream.write(text)
     return paths
 
 
@@ -165,13 +168,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', help='Local Turtle file')
     parser.add_argument('--output-dir', default='visualizations')
-    parser.add_argument('--stem', default='knowledge-graph')
+    parser.add_argument('--stem', help='Output filename stem; defaults to a filename-safe version of the input stem')
+    parser.add_argument('--force', action='store_true', help='Replace existing outputs; never overwrite the input graph')
     parser.add_argument('--title', default='Semantic knowledge graph')
     parser.add_argument('--formats', nargs='+', choices=['html', 'svg', 'mermaid', 'markdown'])
     args = parser.parse_args(argv)
     try:
         graph = load_graph(args.input)
-        paths = export(graph, args.output_dir, args.stem, args.title, args.formats, args.input)
+        stem = args.stem if args.stem is not None else re.sub(r'[^A-Za-z0-9._-]+', '-', local_path(args.input).stem).strip('.-') or 'knowledge-graph'
+        paths = export(graph, args.output_dir, stem, args.title, args.formats, args.input, args.force)
     except Exception as exc:
         print(f'Export failed: {exc}', file=sys.stderr)
         return 1

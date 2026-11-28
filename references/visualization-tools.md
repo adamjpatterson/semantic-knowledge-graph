@@ -6,7 +6,9 @@ python <skill-dir>/scripts/export_graph.py KNOWLEDGE.ttl --output-dir visualizat
 
 Replace `<skill-dir>` with the installed skill directory and `KNOWLEDGE.ttl`
 with the chosen graph path. The default output directory is `visualizations/`.
-Use `--stem` and `--title` to customize filenames and the display title.
+Output filenames default to a filename-safe version of the input stem, such as
+`KNOWLEDGE.html`. Use `--stem` and `--title` to customize filenames and the display
+title. Existing outputs are not replaced unless `--force` is explicitly used.
 
 Select formats with `--formats`, for example `--formats html svg`. Available
 outputs are:

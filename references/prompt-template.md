@@ -7,7 +7,7 @@ Replace the braces using the user's task. Optional fields may be omitted.
 >
 > Sources: {authoritative_reference_urls_or_supplied_materials}.
 > Coverage: {scope_and_exclusions}.
-> Output: {output_path, default knowledge-graph.ttl}.
+> Output: {output_path, default KNOWLEDGE.ttl}.
 > Local namespace: {stable_absolute_namespace, e.g. urn:subject:}.
 > Optional views: {html, svg, mermaid, markdown; or none}.
 >

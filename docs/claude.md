@@ -1,0 +1,117 @@
+# Semantic Knowledge Graph for Claude
+
+Claude Code also loads the skill automatically when a request matches its
+description. Return to the [README](../README.md) for what the skill does, its limitations, and
+the anatomy of each prompt.
+
+## Install the skill
+
+Choose either installation scope below, or copy this repository's contents into
+a folder named `semantic-knowledge-graph` in the skills directory Claude Code
+supports.
+
+### User-level installation
+
+Install for use across projects:
+
+```bash
+git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
+  "$HOME/.claude/skills/semantic-knowledge-graph"
+```
+
+### Project-level installation
+
+Run from your project root to install for that project; commit it to share the
+skill with your team:
+
+```bash
+git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
+  .claude/skills/semantic-knowledge-graph
+```
+
+## Use the skill
+
+### Create the graph
+
+Invoke the installed skill, replacing square-bracket placeholders with your
+values:
+
+```text
+/semantic-knowledge-graph Construct a knowledge graph of [resource]. Save it to [destination].
+```
+
+For example:
+
+> /semantic-knowledge-graph Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+
+Each part of the prompt is described in the
+[anatomy of the creation prompt](../README.md#anatomy-of-the-creation-prompt).
+
+### Visualize the graph
+
+Use an existing Turtle graph as the input:
+
+```text
+/semantic-knowledge-graph Visualize [graph path] as [formats]. Save the views to [output directory].
+```
+
+For example:
+
+> /semantic-knowledge-graph Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+
+Each part of the prompt is described in the
+[anatomy of the visualization prompt](../README.md#anatomy-of-the-visualization-prompt).
+
+## Configuration and troubleshooting
+
+### Choosing AGENTS.md as the destination
+
+Saving the graph to `AGENTS.md` may be preferable when it should inform every
+session: Claude Code (v2.1.277 or later) loads applicable `AGENTS.md` files at
+session start, placing the graph in context from the beginning rather than after
+a later file-reading tool call. This is the same file Codex reads, so one graph
+can serve both agents. See the
+[Claude Code memory guide](https://code.claude.com/docs/en/memory#agents-md).
+
+### A graph saved to AGENTS.md is not loaded or is too large
+
+By default, Claude reads `AGENTS.md` only when there is no `CLAUDE.md`,
+`.claude/CLAUDE.md`, or `CLAUDE.local.md` in the working directory or any
+directory above it. If one exists, Claude reads those files instead and ignores
+`AGENTS.md`. To fix this, either:
+
+- type `/config` and set **Project instructions** to `claude-md-and-agents-md`; or
+- put an `@AGENTS.md` import at the top of the `CLAUDE.md`. A sentence asking
+  Claude to read the file is not an import.
+
+Some sessions cannot read `AGENTS.md` directly, such as older Claude Code
+versions or a disabled built-in plugin; use the `@AGENTS.md` import there.
+
+Claude Code recommends keeping each instruction file under 200 lines, warns at
+startup about longer ones, and skips files over 4 MiB. Because a graph is
+loaded into context every session, a large graph in `AGENTS.md` is costly even
+below those limits. Alternatively, keep the graph in a separate Turtle file and
+tell Claude in `AGENTS.md` to read it when needed. Do not use an `@KNOWLEDGE.ttl`
+import for this: imported files load with the file that imports them, so an
+import does not reduce context cost.
+See the [Claude Code memory guide](https://code.claude.com/docs/en/memory#my-claude-md-is-too-large).
+
+### Turtle `@` lines in instruction files
+
+Claude Code treats `@path` outside Markdown code spans and fenced code blocks as
+an import. Turtle uses the same character for `@prefix` and `@base` directives
+and for language tags such as `"text"@en`. A graph saved directly to `AGENTS.md`
+or `CLAUDE.md` cannot be fenced without ceasing to be valid Turtle, so those
+lines are exposed to import parsing. How Claude Code handles them has not been
+tested for this skill. If you see unexpected import behavior, keep the graph in
+`KNOWLEDGE.ttl` and link it from `AGENTS.md` or `CLAUDE.md` with a plain
+instruction instead of an import:
+
+```markdown
+When you need project knowledge, read `KNOWLEDGE.ttl`.
+```
+
+The backticks keep the path literal, so Claude reads the file with its Read tool
+when needed. Avoid `@KNOWLEDGE.ttl`: an import expands the file into context at
+session start, and imported files can themselves import other files, so the
+graph's `@prefix` lines would be parsed again.

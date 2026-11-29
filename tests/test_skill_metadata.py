@@ -30,11 +30,14 @@ class SkillMetadataTests(unittest.TestCase):
             self.assertIsInstance(value, str)
 
     def test_skill_and_readme_links_resolve_locally(self):
-        for name in ['SKILL.md', 'README.md']:
+        documents = ['SKILL.md', 'README.md', *sorted(
+            path.relative_to(ROOT).as_posix() for path in (ROOT / 'docs').glob('*.md'))]
+        for name in documents:
+            base = (ROOT / name).parent
             for link in re.findall(r'\]\(([^)]+)\)', (ROOT / name).read_text(encoding='utf-8')):
                 if '://' not in link and not link.startswith('#'):
                     with self.subTest(document=name, link=link):
-                        self.assertTrue((ROOT / link.split('#')[0]).exists())
+                        self.assertTrue((base / link.split('#')[0]).exists())
 
     def test_interface_prompt_invokes_the_skill(self):
         metadata = yaml.safe_load((ROOT / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1])

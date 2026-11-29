@@ -11,7 +11,8 @@ and Markdown.
 
 ## Use the skill
 
-Install the skill and see the exact prompts for your agent in its guide:
+Each guide covers installation, creating a graph, visualizing it, and
+troubleshooting for your agent:
 
 - [Codex installation and usage](docs/codex.md)
 - [Claude installation and usage](docs/claude.md)
@@ -19,49 +20,6 @@ Install the skill and see the exact prompts for your agent in its guide:
 Other agents that support the Agent Skills format can use the same skill; copy
 this repository's contents into a folder named `semantic-knowledge-graph` in the
 skills directory your agent supports.
-
-### Create the graph
-
-The agent reads the resource, constructs and saves the Turtle graph, then runs
-structural validation and reports the results. Validation checks structure, not
-factual accuracy. Each agent guide describes the parts of its creation prompt.
-
-The skill's instructions specify a single, self-contained, connected graph,
-optimized for AI reasoning, in Turtle.
-
-The skill writes `AGENTS.md` only when explicitly requested. When an existing
-file is updated or replaced with authorization, applicable project guidance is
-preserved as Turtle comments or graph statements, keeping the complete file
-valid Turtle. Platform-specific considerations for that destination appear in
-the [Codex](docs/codex.md#configuration-and-troubleshooting) and
-[Claude](docs/claude.md#configuration-and-troubleshooting) guides.
-
-### Visualize the graph
-
-In a separate task, the agent reads the saved graph and exports the requested
-views. You can then open them in a compatible viewer. The input is an existing
-Turtle graph. Each agent guide describes the parts of its visualization prompt.
-
-Generating the files does not require a browser. If one is available, open the
-HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for
-the static diagram or a Mermaid-capable viewer for the Mermaid exports.
-
-The HTML viewer embeds everything it needs: no server, network access,
-JavaScript package installation, or CDN is needed. Search for an entity, click
-a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
-The **Complete graph** view includes every subject/object node and one directed
-edge per triple. Export the current view as SVG.
-
-Output filenames follow the input graph name. Existing outputs require an
-explicit replacement request or a different output directory or filename stem.
-
-Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid
-`.md`, and Mermaid host configuration `.mermaid-config.json`, alongside HTML.
-The HTML visualizes the RDF directly and is independent of Mermaid.
-
-Large graphs may be too dense for a useful static image. Use search and local
-neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
-out even when syntax is valid; see [visualization tools](references/visualization-tools.md).
 
 ## Assumptions and limitations
 

@@ -43,6 +43,14 @@ A graph can pass connectivity checks through a common membership node without ex
 useful relationships among its concepts. Structural validation alone does not establish
 semantic usefulness, source accuracy, or reasoning quality.
 
+## Emergent schema
+
+Class and property definitions can develop alongside the relationships they describe.
+Those definitions are themselves RDF statements and can live in the same Turtle file
+as the rest of the graph. A complete schema need not be established before graph
+construction begins, and formal constraints remain optional. The current construction
+prompt does not require schema creation.
+
 ## Pruning
 
 Pruning raises the question of which concepts, relationships, or descriptions can be
@@ -51,13 +59,34 @@ context cost or make useful relationships easier to identify, but pruning could 
 remove important exceptions or qualifications. Connection count alone may not
 indicate what is safe to remove.
 
-Does pruning preserve, improve, or diminish the graph’s usefulness for reasoning?
+## Merging
+
+Separately generated graphs may describe overlapping concepts using different
+identifiers, vocabularies, or levels of detail. Bringing them together could reveal
+relationships across resources, but combining triples alone does not reconcile those
+differences. Similar labels do not necessarily identify the same concept, and shared
+identifiers do not guarantee compatible meanings. Preserving sources and conflicting
+claims may be important when deciding which concepts and relationships to align.
+
+Property collisions can occur when the same property identifier has different intended
+meanings in separate graphs. Conversely, different identifiers may describe the same
+relationship. Prefix spellings and labels alone do not establish property identity;
+the expanded identifiers matter. Vocabulary alignment involves examining intended
+meanings as well as identifiers, even when no explicit schemas have been declared.
+Where schemas exist, their definitions and constraints may also need reconciliation.
+Alignment need not force every source into one vocabulary or erase useful distinctions.
 
 ## Questions for future evaluation
 
 - What contribution comes from explicit relationships versus concise prose?
 - How much supporting detail belongs in the graph, and when is retrieval useful?
 - Which structures emerge usefully across different resource types?
+- When do explicit class and property definitions help reasoning, and how can they
+  emerge without imposing unnecessary structure?
+- Does pruning preserve, improve, or diminish the graph’s usefulness for reasoning?
+- How can separately generated graphs be merged while preserving meaning, provenance,
+  and unresolved differences, and does the combined structure help reasoning across
+  resources?
 
 These questions remain open. The current prompt expresses an intended purpose, not a
 demonstrated optimization or improvement in reasoning.

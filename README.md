@@ -88,8 +88,8 @@ completed.
 Developed by Adam Patterson in collaboration with OpenAI Codex. Codex contributed the
 implementation, Python validation and visualization tools, documentation, and automated
 tests. Adam guided the concept, scope, and editorial direction, and conducted practical
-testing. Claude Code adapted the package and guide for Claude Code. OpenCode uses the
-shared package installed as an OpenCode skill.
+testing. Claude Code adapted the package and guide for Claude Code. OpenCode adapted
+the package and guide for OpenCode.
 
 ## License
 

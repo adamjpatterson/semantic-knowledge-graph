@@ -22,7 +22,8 @@ Run structural validation after construction to check Turtle syntax and resource
 connectivity, and address any reported errors before delivery.
 
 Use an available Python 3.10+ environment, respecting the user’s chosen
-environment. Install RDFLib from `requirements.txt` only if missing. Replace
+environment. Install RDFLib from the installed skill’s `requirements.txt` only
+if missing. Replace
 `<skill-dir>` with the installed skill directory (the base directory OpenCode
 reports when loading this skill) and use the chosen graph path:
 

@@ -85,12 +85,13 @@ the release tag and publish only after CI passes for the release commit.
 
 ## Credits
 
-Developed by Adam Patterson in collaboration with OpenAI Codex and Anthropic
-Claude. Codex contributed the implementation, Python validation and
-visualization tools, documentation, and automated tests. Claude contributed the
-Claude-specific installation, invocation, and `AGENTS.md` troubleshooting
-documentation. Adam guided the concept, scope, and editorial direction, and
-conducted practical testing.
+Developed by Adam Patterson in collaboration with OpenAI Codex and Claude Code
+(Sonnet 5.5). Codex contributed the implementation, Python validation and
+visualization tools, documentation, and automated tests. Claude Code contributed
+the Claude-specific installation, invocation, and `AGENTS.md` troubleshooting
+documentation, and the split of client guidance into per-client guides. Adam
+guided the concept, scope, and editorial direction, and conducted practical
+testing.
 
 ## License
 

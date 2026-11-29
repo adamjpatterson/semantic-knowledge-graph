@@ -166,52 +166,21 @@ the `AGENTS.md`, Claude Code imported its contents into context, treating
 an unrelated file whose name matches a directive such as `prefix` or `base`.
 Language tags were not tested.
 
-To keep the graph in `KNOWLEDGE.ttl` and still give Claude the file's text
-unparsed, choose one of these.
-
-#### Read it on demand
-
-Link the file from `AGENTS.md` or `CLAUDE.md` with a plain instruction:
+To avoid this, keep the graph in `KNOWLEDGE.ttl` and have Claude read it on
+demand. Link the file from `AGENTS.md` or `CLAUDE.md` with a plain instruction:
 
 ```markdown
 When you need project knowledge, read `KNOWLEDGE.ttl`.
 ```
 
 The backticks keep the path literal, so Claude reads the file with its Read tool
-when needed. Nothing is loaded at session start, and the file has no size limit.
+when needed. The file is not import-parsed, and it has no size limit.
 
-#### Load it at session start with a hook
+Two alternatives are not suitable for typical graphs:
 
-A `SessionStart` hook adds its output to Claude's context at the start of the
-session, as plain text with no import parsing. Add this to `.claude/settings.json`
-(shareable with your project) or `~/.claude/settings.json`:
-
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          { "type": "command", "command": "cat \"$CLAUDE_PROJECT_DIR/KNOWLEDGE.ttl\"" }
-        ]
-      }
-    ]
-  }
-}
-```
-
-In a check with Claude Code 2.1.287, a 2.4 KB graph arrived complete, and a file
-named `prefix` next to it was not imported. Hook output is capped at 10,000
-characters. A 30 KB test graph was saved to a file instead, and Claude received
-only a preview of about 2 KB, cut off partway through, with a note giving the
-saved file's path. Use the hook only for graphs under that limit, and use the
-on-demand instruction for larger ones. See the
-[Claude Code hooks documentation](https://code.claude.com/docs/en/hooks).
-
-#### Import it with `@KNOWLEDGE.ttl`
-
-An `@KNOWLEDGE.ttl` import is a valid way to load the file at session start. It
-adds the whole graph to context every session, like saving the graph to
-`AGENTS.md`, and Claude Code recommends keeping instruction files under about
-200 lines. Imported files can import other files, so the graph's `@prefix`
-lines may be parsed as imports as well; this was not tested.
+- **`@KNOWLEDGE.ttl` import:** Claude Code documents that imported files can
+  import other files, so the graph's own `@prefix` lines are exposed to the same
+  parsing. The import also loads the whole graph every session.
+- **`SessionStart` hook that prints the file:** Hook output is capped at 10,000
+  characters. In a check with Claude Code 2.1.287, a 30 KB graph was reduced to
+  a preview of about 2 KB, cut off partway through.

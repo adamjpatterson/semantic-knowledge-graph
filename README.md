@@ -41,6 +41,8 @@ research notes, separate from the installed skill’s instructions.
 
 ## Development
 
+### Software tests
+
 The full test suite requires Python 3.10+ and Node.js 22+. From the repository root, use
 your chosen Python environment and run:
 
@@ -54,21 +56,29 @@ Both test commands must pass. CI runs them on Linux and macOS with Python 3.10 a
 plus Python 3.13 on Linux. See [tests/README.md](tests/README.md) for coverage and
 verification limits. No browser is required for these checks.
 
-Agent-output evaluations are under development and are not yet operational. The draft
-cases and comparison procedure are in [evals/](evals/README.md); no evaluation runs have
-been completed. The software tests above are operational and run in CI.
+### Runtime dependencies
 
 Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). The generated HTML viewer works
 offline. Scripts read explicitly supplied local Turtle files and do not dereference
 source URLs or imports. Use trusted graph inputs and normal resource limits for very
 large files.
 
+### Maintaining both packages
+
 Shared files (`LICENSE`, `requirements.txt`, `scripts/`, `assets/`, and the
 visualization references) must stay identical across packages; the tests enforce this.
 Change them in both packages together.
 
+### Releases
+
 For each release, keep the quoted `metadata.version` in each package's `SKILL.md`
 aligned with the release tag and publish only after CI passes for the release commit.
+
+### Evaluations (under development)
+
+Agent-output evaluations are not yet operational. Draft cases and a proposed comparison
+procedure are available in [evals/](evals/README.md). No evaluation runs have been
+completed.
 
 ## Credits
 

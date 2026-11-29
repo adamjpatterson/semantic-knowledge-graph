@@ -49,6 +49,10 @@ Both test commands must pass. CI runs them on Linux and macOS with Python 3.10
 and 3.14, plus Python 3.13 on Linux. See [tests/README.md](tests/README.md) for
 coverage and verification limits. No browser is required for these checks.
 
+Agent-output evaluations are separate from the software tests. See
+[evals/](evals/README.md) for the initial construction cases and comparison
+procedure.
+
 Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). The generated HTML viewer works offline. Scripts read explicitly supplied local Turtle files and do
 not dereference source URLs or imports. Use trusted graph inputs and normal
 resource limits for very large files.

@@ -30,8 +30,8 @@ reports when loading this skill) and use the chosen graph path:
 python <skill-dir>/scripts/validate_graph.py KNOWLEDGE.ttl
 ```
 
-Validation checks structure, not factual correctness. Use `--namespace` to
-optionally check local definitions; see `validate_graph.py --help` for options.
+Use `--namespace` to check local definitions when needed; see
+`validate_graph.py --help` for options.
 
 ## Visualize the graph
 

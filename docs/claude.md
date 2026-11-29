@@ -31,6 +31,10 @@ git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
 
 ### Create the graph
 
+The agent reads the resource, constructs and saves the Turtle graph, then runs
+structural validation and reports the results. Validation checks structure, not
+factual accuracy.
+
 Invoke the installed skill, replacing square-bracket placeholders with your
 values:
 
@@ -51,9 +55,23 @@ For example:
 | Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
 | Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`. Prefer `KNOWLEDGE.ttl` over `AGENTS.md`; see [Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files) |
 
+The skill's instructions specify a single, self-contained, connected graph,
+optimized for AI reasoning, in Turtle.
+
+The skill writes `AGENTS.md` only when explicitly requested. When an existing
+file is updated or replaced with authorization, applicable project guidance is
+preserved as Turtle comments or graph statements, keeping the complete file
+valid Turtle. Platform-specific considerations for that destination appear under
+[Configuration and troubleshooting](#configuration-and-troubleshooting).
+
 ### Visualize the graph
 
-Use an existing Turtle graph as the input:
+In a separate task, the agent reads the saved graph and exports the requested
+views. You can then open them in a compatible viewer. The input is an existing
+Turtle graph.
+
+Invoke the installed skill, replacing square-bracket placeholders with your
+values:
 
 ```text
 /semantic-knowledge-graph Visualize [graph path] as [formats]. Save the views to [output directory].
@@ -72,16 +90,42 @@ For example:
 | Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
 | Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
+Generating the files does not require a browser. If one is available, open the
+HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for
+the static diagram or a Mermaid-capable viewer for the Mermaid exports.
+
+The HTML viewer embeds everything it needs: no server, network access,
+JavaScript package installation, or CDN is needed. Search for an entity, click
+a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
+The **Complete graph** view includes every subject/object node and one directed
+edge per triple. Export the current view as SVG.
+
+Output filenames follow the input graph name. Existing outputs require an
+explicit replacement request or a different output directory or filename stem.
+
+Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid
+`.md`, and Mermaid host configuration `.mermaid-config.json`, alongside HTML.
+The HTML visualizes the RDF directly and is independent of Mermaid.
+
+Large graphs may be too dense for a useful static image. Use search and local
+neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
+out even when syntax is valid; see [visualization tools](../references/visualization-tools.md).
+
 ## Configuration and troubleshooting
 
 ### Choosing AGENTS.md as the destination
 
-Saving the graph to `AGENTS.md` may be preferable when it should inform every
-session: Claude Code (v2.1.277 or later) loads applicable `AGENTS.md` files at
-session start, placing the graph in context from the beginning rather than after
-a later file-reading tool call. This is the same file Codex reads, so one graph
-can serve both agents. See the
+Claude Code (v2.1.277 or later) loads applicable `AGENTS.md` files at session
+start, which would place a graph saved there in context from the beginning
+rather than after a later file-reading tool call. This is the same file Codex
+reads, so one graph could serve both agents. See the
 [Claude Code memory guide](https://code.claude.com/docs/en/memory#agents-md).
+
+For Claude, this guide nevertheless recommends `KNOWLEDGE.ttl`. A graph in
+`AGENTS.md` must remain valid Turtle, and its `@prefix` lines may collide with
+Claude's import syntax; see
+[Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files).
+The sections below apply if you save the graph to `AGENTS.md` anyway.
 
 ### A graph saved to AGENTS.md is not loaded or is too large
 

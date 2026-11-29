@@ -12,6 +12,10 @@ examples, hierarchies, or other structures where they help represent its meaning
 After the graph’s vocabulary emerges, describe its introduced classes and properties
 in the same Turtle file using RDF Schema, making their intended meanings explicit.
 
+Model the meaning of the source material rather than reproducing it. Link to
+supporting files or passages instead of embedding their full contents, unless
+explicitly requested.
+
 Replace square-bracket placeholders with the resource and output path.
 The default destination is `KNOWLEDGE.ttl`.
 

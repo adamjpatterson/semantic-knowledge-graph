@@ -11,12 +11,13 @@ and Markdown.
 
 ## Install the skill
 
-Some agents discover skills in `.agents/skills`. Others use a different
-directory; use the location supported by your agent. Choose either installation
-scope below, or copy this repository's contents into a folder named
-`semantic-knowledge-graph` in the appropriate skills directory.
+Agents discover skills in different directories. Choose your agent, then
+either installation scope, or copy this repository's contents into a folder
+named `semantic-knowledge-graph` in the skills directory your agent supports.
 
-### User-level installation
+### Codex
+
+#### User-level installation
 
 Install for use across projects:
 
@@ -25,13 +26,34 @@ git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
   "$HOME/.agents/skills/semantic-knowledge-graph"
 ```
 
-### Project-level installation
+#### Project-level installation
 
 Run from your project root to install for that project:
 
 ```bash
 git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
   .agents/skills/semantic-knowledge-graph
+```
+
+### Claude
+
+#### User-level installation
+
+Install for use across projects:
+
+```bash
+git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
+  "$HOME/.claude/skills/semantic-knowledge-graph"
+```
+
+#### Project-level installation
+
+Run from your project root to install for that project; commit it to share the
+skill with your team:
+
+```bash
+git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git \
+  .claude/skills/semantic-knowledge-graph
 ```
 
 ## Use the skill
@@ -45,22 +67,36 @@ factual accuracy.
 Invoke the installed skill, replacing square-bracket placeholders with your
 values:
 
+**Codex**
+
 ```text
 Use $semantic-knowledge-graph to construct a knowledge graph of [resource]. Save it to [destination].
+```
+
+**Claude**
+
+```text
+/semantic-knowledge-graph Construct a knowledge graph of [resource]. Save it to [destination].
 ```
 
 #### Anatomy of the creation prompt
 
 | Part | Example | Purpose |
 | --- | --- | --- |
-| Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill; invocation syntax may vary by agent |
+| Skill invocation | `Use $semantic-knowledge-graph` (Codex) or `/semantic-knowledge-graph` (Claude) | Selects the skill; Claude also loads it automatically when a request matches its description |
 | Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
 | Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
 | Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 
 For example:
 
+Codex:
+
 > Use $semantic-knowledge-graph to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+
+Claude:
+
+> /semantic-knowledge-graph Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
@@ -78,22 +114,36 @@ views. You can then open them in a compatible viewer.
 
 Use an existing Turtle graph as the input:
 
+**Codex**
+
 ```text
 Use $semantic-knowledge-graph to visualize [graph path] as [formats]. Save the views to [output directory].
+```
+
+**Claude**
+
+```text
+/semantic-knowledge-graph Visualize [graph path] as [formats]. Save the views to [output directory].
 ```
 
 #### Anatomy of the visualization prompt
 
 | Part | Example | Purpose |
 | --- | --- | --- |
-| Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill; invocation syntax may vary by agent |
+| Skill invocation | `Use $semantic-knowledge-graph` (Codex) or `/semantic-knowledge-graph` (Claude) | Selects the skill; Claude also loads it automatically when a request matches its description |
 | Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
 | Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
 | Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 For example:
 
+Codex:
+
 > Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+
+Claude:
+
+> /semantic-knowledge-graph Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
 Generating the files does not require a browser. If one is available, open the
 HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for
@@ -171,6 +221,40 @@ Alternatively, keep the graph in a separate Turtle file and use a short
 the file does not automatically include its contents in the prompt.
 See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance).
 
+### Claude
+
+#### Choosing AGENTS.md as the destination
+
+Saving the graph to `AGENTS.md` may be preferable when it should inform every
+session: Claude Code (v2.1.277 or later) loads applicable `AGENTS.md` files at
+session start, placing the graph in context from the beginning rather than after
+a later file-reading tool call. This is the same file Codex reads, so one graph
+can serve both agents. See the
+[Claude Code memory guide](https://code.claude.com/docs/en/memory#agents-md).
+
+#### A graph saved to AGENTS.md is not loaded or is too large
+
+By default, Claude reads `AGENTS.md` only when there is no `CLAUDE.md`,
+`.claude/CLAUDE.md`, or `CLAUDE.local.md` in the working directory or any
+directory above it. If one exists, Claude reads those files instead and ignores
+`AGENTS.md`. To fix this, either:
+
+- type `/config` and set **Project instructions** to `claude-md-and-agents-md`; or
+- put an `@AGENTS.md` import at the top of the `CLAUDE.md`. A sentence asking
+  Claude to read the file is not an import.
+
+Some sessions cannot read `AGENTS.md` directly, such as older Claude Code
+versions or a disabled built-in plugin; use the `@AGENTS.md` import there.
+
+Claude Code recommends keeping each instruction file under 200 lines, warns at
+startup about longer ones, and skips files over 4 MiB. Because a graph is
+loaded into context every session, a large graph in `AGENTS.md` is costly even
+below those limits. Alternatively, keep the graph in a separate Turtle file and
+tell Claude in `AGENTS.md` to read it when needed. Do not use an `@KNOWLEDGE.ttl`
+import for this: imported files load with the file that imports them, so an
+import does not reduce context cost.
+See the [Claude Code memory guide](https://code.claude.com/docs/en/memory#my-claude-md-is-too-large).
+
 ## What's included
 
 | File or directory | Purpose |
@@ -212,10 +296,12 @@ the release tag and publish only after CI passes for the release commit.
 
 ## Credits
 
-Developed by Adam Patterson in collaboration with OpenAI Codex. Codex contributed
-the implementation, Python validation and visualization tools, documentation,
-and automated tests. Adam guided the concept, scope, and editorial direction,
-and conducted practical testing.
+Developed by Adam Patterson in collaboration with OpenAI Codex and Anthropic
+Claude. Codex contributed the implementation, Python validation and
+visualization tools, documentation, and automated tests. Claude contributed the
+Claude-specific installation, invocation, and `AGENTS.md` troubleshooting
+documentation. Adam guided the concept, scope, and editorial direction, and
+conducted practical testing.
 
 ## License
 

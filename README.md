@@ -207,9 +207,8 @@ opening the HTML. Scripts read explicitly supplied local Turtle files and do
 not dereference source URLs or imports. Use trusted graph inputs and normal
 resource limits for very large files.
 
-Before the next release, add `metadata.version` to `SKILL.md` as a quoted string
-matching that release version. It is currently omitted because `main` has
-changed since the published release.
+For each release, keep the quoted `metadata.version` in `SKILL.md` aligned with
+the release tag and publish only after CI passes for the release commit.
 
 ## Credits
 

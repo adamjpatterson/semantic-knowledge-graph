@@ -12,23 +12,25 @@ Choose either the [user-level installation](#user-level-installation) or the
 
 ### User-level installation
 
-For use across projects, clone this repository and copy the package into
-`~/.config/opencode/skills/`:
+Enter this in OpenCode for use across projects:
 
-```bash
-git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git
-mkdir -p "$HOME/.config/opencode/skills"
-cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-opencode "$HOME/.config/opencode/skills/"
+```text
+Install the semantic-knowledge-graph-opencode skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-opencode, into ~/.config/opencode/skills/semantic-knowledge-graph-opencode. Include the complete package and preserve any existing local edits.
 ```
 
 ### Project-level installation
 
-From the destination project's root, copy the package into `.opencode/skills/`:
+Open OpenCode in the destination project and enter:
 
-```bash
-mkdir -p .opencode/skills
-cp -R /path/to/semantic-knowledge-graph/skills/semantic-knowledge-graph-opencode .opencode/skills/
+```text
+Install the semantic-knowledge-graph-opencode skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-opencode, into this project's .opencode/skills/semantic-knowledge-graph-opencode. Include the complete package and preserve any existing local edits.
 ```
+
+### Manual installation
+
+Alternatively, clone this repository and copy the complete
+`skills/semantic-knowledge-graph-opencode/` folder into
+`~/.config/opencode/skills/` for personal use or `.opencode/skills/` in your project.
 
 The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
 `references/`, `scripts/`, and `assets/`.
@@ -204,9 +206,11 @@ tools](../skills/semantic-knowledge-graph-opencode/references/visualization-tool
 
 The automated package checks verify metadata, local links, and equality of the
 shared tools and viewer. They do not run OpenCode or verify skill invocation or
-instruction-file loading. Before claiming runtime compatibility, record a manual
-installation and invocation check, including the OpenCode version, model, and
-observed results. This review has not independently performed that check.
+instruction-file loading. The project-level installation prompt above was manually
+reported to work on November 29, 2026. The user-level prompt follows the same method
+with a different destination and has not been separately tested. The OpenCode version
+and model were not recorded; skill invocation and graph construction were not verified
+as part of this installation check.
 
 #### The graph is large
 

@@ -22,7 +22,7 @@ class CommandLineTests(unittest.TestCase):
 
     def run_command(self, command, *args):
         return subprocess.run(
-            [sys.executable, str(ROOT / 'scripts' / command), *map(str, args)],
+            [sys.executable, str(ROOT / 'skills' / 'semantic-knowledge-graph-codex' / 'scripts' / command), *map(str, args)],
             cwd=self.directory, capture_output=True, text=True, timeout=30,
         )
 

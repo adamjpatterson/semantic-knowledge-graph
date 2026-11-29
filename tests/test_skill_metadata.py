@@ -6,11 +6,12 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = ROOT / 'skills/semantic-knowledge-graph-codex'
 
 
 class SkillMetadataTests(unittest.TestCase):
     def test_frontmatter_uses_supported_fields_and_types(self):
-        parts = (ROOT / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)
+        parts = (PACKAGE / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)
         self.assertEqual(parts[0], '')
         self.assertEqual(len(parts), 3)
         metadata = yaml.safe_load(parts[1])
@@ -30,14 +31,14 @@ class SkillMetadataTests(unittest.TestCase):
             self.assertIsInstance(value, str)
 
     def test_skill_and_readme_links_resolve_locally(self):
-        for name in ['SKILL.md', 'README.md']:
-            for link in re.findall(r'\]\(([^)]+)\)', (ROOT / name).read_text(encoding='utf-8')):
+        for document in [PACKAGE / 'SKILL.md', ROOT / 'README.md', ROOT / 'docs/codex.md']:
+            for link in re.findall(r'\]\(([^)]+)\)', document.read_text(encoding='utf-8')):
                 if '://' not in link and not link.startswith('#'):
-                    with self.subTest(document=name, link=link):
-                        self.assertTrue((ROOT / link.split('#')[0]).exists())
+                    with self.subTest(document=document, link=link):
+                        self.assertTrue((document.parent / link.split('#')[0]).exists())
 
     def test_interface_prompt_invokes_the_skill(self):
-        metadata = yaml.safe_load((ROOT / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1])
-        interface = yaml.safe_load((ROOT / 'agents/openai.yaml').read_text(encoding='utf-8'))['interface']
+        metadata = yaml.safe_load((PACKAGE / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[1])
+        interface = yaml.safe_load((PACKAGE / 'agents/openai.yaml').read_text(encoding='utf-8'))['interface']
         self.assertIn('$' + metadata['name'], interface['default_prompt'])
         self.assertTrue(25 <= len(interface['short_description']) <= 64)

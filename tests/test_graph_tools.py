@@ -12,7 +12,7 @@ from rdflib import Graph, Literal, Namespace, RDF, URIRef, XSD
 from rdflib.util import from_n3
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT / 'skills' / 'semantic-knowledge-graph-codex' / 'scripts'))
 from export_graph import export, graph_data, html_text, svg_text, to_mermaid
 from graph_io import load_graph, resource_components
 from validate_graph import validate
@@ -199,10 +199,10 @@ class GraphToolsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             bad = Path(directory) / 'bad.ttl'
             bad.write_text('not valid turtle !!')
-            result = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'validate_graph.py'), str(bad)], capture_output=True, text=True)
+            result = subprocess.run([sys.executable, str(ROOT / 'skills' / 'semantic-knowledge-graph-codex' / 'scripts' / 'validate_graph.py'), str(bad)], capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(json.loads(result.stdout)['valid'])
-            result = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'export_graph.py'), str(bad), '--output-dir', str(Path(directory) / 'out')], capture_output=True, text=True)
+            result = subprocess.run([sys.executable, str(ROOT / 'skills' / 'semantic-knowledge-graph-codex' / 'scripts' / 'export_graph.py'), str(bad), '--output-dir', str(Path(directory) / 'out')], capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse((Path(directory) / 'out').exists())
 

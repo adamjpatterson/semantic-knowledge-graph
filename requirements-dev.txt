@@ -1,2 +1,2 @@
--r requirements.txt
+-r skills/semantic-knowledge-graph-codex/requirements.txt
 PyYAML>=6,<7

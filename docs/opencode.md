@@ -1,6 +1,9 @@
 # Semantic Knowledge Graph for OpenCode
 
-These instructions target `main` as an installation source.
+These instructions target `main` as an installation source and the OpenCode V2
+skill interface documented in the [OpenCode skills guide](https://opencode.ai/docs/skills/).
+The OpenCode package is not included in the published `v0.3.0` release.
+Compatibility with earlier OpenCode versions has not been established.
 
 ## Install the skill
 
@@ -45,7 +48,8 @@ Restart OpenCode if the installed skill does not appear.
 The agent reads the resource, constructs and saves the Turtle graph, then runs
 structural validation and reports the results.
 
-Mention the skill by ID, replacing square-bracket placeholders with your values:
+In OpenCode V2, mention the skill by ID, replacing square-bracket placeholders
+with your values:
 
 ```text
 @semantic-knowledge-graph-opencode Construct a knowledge graph of [resource]. Save it to [destination].
@@ -168,14 +172,28 @@ tools](../skills/semantic-knowledge-graph-opencode/references/visualization-tool
 
 #### Loading the graph into a session
 
-OpenCode does not load the graph automatically. Ask the agent to read it when you
-need it:
+A graph saved separately as `KNOWLEDGE.ttl` is not automatically loaded just
+because it exists. Ask the agent to read it when you need it:
 
 > Read KNOWLEDGE.ttl in full.
 
 Or keep the graph in a separate Turtle file and add a short instruction to
 `AGENTS.md` asking the agent to read it when relevant. A reference to the file does
-not automatically include its contents in the prompt.
+not automatically include its contents in the prompt. The agent decides when to
+follow that instruction based on the request and its context.
+
+If you explicitly save the graph itself to an applicable `AGENTS.md`, OpenCode
+loads it through its instruction-file mechanism. That differs from naming a
+separate Turtle file in a plain instruction. See the [OpenCode instructions
+guide](https://opencode.ai/docs/instructions/) for discovery and loading behavior.
+
+#### Compatibility checks
+
+The automated package checks verify metadata, local links, and equality of the
+shared tools and viewer. They do not run OpenCode or verify skill invocation or
+instruction-file loading. Before claiming runtime compatibility, record a manual
+installation and invocation check, including the OpenCode version, model, and
+observed results. This review has not independently performed that check.
 
 #### The graph is large
 

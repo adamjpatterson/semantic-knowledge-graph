@@ -53,16 +53,13 @@ For example:
 | Skill invocation | `/semantic-knowledge-graph` | Selects the skill; Claude Code also loads it automatically when a request matches its description |
 | Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
 | Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
-| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`. Prefer `KNOWLEDGE.ttl` over `AGENTS.md`; see [Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files) |
+| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
 
-The skill writes `AGENTS.md` only when explicitly requested. When an existing
-file is updated or replaced with authorization, applicable project guidance is
-preserved as Turtle comments or graph statements, keeping the complete file
-valid Turtle. Platform-specific considerations for that destination appear under
-[Configuration and troubleshooting](#configuration-and-troubleshooting).
+Platform-specific considerations for making the graph available to Claude appear
+under [Configuration and troubleshooting](#configuration-and-troubleshooting).
 
 ### Visualize the graph
 
@@ -86,7 +83,7 @@ For example:
 | Part | Example | Purpose |
 | --- | --- | --- |
 | Skill invocation | `/semantic-knowledge-graph` | Selects the skill; Claude Code also loads it automatically when a request matches its description |
-| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl`. Do not specify a Turtle-formatted `AGENTS.md`; see [Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files) |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` |
 | Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
 | Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
@@ -113,70 +110,37 @@ out even when syntax is valid; see [visualization tools](../references/visualiza
 
 ## Configuration and troubleshooting
 
-### Choosing AGENTS.md as the destination
+### Keeping the graph available to Claude
 
-Claude Code (v2.1.277 or later) loads applicable `AGENTS.md` files at session
-start, which would place a graph saved there in context from the beginning
-rather than after a later file-reading tool call. This is the same file Codex
-reads, so one graph could serve both agents. See the
-[Claude Code memory guide](https://code.claude.com/docs/en/memory#agents-md).
-
-For Claude, this guide nevertheless recommends `KNOWLEDGE.ttl`. A graph in
-`AGENTS.md` must remain valid Turtle, and its `@prefix` lines are parsed as
-imports by Claude Code; see
-[Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files).
-The sections below apply if you save the graph to `AGENTS.md` anyway.
-
-### A graph saved to AGENTS.md is not loaded or is too large
-
-By default, Claude reads `AGENTS.md` only when there is no `CLAUDE.md`,
-`.claude/CLAUDE.md`, or `CLAUDE.local.md` in the working directory or any
-directory above it. If one exists, Claude reads those files instead and ignores
-`AGENTS.md`. To fix this, either:
-
-- type `/config` and set **Project instructions** to `claude-md-and-agents-md`; or
-- put an `@AGENTS.md` import at the top of the `CLAUDE.md`. A sentence asking
-  Claude to read the file is not an import.
-
-Some sessions cannot read `AGENTS.md` directly, such as older Claude Code
-versions or a disabled built-in plugin; use the `@AGENTS.md` import there.
-
-Claude Code recommends keeping each instruction file under 200 lines, warns at
-startup about longer ones, and skips files over 4 MiB. Because a graph is
-loaded into context every session, a large graph in `AGENTS.md` is costly even
-below those limits. Alternatively, keep the graph in a separate Turtle file and
-tell Claude in `AGENTS.md` to read it when needed. Do not use an `@KNOWLEDGE.ttl`
-import for this: imported files load with the file that imports them, so an
-import does not reduce context cost.
-See the [Claude Code memory guide](https://code.claude.com/docs/en/memory#my-claude-md-is-too-large).
-
-### Turtle `@` lines in instruction files
-
-Claude Code treats `@path` outside Markdown code spans and fenced code blocks as
-an import. Turtle uses the same character for `@prefix` and `@base` directives
-and for language tags such as `"text"@en`. A graph saved directly to `AGENTS.md`
-or `CLAUDE.md` cannot be fenced without ceasing to be valid Turtle, so those
-lines are exposed to import parsing.
-
-In a check with Claude Code 2.1.287, an `AGENTS.md` beginning with
-`@prefix q: <urn:example:queue:> .` was loaded normally, and no warning
-appeared for the unresolved imports. When a file named `prefix` existed next to
-the `AGENTS.md`, Claude Code imported its contents into context, treating
-`@prefix` as a path. Directives are therefore usually harmless but can pull in
-an unrelated file whose name matches a directive such as `prefix` or `base`.
-Language tags were not tested.
-
-To avoid this, keep the graph in `KNOWLEDGE.ttl` and have Claude read it on
-demand. Link the file from `AGENTS.md` or `CLAUDE.md` with a plain instruction:
+Save the graph to a Turtle file such as `KNOWLEDGE.ttl`. To let Claude find it
+in every session, add a plain instruction to your project's `CLAUDE.md`:
 
 ```markdown
 When you need project knowledge, read `KNOWLEDGE.ttl`.
 ```
 
 The backticks keep the path literal, so Claude reads the file with its Read tool
-when needed. The file is not import-parsed, and it has no size limit.
+when needed. The file is not import-parsed, and it has no size limit. Nothing is
+loaded at session start.
 
-Two alternatives are not suitable for typical graphs:
+### Why not paste or import the graph?
+
+Claude Code treats `@path` outside Markdown code spans and fenced code blocks as
+an import. Turtle uses the same character for `@prefix` and `@base` directives
+and for language tags such as `"text"@en`, so a graph pasted into `CLAUDE.md`
+would be exposed to import parsing.
+
+In a check with Claude Code 2.1.287, a `CLAUDE.md` beginning with
+`@prefix q: <urn:example:queue:> .` was loaded normally, and no warning
+appeared for the unresolved imports. When a file named `prefix` existed next to
+the `CLAUDE.md`, Claude Code imported its contents into context, treating
+`@prefix` as a path. Directives are therefore usually harmless but can pull in
+an unrelated file whose name matches a directive such as `prefix` or `base`.
+Language tags were not tested.
+
+Pasting the graph also loads all of it every session, and Claude Code
+recommends keeping instruction files under about 200 lines. Two other ways of
+loading the graph at session start are not suitable for typical graphs:
 
 - **`@KNOWLEDGE.ttl` import:** Claude Code documents that imported files can
   import other files, so the graph's own `@prefix` lines are exposed to the same

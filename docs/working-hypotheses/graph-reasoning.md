@@ -1,0 +1,53 @@
+# Graph reasoning: working hypothesis and considerations
+
+November 29, 2026
+
+These notes guide discussion and future evaluation; they are not additional instructions
+for graph construction.
+
+## Hypothesis
+
+**The structure itself may help a large language model reason about the resource and
+find relevant supporting detail.** An explicit graph can represent key concepts and
+meaningful relationships, with concise descriptions and links to supporting sources,
+without placing every source detail in context.
+
+Source links do not include the linked contents in context. The graph must carry enough
+meaning to interpret its concepts and relationships; further detail requires retrieval
+from accessible sources. Sources can be local files, document passages, or URLs.
+
+RDF and Turtle do not require a predefined schema. The graph’s vocabulary and
+organization can emerge from the material, with explicit property definitions added
+where they help clarify meaning.
+
+Depending on your material, the graph may reveal rules, timelines, examples,
+hierarchies, or other useful structures. These can emerge from the resource without
+being prescribed in advance.
+
+## Considerations
+
+| Consideration                        | Applicability across resources                                                | Current treatment                                                          |
+| ------------------------------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Explicit relationships               | Broad; central to the hypothesis                                              | Keep in the construction prompt                                            |
+| Concise descriptions                 | Broad; make concepts and relationships interpretable                          | Keep in the construction prompt                                            |
+| Supporting sources                   | Broad, when available                                                         | Link to supporting detail; sources need not be online                      |
+| Vocabulary definitions               | Useful when a term or relationship has unclear meaning                        | Consider brief definitions where needed without requiring a fixed ontology |
+| Rules and constraints                | Relevant to APIs, procedures, policies, and other materials that express them | Include when supported by the resource                                     |
+| Coverage                             | Broad concern; completeness depends on scope and resource size                | Preserve requested scope without assuming exhaustive representation        |
+| Uncertainty and conflicting evidence | Relevant when sources are incomplete or disagree                              | Preserve meaningful qualifications                                         |
+| Connectivity                         | Requested structural property                                                 | Validate connectivity while examining whether links convey useful meaning  |
+
+## Connectivity and meaning
+
+A graph can pass connectivity checks through a common membership node without expressing
+useful relationships among its concepts. Structural validation alone does not establish
+semantic usefulness, source accuracy, or reasoning quality.
+
+## Questions for future evaluation
+
+- What contribution comes from explicit relationships versus concise prose?
+- How much supporting detail belongs in the graph, and when is retrieval useful?
+- Which structures emerge usefully across different resource types?
+
+These questions remain open. The current prompt expresses an intended purpose, not a
+demonstrated optimization or improvement in reasoning.

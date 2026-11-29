@@ -4,8 +4,8 @@ These instructions target `main` as an installation source.
 
 ## Install the skill
 
-Copy the complete `skills/semantic-knowledge-graph-codex/` folder into your
-chosen skills directory. Install at one scope to avoid duplicate entries.
+Copy the complete `skills/semantic-knowledge-graph-codex/` folder into your chosen
+skills directory. Install at one scope to avoid duplicate entries.
 
 ### User-level installation
 
@@ -26,10 +26,10 @@ Use $skill-installer to install the semantic-knowledge-graph-codex skill from ad
 ### Manual installation
 
 Clone this repository, then copy `skills/semantic-knowledge-graph-codex/` into
-`~/.agents/skills/` for personal use or `.agents/skills/` in your project.
-The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
-`agents/`, `references/`, `scripts/`, and `assets/`.
-Restart Codex if the installed skill does not appear.
+`~/.agents/skills/` for personal use or `.agents/skills/` in your project. The
+destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`, `agents/`,
+`references/`, `scripts/`, and `assets/`. Restart Codex if the installed skill does not
+appear.
 
 ## Use the skill
 
@@ -38,8 +38,7 @@ Restart Codex if the installed skill does not appear.
 The agent reads the resource, constructs and saves the Turtle graph, then runs
 structural validation and reports the results.
 
-Invoke the installed skill, replacing square-bracket placeholders with your
-values:
+Invoke the installed skill, replacing square-bracket placeholders with your values:
 
 ```text
 Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]. Save it to [destination].
@@ -57,21 +56,21 @@ For example:
 
 > Use $semantic-knowledge-graph-codex to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
-The skill calls for a single, connected Turtle graph to support reasoning by a
-large language model. It represents key concepts and relationships with concise
-descriptions and links to supporting detail. Its organization emerges from the
-material rather than a prescribed ontology.
+The skill calls for a single, connected Turtle graph to support reasoning by a large
+language model. It represents key concepts and relationships with concise descriptions
+and links to supporting detail. Its organization emerges from the material rather than a
+prescribed ontology.
 
-The skill writes `AGENTS.md` only when explicitly requested. When an existing
-file is updated or replaced with authorization, applicable project guidance is
-preserved as Turtle comments or graph statements, keeping the complete file
-valid Turtle. Platform-specific considerations for that destination appear under
-[Configuration and troubleshooting](#configuration-and-troubleshooting).
+The skill writes `AGENTS.md` only when explicitly requested. When an existing file is
+updated or replaced with authorization, applicable project guidance is preserved as
+Turtle comments or graph statements, keeping the complete file valid Turtle.
+Platform-specific considerations for that destination appear under [Configuration and
+troubleshooting](#configuration-and-troubleshooting).
 
 ### Visualize the graph
 
-In a separate task, the agent reads the saved graph and exports the requested
-views. You can then open them in a compatible viewer.
+In a separate task, the agent reads the saved graph and exports the requested views. You
+can then open them in a compatible viewer.
 
 Use an existing Turtle graph as the input:
 
@@ -92,38 +91,39 @@ For example:
 
 > Use $semantic-knowledge-graph-codex to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
-Generating the files does not require a browser. If one is available, open the
-HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for
-the static diagram or a Mermaid-capable viewer for the Mermaid exports.
+Generating the files does not require a browser. If one is available, open the HTML to
+explore the graph offline. Alternatively, use an SVG-capable viewer for the static
+diagram or a Mermaid-capable viewer for the Mermaid exports.
 
-The HTML viewer embeds everything it needs: no server, network access,
-JavaScript package installation, or CDN is needed. Search for an entity, click
-a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
-Choose a view according to what you want to explore:
+The HTML viewer embeds everything it needs: no server, network access, JavaScript
+package installation, or CDN is needed. Search for an entity, click a node to inspect
+its neighbors and RDF facts, drag to pan, and scroll to zoom. Choose a view according to
+what you want to explore:
 
-| View | Shows |
-| --- | --- |
-| **Overview** | Up to 60 resources with the most connections, and the relationships between them |
-| **Selected neighborhood** | The selected node and its directly connected resources; selecting a node opens this view |
-| **All resources** | Every nonliteral subject/object node and the relationships between those nodes |
-| **Complete graph** | Every subject/object node, including literal values, with one directed edge per RDF triple |
+| View                      | Shows                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| **Overview**              | Up to 60 resources with the most connections, and the relationships between them           |
+| **Selected neighborhood** | The selected node and its directly connected resources; selecting a node opens this view   |
+| **All resources**         | Every nonliteral subject/object node and the relationships between those nodes             |
+| **Complete graph**        | Every subject/object node, including literal values, with one directed edge per RDF triple |
 
-Literal values include text, numbers, and dates. All triples remain embedded in
-the HTML; the view changes only what is displayed. **Export view as SVG** saves
-all nodes and edges in the selected view, including those outside the visible
-area after panning or zooming. Selecting a node also shows its number of
-connected RDF triples in the details panel.
+Literal values include text, numbers, and dates. All triples remain embedded in the
+HTML; the view changes only what is displayed. **Export view as SVG** saves all nodes
+and edges in the selected view, including those outside the visible area after panning
+or zooming. Selecting a node also shows its number of connected RDF triples in the
+details panel.
 
-Output filenames follow the input graph name. Existing outputs require an
-explicit replacement request or a different output directory or filename stem.
+Output filenames follow the input graph name. Existing outputs require an explicit
+replacement request or a different output directory or filename stem.
 
-Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid
-`.md`, and Mermaid host configuration `.mermaid-config.json`, alongside HTML.
-The HTML visualizes the RDF directly and is independent of Mermaid.
+Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid `.md`,
+and Mermaid host configuration `.mermaid-config.json`, alongside HTML. The HTML
+visualizes the RDF directly and is independent of Mermaid.
 
 Large graphs may be too dense for a useful static image. Use search and local
-neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
-out even when syntax is valid; see [visualization tools](../skills/semantic-knowledge-graph-codex/references/visualization-tools.md).
+neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay out even
+when syntax is valid; see [visualization
+tools](../skills/semantic-knowledge-graph-codex/references/visualization-tools.md).
 
 ## Assumptions and limitations
 
@@ -145,7 +145,7 @@ out even when syntax is valid; see [visualization tools](../skills/semantic-know
   intended outcome, not a measured guarantee. A source link does not supply the
   source’s contents; the graph needs enough meaning for interpretation, and the
   agent needs access to retrieve further detail. See the
-  [working hypothesis and considerations](design/graph-reasoning.md).
+  [working hypothesis and considerations](working-hypotheses/graph-reasoning.md).
 
 ## Configuration and troubleshooting
 
@@ -153,31 +153,31 @@ out even when syntax is valid; see [visualization tools](../skills/semantic-know
 
 #### Choosing AGENTS.md as the destination
 
-Saving the graph to `AGENTS.md` may be preferable when it should inform every
-session: Codex loads applicable `AGENTS.md` instructions at startup, placing the
-graph early in context rather than after a later file-reading tool call. Keeping
-that content stable can improve opportunities for prompt-prefix cache reuse.
-Caching is based on matching eligible input prefixes, not filenames, so this
-placement does not guarantee a cache hit; other included content can also be
-cached. See the [Codex instruction guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-and [prompt-caching guide](https://developers.openai.com/api/docs/guides/prompt-caching).
+Saving the graph to `AGENTS.md` may be preferable when it should inform every session:
+Codex loads applicable `AGENTS.md` instructions at startup, placing the graph early in
+context rather than after a later file-reading tool call. Keeping that content stable
+can improve opportunities for prompt-prefix cache reuse. Caching is based on matching
+eligible input prefixes, not filenames, so this placement does not guarantee a cache
+hit; other included content can also be cached. See the [Codex instruction
+guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and [prompt-caching
+guide](https://developers.openai.com/api/docs/guides/prompt-caching).
 
 #### A graph saved to AGENTS.md is not fully loaded
 
-Codex's `project_doc_max_bytes` setting limits the combined instruction content
-loaded from applicable instruction files; the default is 32 KiB. A large graph
-saved to `AGENTS.md` can exceed that limit. This is an instruction-loading limit,
-not a Turtle file-size or prompt-cache limit.
+Codex's `project_doc_max_bytes` setting limits the combined instruction content loaded
+from applicable instruction files; the default is 32 KiB. A large graph saved to
+`AGENTS.md` can exceed that limit. This is an instruction-loading limit, not a Turtle
+file-size or prompt-cache limit.
 
-To increase it, set `project_doc_max_bytes` at the top level of your Codex
-`config.toml` (normally `~/.codex/config.toml`). For example, 128 KiB:
+To increase it, set `project_doc_max_bytes` at the top level of your Codex `config.toml`
+(normally `~/.codex/config.toml`). For example, 128 KiB:
 
 ```toml
 project_doc_max_bytes = 131072
 ```
 
 Choose a value that accommodates the graph and other applicable instructions.
-Alternatively, keep the graph in a separate Turtle file and use a short
-`AGENTS.md` instruction asking the agent to read it when needed. A reference to
-the file does not automatically include its contents in the prompt.
-See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance).
+Alternatively, keep the graph in a separate Turtle file and use a short `AGENTS.md`
+instruction asking the agent to read it when needed. A reference to the file does not
+automatically include its contents in the prompt. See the [Codex AGENTS.md
+guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance).

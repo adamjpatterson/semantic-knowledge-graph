@@ -1,0 +1,185 @@
+# Semantic Knowledge Graph for OpenCode
+
+These instructions target `main` as an installation source.
+
+## Install the skill
+
+Choose either the [user-level installation](#user-level-installation) or the
+[project-level installation](#project-level-installation) to avoid duplicate entries.
+
+### User-level installation
+
+For use across projects, clone this repository and copy the package into
+`~/.config/opencode/skills/`:
+
+```bash
+git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git
+mkdir -p "$HOME/.config/opencode/skills"
+cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-opencode "$HOME/.config/opencode/skills/"
+```
+
+### Project-level installation
+
+From the destination project's root, copy the package into `.opencode/skills/`:
+
+```bash
+mkdir -p .opencode/skills
+cp -R /path/to/semantic-knowledge-graph/skills/semantic-knowledge-graph-opencode .opencode/skills/
+```
+
+The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
+`references/`, `scripts/`, and `assets/`.
+
+OpenCode also discovers skills in `~/.agents/skills/` and `.agents/skills/`, so
+copying the package there works as well. See the [OpenCode skills
+guide](https://opencode.ai/docs/skills/) for discovery rules and precedence.
+
+### Post-installation steps
+
+Restart OpenCode if the installed skill does not appear.
+
+## Use the skill
+
+### Create the graph
+
+The agent reads the resource, constructs and saves the Turtle graph, then runs
+structural validation and reports the results.
+
+Mention the skill by ID, replacing square-bracket placeholders with your values:
+
+```text
+@semantic-knowledge-graph-opencode Construct a knowledge graph of [resource]. Save it to [destination].
+```
+
+The model can also load the skill itself with the `skill` tool using the ID
+`semantic-knowledge-graph-opencode`, or select it automatically from a request
+that matches its description.
+
+#### Anatomy of the creation prompt
+
+| Part             | Example                                  | Purpose                                                                                              |
+| ---------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Skill invocation | `@semantic-knowledge-graph-opencode`     | Loads the skill by ID; the model may also load it with the `skill` tool                              |
+| Resource         | `[resource]`                             | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Destination      | `Save it to [destination]`               | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
+
+#### Examples
+
+Documents in a local directory:
+
+> @semantic-knowledge-graph-opencode Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+
+Or, using a short page about the history of the Web:
+
+> @semantic-knowledge-graph-opencode Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
+
+The skill calls for a single, connected Turtle graph to support reasoning by a large
+language model. It represents key concepts and relationships with concise descriptions
+and links to supporting detail. Its organization emerges from the material rather than a
+prescribed ontology.
+
+The skill writes `AGENTS.md` only when explicitly requested. When an existing file is
+updated or replaced with authorization, applicable project guidance is preserved as
+Turtle comments or graph statements, keeping the complete file valid Turtle.
+
+### Visualize the graph
+
+In a separate task, the agent reads the saved graph and exports the requested views. You
+can then open them in a compatible viewer.
+
+Use an existing Turtle graph as the input:
+
+```text
+@semantic-knowledge-graph-opencode Visualize [graph path] as [formats]. Save the views to [output directory].
+```
+
+#### Anatomy of the visualization prompt
+
+| Part             | Example                              | Purpose                                                                                         |
+| ---------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Skill invocation | `@semantic-knowledge-graph-opencode` | Loads the skill                                                                                 |
+| Graph path       | `[graph path]`                       | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
+| Formats          | `[formats]`                          | Chooses HTML, SVG, Mermaid, Markdown, or a combination                                          |
+| Output directory | `[output directory]`                 | Optionally chooses where to save the generated views; defaults to `visualizations/`             |
+
+For example:
+
+> @semantic-knowledge-graph-opencode Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+
+Generating the files does not require a browser. If one is available, open the HTML to
+explore the graph offline. Alternatively, use an SVG-capable viewer for the static
+diagram or a Mermaid-capable viewer for the Mermaid exports.
+
+The HTML viewer embeds everything it needs: no server, network access, JavaScript
+package installation, or CDN is needed. Search for an entity, click a node to inspect
+its neighbors and RDF facts, drag to pan, and scroll to zoom. Choose a view according to
+what you want to explore:
+
+| View                      | Shows                                                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Overview**              | Up to 60 resources with the most connections, and the relationships between them                               |
+| **Selected neighborhood** | The selected node and its directly connected resources; selecting a node opens this view                      |
+| **All resources**         | Every nonliteral subject/object node and the relationships between those nodes                                 |
+| **Complete graph**        | Every subject/object node, including literal values, with one directed edge per RDF triple                     |
+
+Literal values include text, numbers, and dates. All triples remain embedded in the
+HTML; the view changes only what is displayed. **Export view as SVG** saves all nodes
+and edges in the selected view, including those outside the visible area after panning
+or zooming. Selecting a node also shows its number of connected RDF triples in the
+details panel.
+
+Output filenames follow the input graph name. Existing outputs require an explicit
+replacement request or a different output directory or filename stem.
+
+Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid `.md`,
+and Mermaid host configuration `.mermaid-config.json`, alongside HTML. The HTML
+visualizes the RDF directly and is independent of Mermaid.
+
+Large graphs may be too dense for a useful static image. Use search and local
+neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay out even
+when syntax is valid; see [visualization
+tools](../skills/semantic-knowledge-graph-opencode/references/visualization-tools.md).
+
+## Assumptions and limitations
+
+- **Resource access:** The agent needs access to the resource or supplied materials.
+- **Scope:** The request should identify the resource and intended scope clearly
+  enough for the agent to determine what to model.
+- **Destination:** If none is specified, the skill uses `KNOWLEDGE.ttl`. If the
+  destination already exists, the agent asks whether to update it, replace it,
+  or use another path, unless the user has already specified how to proceed.
+- **Visualization input:** The supplied graph must be Turtle, regardless of its
+  filename.
+- **Helper requirements:** Validation and visualization require Python 3.10+
+  and RDFLib in an available Python environment.
+- **Validation limits:** Structural checks do not establish factual correctness
+  or completeness.
+- **Visualization limits:** Large graphs can be difficult to read in static
+  views or impractical to render with Mermaid.
+- **LLM reasoning:** Supporting reasoning by a large language model is an
+  intended outcome, not a measured guarantee. A source link does not supply the
+  source’s contents; the graph needs enough meaning for interpretation, and the
+  agent needs access to retrieve further detail. See the
+  [working hypothesis and considerations](working-hypotheses/graph-reasoning.md).
+
+## Configuration and troubleshooting
+
+### OpenCode
+
+#### Loading the graph into a session
+
+OpenCode does not load the graph automatically. Ask the agent to read it when you
+need it:
+
+> Read KNOWLEDGE.ttl in full.
+
+Or keep the graph in a separate Turtle file and add a short instruction to
+`AGENTS.md` asking the agent to read it when relevant. A reference to the file does
+not automatically include its contents in the prompt.
+
+#### The graph is large
+
+Reading a graph consumes context; the amount depends on its contents and the model’s
+tokenizer. File size alone does not provide a reliable token count. If the graph is
+too large to read in full, ask the agent to search or query it for the parts you need,
+for example with an RDFLib SPARQL query.

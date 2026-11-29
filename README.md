@@ -16,9 +16,10 @@ improve reasoning?_ That is the hypothesis explored here.
 
 - [Codex installation and usage](docs/codex.md)
 - [Claude Code installation and usage](docs/claude.md)
+- [OpenCode installation and usage](docs/opencode.md)
 
 Each agent skill implementation is in its own folder under `skills/`, with its client
-guide under `docs/`. Both packages follow the [Agent Skills
+guide under `docs/`. All packages follow the [Agent Skills
 specification](https://agentskills.io/specification) and share identical validation and
 export scripts, viewer, and runtime requirements.
 
@@ -28,8 +29,10 @@ export scripts, viewer, and runtime requirements.
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/)   | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements       |
 | [skills/semantic-knowledge-graph-claude/](skills/semantic-knowledge-graph-claude/) | Self-contained Claude Code package: instructions, templates, validator, exporter, viewer, and runtime requirements |
+| [skills/semantic-knowledge-graph-opencode/](skills/semantic-knowledge-graph-opencode/) | Self-contained OpenCode package: instructions, templates, validator, exporter, viewer, and runtime requirements |
 | [docs/codex.md](docs/codex.md)                                                     | Installation, usage, assumptions, and Codex configuration                                                          |
 | [docs/claude.md](docs/claude.md)                                                   | Installation, usage, assumptions, and Claude Code configuration                                                    |
+| [docs/opencode.md](docs/opencode.md)                                               | Installation, usage, assumptions, and OpenCode configuration                                                       |
 | [tests/](tests/)                                                                   | Structural, export, CLI, viewer, and package checks                                                                |
 
 ## Working hypotheses
@@ -63,11 +66,11 @@ offline. Scripts read explicitly supplied local Turtle files and do not derefere
 source URLs or imports. Use trusted graph inputs and normal resource limits for very
 large files.
 
-### Maintaining both packages
+### Maintaining all packages
 
 Shared files (`LICENSE`, `requirements.txt`, `scripts/`, `assets/`, and the
 visualization references) must stay identical across packages; the tests enforce this.
-Change them in both packages together.
+Change them in every package together.
 
 ### Releases
 
@@ -85,7 +88,8 @@ completed.
 Developed by Adam Patterson in collaboration with OpenAI Codex. Codex contributed the
 implementation, Python validation and visualization tools, documentation, and automated
 tests. Adam guided the concept, scope, and editorial direction, and conducted practical
-testing. Claude Code adapted the package and guide for Claude Code.
+testing. Claude Code adapted the package and guide for Claude Code. OpenCode uses the
+shared package installed as an OpenCode skill.
 
 ## License
 

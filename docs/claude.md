@@ -55,7 +55,6 @@ values:
 | --- | --- | --- |
 | Skill invocation | `/semantic-knowledge-graph-claude` | Runs the skill; Claude may also select it automatically from a request that matches its description |
 | Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
-| Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
 | Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 
 For example:
@@ -122,8 +121,20 @@ the static diagram or a Mermaid-capable viewer for the Mermaid exports.
 The HTML viewer embeds everything it needs: no server, network access,
 JavaScript package installation, or CDN is needed. Search for an entity, click
 a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
-The **Complete graph** view includes every subject/object node and one directed
-edge per triple. Export the current view as SVG.
+Choose a view according to what you want to explore:
+
+| View | Shows |
+| --- | --- |
+| **Overview** | Up to 60 resources with the most connections, and the relationships between them |
+| **Selected neighborhood** | The selected node and its directly connected resources; selecting a node opens this view |
+| **All resources** | Every nonliteral subject/object node and the relationships between those nodes |
+| **Complete graph** | Every subject/object node, including literal values, with one directed edge per RDF triple |
+
+Literal values include text, numbers, and dates. All triples remain embedded in
+the HTML; the view changes only what is displayed. **Export view as SVG** saves
+all nodes and edges in the selected view, including those outside the visible
+area after panning or zooming. Selecting a node also shows its number of
+connected RDF triples in the details panel.
 
 Output filenames follow the input graph name. Existing outputs require an
 explicit replacement request or a different output directory or filename stem.

@@ -1,12 +1,11 @@
 # Semantic Knowledge Graph
 
-Agent skills for building **one connected, source-grounded semantic knowledge
+Agent skills for building a **connected, source-grounded semantic knowledge
 graph** in [RDF](https://www.w3.org/RDF/) serialized as [Turtle](https://www.w3.org/TR/turtle/), with optional offline HTML, SVG, Mermaid, and Markdown views.
 
-The agent constructs the graph from supplied resources. Python tools validate
-its structure and export visualizations.
+The agent constructs the graph from supplied resources. The graph can be read into context manually or loaded through an agent’s instruction-file mechanism. Packaged Python tools validate its structure and optionally export visualizations of the graph.
 
-Making relationships explicit as a graph in context may help a large language model reason about a corpus of knowledge. That is the hypothesis explored here.
+This skill explores whether making relationships explicit as a graph in context helps a large language model reason about a corpus of knowledge. _Does the structure itself improve reasoning?_ That is the hypothesis explored here.
 
 ## Choose your agent
 
@@ -49,9 +48,10 @@ Both test commands must pass. CI runs them on Linux and macOS with Python 3.10
 and 3.14, plus Python 3.13 on Linux. See [tests/README.md](tests/README.md) for
 coverage and verification limits. No browser is required for these checks.
 
-Agent-output evaluations are separate from the software tests. See
-[evals/](evals/README.md) for the initial construction cases and comparison
-procedure.
+Agent-output evaluations are under development and are not yet operational.
+The draft cases and comparison procedure are in [evals/](evals/README.md); no
+evaluation runs have been completed. The software tests above are operational
+and run in CI.
 
 Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). The generated HTML viewer works offline. Scripts read explicitly supplied local Turtle files and do
 not dereference source URLs or imports. Use trusted graph inputs and normal

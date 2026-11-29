@@ -1,7 +1,6 @@
 # Semantic Knowledge Graph for Codex
 
-These instructions target `main`. Release `v0.2.0` uses the earlier package name
-`semantic-knowledge-graph` and repository layout.
+These instructions target `main` as an installation source.
 
 ## Install the skill
 
@@ -32,16 +31,12 @@ The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
 `agents/`, `references/`, `scripts/`, and `assets/`.
 Restart Codex if the installed skill does not appear.
 
-When migrating an earlier installation, preserve local edits and remove the old
-`semantic-knowledge-graph` installation after installing the new package.
-
 ## Use the skill
 
 ### Create the graph
 
 The agent reads the resource, constructs and saves the Turtle graph, then runs
-structural validation and reports the results. Validation checks structure, not
-factual accuracy.
+structural validation and reports the results.
 
 Invoke the installed skill, replacing square-bracket placeholders with your
 values:
@@ -52,12 +47,11 @@ Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]
 
 #### Anatomy of the creation prompt
 
-| Part | Example | Purpose |
-| --- | --- | --- |
-| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent |
-| Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
-| Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
-| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
+| Part             | Example                               | Purpose                                                                                              |
+| ---------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                               |
+| Resource         | `[resource]`                          | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Destination      | `Save it to [destination]`            | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
 
 For example:
 
@@ -87,12 +81,12 @@ Use $semantic-knowledge-graph-codex to visualize [graph path] as [formats]. Save
 
 #### Anatomy of the visualization prompt
 
-| Part | Example | Purpose |
-| --- | --- | --- |
-| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent |
-| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
-| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
-| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
+| Part             | Example                               | Purpose                                                                                         |
+| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                          |
+| Graph path       | `[graph path]`                        | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
+| Formats          | `[formats]`                           | Chooses HTML, SVG, Mermaid, Markdown, or a combination                                          |
+| Output directory | `[output directory]`                  | Optionally chooses where to save the generated views; defaults to `visualizations/`             |
 
 For example:
 
@@ -105,8 +99,20 @@ the static diagram or a Mermaid-capable viewer for the Mermaid exports.
 The HTML viewer embeds everything it needs: no server, network access,
 JavaScript package installation, or CDN is needed. Search for an entity, click
 a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
-The **Complete graph** view includes every subject/object node and one directed
-edge per triple. Export the current view as SVG.
+Choose a view according to what you want to explore:
+
+| View | Shows |
+| --- | --- |
+| **Overview** | Up to 60 resources with the most connections, and the relationships between them |
+| **Selected neighborhood** | The selected node and its directly connected resources; selecting a node opens this view |
+| **All resources** | Every nonliteral subject/object node and the relationships between those nodes |
+| **Complete graph** | Every subject/object node, including literal values, with one directed edge per RDF triple |
+
+Literal values include text, numbers, and dates. All triples remain embedded in
+the HTML; the view changes only what is displayed. **Export view as SVG** saves
+all nodes and edges in the selected view, including those outside the visible
+area after panning or zooming. Selecting a node also shows its number of
+connected RDF triples in the details panel.
 
 Output filenames follow the input graph name. Existing outputs require an
 explicit replacement request or a different output directory or filename stem.
@@ -175,4 +181,3 @@ Alternatively, keep the graph in a separate Turtle file and use a short
 `AGENTS.md` instruction asking the agent to read it when needed. A reference to
 the file does not automatically include its contents in the prompt.
 See the [Codex AGENTS.md guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance).
-

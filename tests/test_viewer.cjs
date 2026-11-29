@@ -76,3 +76,38 @@ test('SVG download text escapes XML-forbidden characters and retains Unicode', (
   assert.equal(convert('before\x01after\ufffe'), 'before\\u0001after\\uFFFE');
   assert.equal(convert('Résumé 😀\n\t'), 'Résumé 😀\n\t');
 });
+
+
+test('zoom preserves direction at scales used to fit very large graphs', () => {
+  const context = vm.createContext({});
+  const start = script.indexOf('function zoomScale(');
+  const end = script.indexOf('function zoom(', start);
+  vm.runInContext(script.slice(start, end), context);
+  const scale = vm.runInContext('zoomScale', context);
+  assert.equal(scale(0.001, 0.5), 0.0005);
+  assert.equal(scale(0.001, 1.5), 0.0015);
+  assert.equal(scale(0.0001, 0.5), 0.0001);
+  assert.equal(scale(25, 1.5), 30);
+});
+
+test('literal facts show RDF datatype and language qualifications', () => {
+  const box = {children: [], replaceChildren() { this.children = []; },
+    append(child) { this.children.push(child); }};
+  const nodes = [
+    {label: 'Subject', term: '<urn:subject>', kind: 'Resource'},
+    {label: '01', term: '"01"^^<http://www.w3.org/2001/XMLSchema#integer>', kind: 'Literal'},
+    {label: 'bonjour', term: '"bonjour"@fr', kind: 'Literal'},
+  ];
+  const context = vm.createContext({nodes, adjacency: [[0, 1], [0], [1]],
+    edges: [[0, 1, 'value', null, 'value'], [0, 2, 'label', null, 'label']],
+    $: () => box,
+    document: {createElement: tag => ({tag, children: [], append(child) { this.children.push(child); }})},
+  });
+  const start = script.indexOf('function details(');
+  const end = script.indexOf('function search()', start);
+  vm.runInContext(script.slice(start, end), context);
+  vm.runInContext('details(0)', context);
+  const values = box.children.filter(child => child.className === 'fact')
+    .flatMap(row => row.children.filter(child => child.tag === 'pre').map(child => child.textContent));
+  assert.deepEqual(values.sort(), [nodes[1].term, nodes[2].term].sort());
+});

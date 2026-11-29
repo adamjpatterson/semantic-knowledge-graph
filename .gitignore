@@ -228,3 +228,7 @@ __marimo__/
 /.browser-validation/
 
 /visualizations/
+
+# Local skills CLI installation
+/.agents/skills/
+/skills-lock.json

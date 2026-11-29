@@ -9,7 +9,8 @@ python -m unittest discover -s tests -v
 node --test tests/test_viewer.cjs
 ```
 
-Both commands must exit successfully. The Python runner does not invoke or
+Both commands must exit successfully. Discovery from `tests` includes the
+package suites in `codex/` and `claude/`. The Python runner does not invoke or
 silently skip the JavaScript suite. Node.js and PyYAML are development
 requirements; graph export needs only Python and RDFLib.
 
@@ -17,7 +18,9 @@ requirements; graph export needs only Python and RDFLib.
 | --- | --- |
 | `test_graph_tools.py` | Structural validation, RDF preservation, deterministic exports, escaping, file protection, and generic display grouping |
 | `test_cli.py` | Public command exit codes and JSON reports, default and selected outputs, paths with spaces, Turtle in `AGENTS.md`, and failure behavior |
-| `test_skill_metadata.py` | Supported frontmatter fields, metadata types, UI invocation, identical shared files across the Codex and Claude Code packages, Claude Code skill paths, and local documentation links |
+| `codex/test_codex_skill.py` | Codex package: supported frontmatter fields and metadata types, `agents/openai.yaml` invocation, and local links in its skill and guide |
+| `claude/test_claude_skill.py` | Claude Code package: supported frontmatter fields and metadata types, `${CLAUDE_SKILL_DIR}` paths, the rule against saving graphs to `CLAUDE.md`, guide invocation, and local links in its skill and guide |
+| `test_packages.py` | Cross-package: shared version, identical shared scripts, assets, and references, and local links in the root README |
 | `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, large-graph bounds calculations, search result counts, and SVG text escaping |
 
 File-writing tests use temporary directories. Fixtures are synthetic and contain

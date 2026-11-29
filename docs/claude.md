@@ -64,11 +64,28 @@ For example:
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
 
-The skill writes `CLAUDE.md` only when explicitly requested. When an existing
-file is updated or replaced with authorization, applicable project guidance is
-preserved as Turtle comments or graph statements, keeping the complete file
-valid Turtle. Platform-specific considerations for that destination appear under
-[Configuration and troubleshooting](#configuration-and-troubleshooting).
+The skill never saves the graph to `CLAUDE.md` or modifies `CLAUDE.md`; see
+[Why not CLAUDE.md](#why-not-claudemd).
+
+### Load the graph into a session
+
+Claude Code does not load the graph automatically. Choose one of these:
+
+- **Load it manually.** Ask Claude to read it when you need it:
+
+  > Read KNOWLEDGE.ttl in full.
+
+- **Add an instruction to `CLAUDE.md`.** Claude then reads the graph in any
+  session where it is relevant. Write the filename without a leading `@`:
+
+  ```markdown
+  The project's knowledge graph is in KNOWLEDGE.ttl (Turtle). Read it before
+  answering questions about the project's concepts.
+  ```
+
+Either way, the graph's contents occupy context only in the session where
+Claude reads them. After `/clear` or in a new session, Claude needs to read it
+again.
 
 ### Visualize the graph
 
@@ -86,7 +103,7 @@ Use an existing Turtle graph as the input:
 | Part | Example | Purpose |
 | --- | --- | --- |
 | Skill invocation | `/semantic-knowledge-graph-claude` | Runs the skill |
-| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `CLAUDE.md` |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` |
 | Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
 | Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
@@ -139,30 +156,23 @@ out even when syntax is valid; see [visualization tools](../skills/semantic-know
 
 ### Claude Code
 
-#### Choosing CLAUDE.md as the destination
+#### Why not CLAUDE.md
 
-Saving the graph to `CLAUDE.md` may be preferable when it should inform every
-session: Claude Code loads `CLAUDE.md` files in the working directory and its
-ancestors in full at launch, placing the graph early in context rather than
-after a later file-reading tool call. The loaded content is part of the cached
-session prefix, so keeping it stable can help prompt-cache reuse. Edits to a
-root `CLAUDE.md` take effect after `/clear`, `/compact`, or a restart. See the
-[Claude Code memory guide](https://code.claude.com/docs/en/memory) and
-[prompt-caching guide](https://code.claude.com/docs/en/prompt-caching).
+In `CLAUDE.md`, a word beginning with `@` imports another file (see the
+[Claude Code memory guide](https://code.claude.com/docs/en/memory)). Turtle
+directives such as `@prefix` and `@base` are therefore read as imports of files
+named `prefix` and `base`. A `CLAUDE.md` loaded at launch also consumes context
+in every session, whether or not the graph is relevant.
 
-#### A graph saved to CLAUDE.md is large
+For the same reasons, do not import the graph with an `@KNOWLEDGE.ttl` line.
+In Claude Code 2.1.287, `.ttl` files are skipped as imports; files imported
+under other extensions have their `@prefix` lines read as imports too. Use one
+of the options in [Load the graph into a session](#load-the-graph-into-a-session).
 
-Every line of a `CLAUDE.md` loaded at launch consumes context in every session.
-The memory guide recommends keeping each file short; Claude Code warns at
-startup and in `/status` when a file, or the combined instruction files, are
-too long, and skips files larger than 4 MiB. `CLAUDE.md` files in
-subdirectories load only when Claude works with files there and may be
-truncated.
+#### The graph is large
 
-For a large graph, keep it in a separate Turtle file and add a short
-`CLAUDE.md` instruction asking Claude to read it when needed. A plain reference
-to the file does not include its contents in the prompt. An `@KNOWLEDGE.ttl`
-import line would load the file at launch, but the memory guide does not
-document importing non-Markdown files, and an import costs as much context as
-the file itself. If you try it, confirm with `/context` that the graph loaded
-and check its size.
+Claude reads large files in parts, and everything it reads stays in the
+session's context. Turtle uses roughly one token per 3–4 bytes, so
+`wc -c KNOWLEDGE.ttl` gives an estimate. If the graph is too large to read in
+full, ask Claude to search or query it for the parts you need, for example with
+an RDFLib SPARQL query, rather than reading the whole file.

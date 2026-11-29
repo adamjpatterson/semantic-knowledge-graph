@@ -11,7 +11,7 @@ measured guarantee.
 ## Implementations
 
 - [Codex installation and usage](docs/codex.md)
-- [Claude Code installation and usage](docs/claude-code.md)
+- [Claude Code installation and usage](docs/claude.md)
 
 Each implementation belongs in its own folder under `skills/`, with its client
 guide under `docs/`. Both packages follow the
@@ -25,7 +25,7 @@ identical validation and export scripts, viewer, and runtime requirements.
 | [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/) | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements |
 | [skills/semantic-knowledge-graph-claude/](skills/semantic-knowledge-graph-claude/) | Self-contained Claude Code package with the same tools and Claude Code instructions |
 | [docs/codex.md](docs/codex.md) | Installation, usage, assumptions, and Codex configuration |
-| [docs/claude-code.md](docs/claude-code.md) | Installation, usage, assumptions, and Claude Code configuration |
+| [docs/claude.md](docs/claude.md) | Installation, usage, assumptions, and Claude Code configuration |
 | [tests/](tests/) | Structural, export, CLI, viewer, and package checks |
 
 ## Working hypotheses

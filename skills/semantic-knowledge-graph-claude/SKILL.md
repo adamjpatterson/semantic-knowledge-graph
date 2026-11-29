@@ -14,7 +14,7 @@ metadata:
 
 Use [the construction prompt](references/construction-template.md), replacing
 `[resource]` and `[destination]` with the user's choices. Default to
-`KNOWLEDGE.ttl`; write `CLAUDE.md` only when explicitly requested.
+`KNOWLEDGE.ttl`. Never save the graph to `CLAUDE.md` or modify `CLAUDE.md`.
 
 ## Validate the graph
 
@@ -40,4 +40,7 @@ graph path, formats, and output directory. Follow
 [the tool documentation](references/visualization-tools.md) to generate the
 views, where `<skill-dir>` is `${CLAUDE_SKILL_DIR}`.
 
-Link the graph or generated views and report validation results.
+Link the graph or generated views and report validation results. After
+creating a graph, tell the user that later sessions do not load it
+automatically: they can ask Claude to read it, or add an instruction to
+`CLAUDE.md` to read it when relevant.

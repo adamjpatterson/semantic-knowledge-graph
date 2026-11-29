@@ -84,8 +84,9 @@ Claude Code does not load the graph automatically. Choose one of these:
 
   > Read KNOWLEDGE.ttl in full.
 
-- **Add an instruction to `CLAUDE.md`.** Claude then reads the graph in any
-  session where it is relevant. Write the filename without a leading `@`:
+- **Add an instruction to `CLAUDE.md`.** Claude sees the instruction in every
+  session and reads the graph when it judges the graph relevant. Name the
+  situations that call for it, and write the filename without a leading `@`:
 
   ```markdown
   The project's knowledge graph is in KNOWLEDGE.ttl (Turtle). Read it before
@@ -193,9 +194,13 @@ present alongside it, Claude Code imported its contents. This is a potential fil
 collision, not evidence that Turtle always fails to load. `@base` and language tags were
 not tested.
 
-Imported files can themselves import other files, so importing the graph may expose its
-directives to the same parsing. Use one of the options in [Load the graph into a
-session](#load-the-graph-into-a-session) to avoid that collision.
+An `@KNOWLEDGE.ttl` import does not load the graph. Claude Code imports only files with
+recognized text extensions, and `.ttl` is not among them. In a check with Claude Code
+2.1.332, an `@KNOWLEDGE.ttl` line in `CLAUDE.md` loaded nothing, while the same import of
+a `.txt` copy loaded its contents. Renaming the graph to an importable extension would
+expose its directives to the same parsing, because imported files are themselves scanned
+for imports. Use one of the options in [Load the graph into a
+session](#load-the-graph-into-a-session) instead.
 
 #### The graph is large
 

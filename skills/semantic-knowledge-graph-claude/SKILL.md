@@ -17,6 +17,10 @@ Use [the construction prompt](references/construction-template.md), replacing
 `KNOWLEDGE.ttl`. Do not save the graph itself to `CLAUDE.md`. When explicitly
 requested, add a plain instruction there to read the separate graph file.
 
+After creating a graph, tell the user that later sessions do not load it
+automatically: they can ask Claude to read it, or add an instruction to
+`CLAUDE.md` to read it when relevant.
+
 ## Validate the graph
 
 Run structural validation after construction to check Turtle syntax and resource
@@ -41,7 +45,4 @@ graph path, formats, and output directory. Follow
 [the tool documentation](references/visualization-tools.md) to generate the
 views, where `<skill-dir>` is `${CLAUDE_SKILL_DIR}`.
 
-Link the graph or generated views and report validation results. After
-creating a graph, tell the user that later sessions do not load it
-automatically: they can ask Claude to read it, or add an instruction to
-`CLAUDE.md` to read it when relevant.
+Link the graph or generated views and report validation results.

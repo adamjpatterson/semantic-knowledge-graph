@@ -231,4 +231,5 @@ __marimo__/
 
 # Local skills CLI installation
 /.agents/skills/
+/.claude/skills/
 /skills-lock.json

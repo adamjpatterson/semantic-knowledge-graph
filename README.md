@@ -255,6 +255,26 @@ import for this: imported files load with the file that imports them, so an
 import does not reduce context cost.
 See the [Claude Code memory guide](https://code.claude.com/docs/en/memory#my-claude-md-is-too-large).
 
+#### Turtle `@` lines in instruction files
+
+Claude Code treats `@path` outside Markdown code spans and fenced code blocks as
+an import. Turtle uses the same character for `@prefix` and `@base` directives
+and for language tags such as `"text"@en`. A graph saved directly to `AGENTS.md`
+or `CLAUDE.md` cannot be fenced without ceasing to be valid Turtle, so those
+lines are exposed to import parsing. How Claude Code handles them has not been
+tested for this skill. If you see unexpected import behavior, keep the graph in
+`KNOWLEDGE.ttl` and link it from `AGENTS.md` or `CLAUDE.md` with a plain
+instruction instead of an import:
+
+```markdown
+When you need project knowledge, read `KNOWLEDGE.ttl`.
+```
+
+The backticks keep the path literal, so Claude reads the file with its Read tool
+when needed. Avoid `@KNOWLEDGE.ttl`: an import expands the file into context at
+session start, and imported files can themselves import other files, so the
+graph's `@prefix` lines would be parsed again.
+
 ## What's included
 
 | File or directory | Purpose |

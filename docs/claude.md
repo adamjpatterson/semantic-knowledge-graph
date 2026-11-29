@@ -194,12 +194,13 @@ present alongside it, Claude Code imported its contents. This is a potential fil
 collision, not evidence that Turtle always fails to load. `@base` and language tags were
 not tested.
 
-An `@KNOWLEDGE.ttl` import does not load the graph. Claude Code imports only files with
-recognized text extensions, and `.ttl` is not among them. In a check with Claude Code
-2.1.332, an `@KNOWLEDGE.ttl` line in `CLAUDE.md` loaded nothing, while the same import of
-a `.txt` copy loaded its contents. Renaming the graph to an importable extension would
-expose its directives to the same parsing, because imported files are themselves scanned
-for imports. Use one of the options in [Load the graph into a
+In a check with Claude Code 2.1.332, an `@KNOWLEDGE.ttl` line in `CLAUDE.md` loaded
+nothing, while the same import of a `.txt` copy loaded its contents. That version appears
+to import only files with recognized text extensions, excluding `.ttl`; the [Claude Code
+memory guide](https://code.claude.com/docs/en/memory) does not document such a
+restriction, so other versions may differ. Importing the graph under an extension that
+loads would expose its directives to the same parsing, because imported files can
+themselves import other files. Use one of the options in [Load the graph into a
 session](#load-the-graph-into-a-session) instead.
 
 #### The graph is large

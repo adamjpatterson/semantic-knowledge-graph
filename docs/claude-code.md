@@ -15,7 +15,7 @@ For use across projects, clone this repository and copy the package into
 ```bash
 git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git
 mkdir -p "$HOME/.claude/skills"
-cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-claude "$HOME/.claude/skills/"
+cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-claude-code "$HOME/.claude/skills/"
 ```
 
 ### Project-level installation
@@ -24,7 +24,7 @@ From the destination project's root, copy the package into `.claude/skills/`:
 
 ```bash
 mkdir -p .claude/skills
-cp -R /path/to/semantic-knowledge-graph/skills/semantic-knowledge-graph-claude .claude/skills/
+cp -R /path/to/semantic-knowledge-graph/skills/semantic-knowledge-graph-claude-code .claude/skills/
 ```
 
 The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
@@ -46,14 +46,14 @@ structural validation and reports the results.
 Invoke the installed skill, replacing square-bracket placeholders with your values:
 
 ```text
-/semantic-knowledge-graph-claude Construct a knowledge graph of [resource]. Save it to [destination].
+/semantic-knowledge-graph-claude-code Construct a knowledge graph of [resource]. Save it to [destination].
 ```
 
 #### Anatomy of the creation prompt
 
 | Part             | Example                            | Purpose                                                                                              |
 | ---------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Skill invocation | `/semantic-knowledge-graph-claude` | Runs the skill; Claude may also select it automatically from a request that matches its description  |
+| Skill invocation | `/semantic-knowledge-graph-claude-code` | Runs the skill; Claude may also select it automatically from a request that matches its description  |
 | Resource         | `[resource]`                       | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
 | Destination      | `Save it to [destination]`         | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
 
@@ -61,11 +61,11 @@ Invoke the installed skill, replacing square-bracket placeholders with your valu
 
 Documents in a local directory:
 
-> /semantic-knowledge-graph-claude Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+> /semantic-knowledge-graph-claude-code Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
 Or, using a short page about the history of the Web:
 
-> /semantic-knowledge-graph-claude Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
+> /semantic-knowledge-graph-claude-code Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
 
 ### How it works
 
@@ -116,21 +116,21 @@ can then open them in a compatible viewer.
 Use an existing Turtle graph as the input:
 
 ```text
-/semantic-knowledge-graph-claude Visualize [graph path] as [formats]. Save the views to [output directory].
+/semantic-knowledge-graph-claude-code Visualize [graph path] as [formats]. Save the views to [output directory].
 ```
 
 #### Anatomy of the visualization prompt
 
 | Part             | Example                            | Purpose                                                                             |
 | ---------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
-| Skill invocation | `/semantic-knowledge-graph-claude` | Runs the skill                                                                      |
+| Skill invocation | `/semantic-knowledge-graph-claude-code` | Runs the skill                                                                      |
 | Graph path       | `[graph path]`                     | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl`                       |
 | Formats          | `[formats]`                        | Chooses HTML, SVG, Mermaid, Markdown, or a combination                              |
 | Output directory | `[output directory]`               | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 For example:
 
-> /semantic-knowledge-graph-claude Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+> /semantic-knowledge-graph-claude-code Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
 Generating the files does not require a browser. If one is available, open the HTML to
 explore the graph offline. Alternatively, use an SVG-capable viewer for the static
@@ -164,7 +164,7 @@ visualizes the RDF directly and is independent of Mermaid.
 Large graphs may be too dense for a useful static image. Use search and local
 neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay out even
 when syntax is valid; see [visualization
-tools](../skills/semantic-knowledge-graph-claude/references/visualization-tools.md).
+tools](../skills/semantic-knowledge-graph-claude-code/references/visualization-tools.md).
 
 ## Assumptions and limitations
 

@@ -1,5 +1,5 @@
 ---
-name: semantic-knowledge-graph-claude
+name: semantic-knowledge-graph-claude-code
 description: Build source-grounded, connected semantic knowledge graphs from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use for explicit knowledge-graph construction or visualization, rather than ordinary documentation summaries.
 license: MIT
 compatibility: Designed for Claude Code. Python 3.10+ and RDFLib are required for validation and visualization.

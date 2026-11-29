@@ -10,7 +10,7 @@ node --test tests/test_viewer.cjs
 ```
 
 Both commands must exit successfully. Discovery from `tests` includes the
-package suites in `codex/`, `claude/`, and `opencode/`. The Python runner does not
+package suites in `codex/`, `claude-code/`, and `opencode/`. The Python runner does not
 invoke or silently skip the JavaScript suite. Node.js and PyYAML are development
 requirements; graph export needs only Python and RDFLib.
 
@@ -19,7 +19,7 @@ requirements; graph export needs only Python and RDFLib.
 | `test_graph_tools.py` | Structural validation, RDF preservation, deterministic exports, escaping, file protection, and generic display grouping |
 | `test_cli.py` | Public command exit codes and JSON reports, default and selected outputs, paths with spaces, Turtle in `AGENTS.md`, and failure behavior |
 | `codex/test_codex_skill.py` | Codex package: supported frontmatter fields and metadata types, `agents/openai.yaml` invocation, and local links in its skill and guide |
-| `claude/test_claude_skill.py` | Claude Code package: supported frontmatter fields and metadata types, `${CLAUDE_SKILL_DIR}` paths, guide invocation, and local links in its skill and guide |
+| `claude-code/test_claude_code_skill.py` | Claude Code package: supported frontmatter fields and metadata types, `${CLAUDE_SKILL_DIR}` paths, guide invocation, and local links in its skill and guide |
 | `opencode/test_opencode_skill.py` | OpenCode package: supported frontmatter fields and metadata types, `@`-ID invocation in the guide, and local links in its skill and guide |
 | `test_packages.py` | Cross-package: shared version, identical shared scripts, assets, and references, and local links in the root README |
 | `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, large-graph bounds calculations, search result counts, zoom scale limits, literal datatype and language display, selected-node triple counts, and SVG text escaping |
@@ -40,7 +40,7 @@ and on Linux with Python 3.13. CI installs Node.js 22 explicitly, so viewer test
 are required in every job.
 
 The CLI, graph-tool, and JavaScript suites exercise the Codex copy of the shared
-implementation. Cross-package byte comparisons establish that the Claude and OpenCode
+implementation. Cross-package byte comparisons establish that the Claude Code and OpenCode
 copies contain the same scripts and viewer. Platform-specific agent behavior, including
 instruction-file handling, requires manual checks; documentation text assertions
 do not establish that behavior.

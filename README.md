@@ -15,7 +15,7 @@ improve reasoning?_ That is the hypothesis explored here.
 ## Choose your agent
 
 - [Codex installation and usage](docs/codex.md)
-- [Claude Code installation and usage](docs/claude.md)
+- [Claude Code installation and usage](docs/claude-code.md)
 - [OpenCode installation and usage](docs/opencode.md)
 
 Each agent skill implementation is in its own folder under `skills/`, with its client
@@ -28,10 +28,10 @@ export scripts, viewer, and runtime requirements.
 | File or directory                                                                  | Purpose                                                                                                            |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/)   | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements       |
-| [skills/semantic-knowledge-graph-claude/](skills/semantic-knowledge-graph-claude/) | Self-contained Claude Code package: instructions, templates, validator, exporter, viewer, and runtime requirements |
+| [skills/semantic-knowledge-graph-claude-code/](skills/semantic-knowledge-graph-claude-code/) | Self-contained Claude Code package: instructions, templates, validator, exporter, viewer, and runtime requirements |
 | [skills/semantic-knowledge-graph-opencode/](skills/semantic-knowledge-graph-opencode/) | Self-contained OpenCode package: instructions, templates, validator, exporter, viewer, and runtime requirements |
 | [docs/codex.md](docs/codex.md)                                                     | Installation, usage, assumptions, and Codex configuration                                                          |
-| [docs/claude.md](docs/claude.md)                                                   | Installation, usage, assumptions, and Claude Code configuration                                                    |
+| [docs/claude-code.md](docs/claude-code.md)                                                   | Installation, usage, assumptions, and Claude Code configuration                                                    |
 | [docs/opencode.md](docs/opencode.md)                                               | Installation, usage, assumptions, and OpenCode configuration                                                       |
 | [tests/](tests/)                                                                   | Structural, export, CLI, viewer, and package checks                                                                |
 

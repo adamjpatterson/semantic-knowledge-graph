@@ -1,6 +1,6 @@
 # Skill evaluations
 
-These are shared, synthetic construction cases for the Codex and Claude packages.
+These are shared, synthetic construction cases for the Codex and Claude Code packages.
 They complement the software tests in `tests/`; they do not establish that graph
 structure improves reasoning. No evaluation runs or grades have been recorded.
 
@@ -24,7 +24,7 @@ out of its context.
 
 - **Current skill:** install or supply the selected package, then invoke it with
   the case prompt. Use `$semantic-knowledge-graph-codex` in Codex or
-  `/semantic-knowledge-graph-claude` in Claude Code.
+  `/semantic-knowledge-graph-claude-code` in Claude Code.
 - **Minimal prompt baseline:** do not make the skill available. Use the original
   prompt below, replacing `[resource]` with the same file or directory used in
   the case. This compares instruction packages; it is not a pure test of graph

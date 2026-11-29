@@ -6,9 +6,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 CODEX = ROOT / 'skills/semantic-knowledge-graph-codex'
-CLAUDE = ROOT / 'skills/semantic-knowledge-graph-claude'
+CLAUDE_CODE = ROOT / 'skills/semantic-knowledge-graph-claude-code'
 OPENCODE = ROOT / 'skills/semantic-knowledge-graph-opencode'
-PACKAGES = [CODEX, CLAUDE, OPENCODE]
+PACKAGES = [CODEX, CLAUDE_CODE, OPENCODE]
 
 
 def frontmatter(package):

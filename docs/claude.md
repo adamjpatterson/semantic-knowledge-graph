@@ -67,7 +67,8 @@ large language model. It represents key concepts and relationships with concise
 descriptions and links to supporting detail. Its organization emerges from the
 material rather than a prescribed ontology.
 
-The skill never saves the graph to `CLAUDE.md` or modifies `CLAUDE.md`; see
+The skill keeps the graph itself outside `CLAUDE.md`. When explicitly requested,
+it can add a plain instruction there to read the separate graph file; see
 [Why not CLAUDE.md](#why-not-claudemd).
 
 ### Load the graph into a session
@@ -176,10 +177,9 @@ a potential filename collision, not evidence that Turtle always fails to load.
 `@base` and language tags were not tested.
 
 Imported files can themselves import other files, so importing the graph may
-expose its directives to the same parsing. The claim that `.ttl` imports are
-skipped has not been verified through a runtime test for this package. Use one
-of the options in [Load the graph into a session](#load-the-graph-into-a-session)
-to avoid relying on extension-specific import behavior.
+expose its directives to the same parsing. Use one of the options in
+[Load the graph into a session](#load-the-graph-into-a-session) to avoid that
+collision.
 
 #### The graph is large
 

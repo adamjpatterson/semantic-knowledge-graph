@@ -5,10 +5,10 @@ future evaluation; they are not additional instructions for graph construction.
 
 ## Hypothesis
 
-An explicit graph of key concepts and meaningful relationships, with concise
-descriptions and access to supporting sources, may support reasoning by a large
-language model without placing every source detail in context. The structure
-itself may be useful both for reasoning and for finding relevant detail.
+**The structure itself may help a large language model reason about the resource
+and find relevant supporting detail.** An explicit graph can represent key
+concepts and meaningful relationships, with concise descriptions and links to
+supporting sources, without placing every source detail in context.
 
 Source links do not include the linked contents in context. The graph must carry
 enough meaning to interpret its concepts and relationships; further detail

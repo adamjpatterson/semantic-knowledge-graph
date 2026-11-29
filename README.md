@@ -1,32 +1,32 @@
 # Semantic Knowledge Graph
 
 Agent skills for building **one connected, source-grounded semantic knowledge
-graph** in Turtle, with optional offline HTML, SVG, Mermaid, and Markdown views.
+graph** in [RDF](https://www.w3.org/RDF/) serialized as [Turtle](https://www.w3.org/TR/turtle/), with optional offline HTML, SVG, Mermaid, and Markdown views.
 
 The agent constructs the graph from supplied resources. Python tools validate
-its structure and export visualizations. Making relationships explicit may help
-reasoning by a large language model; this is a hypothesis to explore, not a
-measured guarantee.
+its structure and export visualizations.
 
-## Implementations
+Making relationships explicit as a graph in context may help a large language model reason about a corpus of knowledge. That is the hypothesis explored here.
+
+## Choose your agent
 
 - [Codex installation and usage](docs/codex.md)
 - [Claude Code installation and usage](docs/claude.md)
 
-Each implementation belongs in its own folder under `skills/`, with its client
+Each agent implementation is in its own folder under `skills/`, with its client
 guide under `docs/`. Both packages follow the
 [Agent Skills specification](https://agentskills.io/specification) and share
 identical validation and export scripts, viewer, and runtime requirements.
 
 ## What's included
 
-| File or directory | Purpose |
-| --- | --- |
-| [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/) | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements |
-| [skills/semantic-knowledge-graph-claude/](skills/semantic-knowledge-graph-claude/) | Self-contained Claude Code package with the same tools and Claude Code instructions |
-| [docs/codex.md](docs/codex.md) | Installation, usage, assumptions, and Codex configuration |
-| [docs/claude.md](docs/claude.md) | Installation, usage, assumptions, and Claude Code configuration |
-| [tests/](tests/) | Structural, export, CLI, viewer, and package checks |
+| File or directory                                                                  | Purpose                                                                                                            |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/)   | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements       |
+| [skills/semantic-knowledge-graph-claude/](skills/semantic-knowledge-graph-claude/) | Self-contained Claude Code package: instructions, templates, validator, exporter, viewer, and runtime requirements |
+| [docs/codex.md](docs/codex.md)                                                     | Installation, usage, assumptions, and Codex configuration                                                          |
+| [docs/claude.md](docs/claude.md)                                                   | Installation, usage, assumptions, and Claude Code configuration                                                    |
+| [tests/](tests/)                                                                   | Structural, export, CLI, viewer, and package checks                                                                |
 
 ## Working hypotheses
 
@@ -49,8 +49,7 @@ Both test commands must pass. CI runs them on Linux and macOS with Python 3.10
 and 3.14, plus Python 3.13 on Linux. See [tests/README.md](tests/README.md) for
 coverage and verification limits. No browser is required for these checks.
 
-Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). No package is installed by
-opening the HTML. Scripts read explicitly supplied local Turtle files and do
+Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). The generated HTML viewer works offline. Scripts read explicitly supplied local Turtle files and do
 not dereference source URLs or imports. Use trusted graph inputs and normal
 resource limits for very large files.
 

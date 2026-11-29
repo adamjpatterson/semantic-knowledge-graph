@@ -14,7 +14,8 @@ metadata:
 
 Use [the construction prompt](references/construction-template.md), replacing
 `[resource]` and `[destination]` with the user's choices. Default to
-`KNOWLEDGE.ttl`. Never save the graph to `CLAUDE.md` or modify `CLAUDE.md`.
+`KNOWLEDGE.ttl`. Do not save the graph itself to `CLAUDE.md`. When explicitly
+requested, add a plain instruction there to read the separate graph file.
 
 ## Validate the graph
 

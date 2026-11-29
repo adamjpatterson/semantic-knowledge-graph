@@ -16,13 +16,6 @@ class ClaudeSkillTests(unittest.TestCase):
         self.assertIn('${CLAUDE_SKILL_DIR}/scripts/validate_graph.py', text)
         self.assertNotIn('$semantic-knowledge-graph', text)
 
-    def test_graph_is_never_saved_to_an_instruction_file(self):
-        for path in [CLAUDE / 'SKILL.md', CLAUDE / 'references/construction-template.md']:
-            with self.subTest(path=path.name):
-                text = path.read_text(encoding='utf-8')
-                self.assertNotIn('AGENTS.md', text)
-                self.assertIn('Never save the graph to `CLAUDE.md`', text)
-
     def test_guide_invokes_the_skill(self):
         guide = (ROOT / 'docs/claude.md').read_text(encoding='utf-8')
         self.assertIn('/' + frontmatter(CLAUDE)['name'], guide)

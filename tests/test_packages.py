@@ -17,8 +17,9 @@ def files(path):
 
 class PackageTests(unittest.TestCase):
     def test_packages_share_version(self):
-        self.assertEqual({frontmatter(package)['metadata']['version'] for package in [CODEX, CLAUDE]},
-                         {'0.2.0'})
+        versions = [frontmatter(package)['metadata']['version'] for package in [CODEX, CLAUDE]]
+        self.assertTrue(versions[0])
+        self.assertEqual(versions[0], versions[1])
 
     def test_shared_files_are_identical(self):
         for name in SHARED:

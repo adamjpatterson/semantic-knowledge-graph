@@ -15,7 +15,8 @@ For use across projects, clone this repository and copy the package into
 
 ```bash
 git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git
-cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-claude ~/.claude/skills/
+mkdir -p "$HOME/.claude/skills"
+cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-claude "$HOME/.claude/skills/"
 ```
 
 ### Project-level installation
@@ -164,19 +165,26 @@ out even when syntax is valid; see [visualization tools](../skills/semantic-know
 
 In `CLAUDE.md`, a word beginning with `@` imports another file (see the
 [Claude Code memory guide](https://code.claude.com/docs/en/memory)). Turtle
-directives such as `@prefix` and `@base` are therefore read as imports of files
-named `prefix` and `base`. A `CLAUDE.md` loaded at launch also consumes context
+directives such as `@prefix` and `@base` can therefore collide with file-import
+syntax. A `CLAUDE.md` loaded at launch also consumes context
 in every session, whether or not the graph is relevant.
 
-For the same reasons, do not import the graph with an `@KNOWLEDGE.ttl` line.
-In Claude Code 2.1.287, `.ttl` files are skipped as imports; files imported
-under other extensions have their `@prefix` lines read as imports too. Use one
-of the options in [Load the graph into a session](#load-the-graph-into-a-session).
+An earlier check with Claude Code 2.1.287 found that a `CLAUDE.md` containing
+`@prefix` loaded normally when no file named `prefix` existed. When a file with
+that name was present alongside it, Claude Code imported its contents. This is
+a potential filename collision, not evidence that Turtle always fails to load.
+`@base` and language tags were not tested.
+
+Imported files can themselves import other files, so importing the graph may
+expose its directives to the same parsing. The claim that `.ttl` imports are
+skipped has not been verified through a runtime test for this package. Use one
+of the options in [Load the graph into a session](#load-the-graph-into-a-session)
+to avoid relying on extension-specific import behavior.
 
 #### The graph is large
 
-Claude reads large files in parts, and everything it reads stays in the
-session's context. Turtle uses roughly one token per 3–4 bytes, so
-`wc -c KNOWLEDGE.ttl` gives an estimate. If the graph is too large to read in
-full, ask Claude to search or query it for the parts you need, for example with
-an RDFLib SPARQL query, rather than reading the whole file.
+Reading a graph consumes context; the amount depends on its contents and the
+model’s tokenizer. File size alone does not provide a reliable token count.
+Large files may need to be read in parts, and context may later be compacted.
+If the graph is too large to read in full, ask Claude to search or query it for
+the parts you need, for example with an RDFLib SPARQL query.

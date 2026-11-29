@@ -21,7 +21,7 @@ requirements; graph export needs only Python and RDFLib.
 | `codex/test_codex_skill.py` | Codex package: supported frontmatter fields and metadata types, `agents/openai.yaml` invocation, and local links in its skill and guide |
 | `claude/test_claude_skill.py` | Claude Code package: supported frontmatter fields and metadata types, `${CLAUDE_SKILL_DIR}` paths, guide invocation, and local links in its skill and guide |
 | `test_packages.py` | Cross-package: shared version, identical shared scripts, assets, and references, and local links in the root README |
-| `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, large-graph bounds calculations, search result counts, zoom scale limits, literal datatype and language display, and SVG text escaping |
+| `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, large-graph bounds calculations, search result counts, zoom scale limits, literal datatype and language display, selected-node triple counts, and SVG text escaping |
 
 File-writing tests use temporary directories. Fixtures are synthetic and contain
 no personal materials. Existing regressions should be retained when behavior is

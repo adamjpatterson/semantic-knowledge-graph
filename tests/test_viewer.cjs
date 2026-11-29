@@ -111,3 +111,27 @@ test('literal facts show RDF datatype and language qualifications', () => {
     .flatMap(row => row.children.filter(child => child.tag === 'pre').map(child => child.textContent));
   assert.deepEqual(values.sort(), [nodes[1].term, nodes[2].term].sort());
 });
+
+
+test('details count incoming, outgoing, and self-referencing triples once each', () => {
+  const box = {children: [], replaceChildren() { this.children = []; },
+    append(child) { this.children.push(child); }};
+  const context = vm.createContext({
+    nodes: [{label: 'Subject', term: '<urn:subject>', kind: 'Resource'},
+      {label: 'Other', term: '<urn:other>', kind: 'Resource'}],
+    adjacency: [[0, 1, 2], [0, 1]],
+    edges: [[0, 1, 'outgoing', null, 'outgoing'],
+      [1, 0, 'incoming', null, 'incoming'], [0, 0, 'self', null, 'self']],
+    $: () => box,
+    document: {createElement: tag => ({tag, children: [],
+      append(child) { this.children.push(child); }, addEventListener() {}})},
+  });
+  const start = script.indexOf('function details(');
+  const end = script.indexOf('function search()', start);
+  vm.runInContext(script.slice(start, end), context);
+  vm.runInContext('details(0)', context);
+  assert.equal(box.children[1].textContent, 'Resource · 3 connected RDF triples');
+  assert.equal(box.children.filter(child => child.className === 'fact').length, 3);
+  vm.runInContext('adjacency[0] = [2]; details(0)', context);
+  assert.equal(box.children[1].textContent, 'Resource · 1 connected RDF triple');
+});

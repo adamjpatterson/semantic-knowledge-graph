@@ -122,8 +122,8 @@ reads, so one graph could serve both agents. See the
 [Claude Code memory guide](https://code.claude.com/docs/en/memory#agents-md).
 
 For Claude, this guide nevertheless recommends `KNOWLEDGE.ttl`. A graph in
-`AGENTS.md` must remain valid Turtle, and its `@prefix` lines may collide with
-Claude's import syntax; see
+`AGENTS.md` must remain valid Turtle, and its `@prefix` lines are parsed as
+imports by Claude Code; see
 [Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files).
 The sections below apply if you save the graph to `AGENTS.md` anyway.
 
@@ -156,8 +156,15 @@ Claude Code treats `@path` outside Markdown code spans and fenced code blocks as
 an import. Turtle uses the same character for `@prefix` and `@base` directives
 and for language tags such as `"text"@en`. A graph saved directly to `AGENTS.md`
 or `CLAUDE.md` cannot be fenced without ceasing to be valid Turtle, so those
-lines are exposed to import parsing. How Claude Code handles them has not been
-tested for this skill. If you see unexpected import behavior, keep the graph in
+lines are exposed to import parsing.
+
+In a check with Claude Code 2.1.287, an `AGENTS.md` beginning with
+`@prefix q: <urn:example:queue:> .` was loaded normally, and no warning
+appeared for the unresolved imports. When a file named `prefix` existed next to
+the `AGENTS.md`, Claude Code imported its contents into context, treating
+`@prefix` as a path. Directives are therefore usually harmless but can pull in
+an unrelated file whose name matches a directive such as `prefix` or `base`.
+Language tags were not tested. To avoid the issue, keep the graph in
 `KNOWLEDGE.ttl` and link it from `AGENTS.md` or `CLAUDE.md` with a plain
 instruction instead of an import:
 
@@ -168,4 +175,4 @@ When you need project knowledge, read `KNOWLEDGE.ttl`.
 The backticks keep the path literal, so Claude reads the file with its Read tool
 when needed. Avoid `@KNOWLEDGE.ttl`: an import expands the file into context at
 session start, and imported files can themselves import other files, so the
-graph's `@prefix` lines would be parsed again.
+graph's `@prefix` lines would be subject to the same parsing.

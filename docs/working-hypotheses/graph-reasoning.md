@@ -43,6 +43,16 @@ A graph can pass connectivity checks through a common membership node without ex
 useful relationships among its concepts. Structural validation alone does not establish
 semantic usefulness, source accuracy, or reasoning quality.
 
+## Pruning
+
+Pruning raises the question of which concepts, relationships, or descriptions can be
+removed without losing meaning needed for reasoning. A smaller graph may reduce
+context cost or make useful relationships easier to identify, but pruning could also
+remove important exceptions or qualifications. Connection count alone may not
+indicate what is safe to remove.
+
+Does pruning preserve, improve, or diminish the graph’s usefulness for reasoning?
+
 ## Questions for future evaluation
 
 - What contribution comes from explicit relationships versus concise prose?

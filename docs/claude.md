@@ -4,8 +4,8 @@ These instructions target `main` as an installation source.
 
 ## Install the skill
 
-Copy the complete `skills/semantic-knowledge-graph-claude/` folder into your chosen
-skills directory. Install at one scope to avoid duplicate entries.
+Choose either the [user-level installation](#user-level-installation) or the
+[project-level installation](#project-level-installation) to avoid duplicate entries.
 
 ### User-level installation
 
@@ -28,9 +28,12 @@ cp -R /path/to/semantic-knowledge-graph/skills/semantic-knowledge-graph-claude .
 ```
 
 The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
-`references/`, `scripts/`, and `assets/`. Claude Code detects new skills in these
-directories during a session; if the skill does not appear, run `/reload-skills` or
-restart Claude Code. See the [Claude Code skills
+`references/`, `scripts/`, and `assets/`.
+
+### Post-installation steps
+
+Claude Code detects new skills in these directories during a session; if the skill
+does not appear, run `/reload-skills` or restart Claude Code. See the [Claude Code skills
 guide](https://code.claude.com/docs/en/skills).
 
 ## Use the skill
@@ -54,9 +57,15 @@ Invoke the installed skill, replacing square-bracket placeholders with your valu
 | Resource         | `[resource]`                       | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
 | Destination      | `Save it to [destination]`         | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
 
-For example:
+#### Examples
+
+Documents in a local directory:
 
 > /semantic-knowledge-graph-claude Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+
+Or, using a short page about the history of the Web:
+
+> /semantic-knowledge-graph-claude Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
 
 The skill calls for a single, connected Turtle graph to support reasoning by a large
 language model. It represents key concepts and relationships with concise descriptions

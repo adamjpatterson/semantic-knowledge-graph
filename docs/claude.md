@@ -70,7 +70,9 @@ Or, using a short page about the history of the Web:
 The skill calls for a single, connected Turtle graph to support reasoning by a large
 language model. It represents key concepts and relationships with concise descriptions
 and links to supporting detail. Its organization emerges from the material rather than a
-prescribed ontology.
+prescribed ontology. After the vocabulary emerges, the agent describes its introduced
+classes and properties using RDF Schema in the same Turtle file, making their intended
+meanings explicit.
 
 The skill keeps the graph itself outside `CLAUDE.md`. When explicitly requested, it can
 add a plain instruction there to read the separate graph file; see [Why not

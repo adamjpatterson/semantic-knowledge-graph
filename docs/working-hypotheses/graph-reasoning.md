@@ -48,8 +48,10 @@ semantic usefulness, source accuracy, or reasoning quality.
 Class and property definitions can develop alongside the relationships they describe.
 Those definitions are themselves RDF statements and can live in the same Turtle file
 as the rest of the graph. A complete schema need not be established before graph
-construction begins, and formal constraints remain optional. The current construction
-prompt does not require schema creation.
+construction begins. The current construction prompt asks the agent to describe the
+introduced classes and properties using RDF Schema after the vocabulary emerges,
+making their intended meanings explicit in the same file. Formal constraints remain
+optional.
 
 ## Pruning
 

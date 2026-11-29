@@ -9,6 +9,9 @@
 Let the graph’s organization emerge from the material. Include rules, timelines,
 examples, hierarchies, or other structures where they help represent its meaning.
 
+After the graph’s vocabulary emerges, describe its introduced classes and properties
+in the same Turtle file using RDF Schema, making their intended meanings explicit.
+
 Replace square-bracket placeholders with the resource and output path.
 The default destination is `KNOWLEDGE.ttl`.
 

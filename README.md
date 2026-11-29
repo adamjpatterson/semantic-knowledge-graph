@@ -11,18 +11,21 @@ measured guarantee.
 ## Implementations
 
 - [Codex installation and usage](docs/codex.md)
-- Claude Code: planned; the package directory is reserved for future work.
+- [Claude Code installation and usage](docs/claude.md)
 
 Each implementation belongs in its own folder under `skills/`, with its client
-guide under `docs/`. The Codex package follows the
-[Agent Skills specification](https://agentskills.io/specification).
+guide under `docs/`. Both packages follow the
+[Agent Skills specification](https://agentskills.io/specification) and share
+identical validation and export scripts, viewer, and runtime requirements.
 
 ## What's included
 
 | File or directory | Purpose |
 | --- | --- |
 | [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/) | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements |
+| [skills/semantic-knowledge-graph-claude/](skills/semantic-knowledge-graph-claude/) | Self-contained Claude Code package with the same tools and Claude Code instructions |
 | [docs/codex.md](docs/codex.md) | Installation, usage, assumptions, and Codex configuration |
+| [docs/claude.md](docs/claude.md) | Installation, usage, assumptions, and Claude Code configuration |
 | [tests/](tests/) | Structural, export, CLI, viewer, and package checks |
 
 ## Working hypotheses
@@ -51,15 +54,21 @@ opening the HTML. Scripts read explicitly supplied local Turtle files and do
 not dereference source URLs or imports. Use trusted graph inputs and normal
 resource limits for very large files.
 
-For each release, keep the quoted `metadata.version` in `skills/semantic-knowledge-graph-codex/SKILL.md` aligned with
-the release tag and publish only after CI passes for the release commit.
+Shared files (`LICENSE`, `requirements.txt`, `scripts/`, `assets/`, and the
+visualization references) must stay identical across packages; the tests
+enforce this. Change them in both packages together.
+
+For each release, keep the quoted `metadata.version` in each package's
+`SKILL.md` aligned with the release tag and publish only after CI passes for
+the release commit.
 
 ## Credits
 
 Developed by Adam Patterson in collaboration with OpenAI Codex. Codex contributed
 the implementation, Python validation and visualization tools, documentation,
 and automated tests. Adam guided the concept, scope, and editorial direction,
-and conducted practical testing.
+and conducted practical testing. Claude Code adapted the package and guide for
+Claude Code.
 
 ## License
 

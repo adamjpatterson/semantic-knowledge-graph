@@ -1,0 +1,190 @@
+# Semantic Knowledge Graph for Claude Code
+
+These instructions target `main`. The Claude Code package is not part of release
+`v0.2.0`.
+
+## Install the skill
+
+Copy the complete `skills/semantic-knowledge-graph-claude/` folder into your
+chosen skills directory. Install at one scope to avoid duplicate entries.
+
+### User-level installation
+
+For use across projects, clone this repository and copy the package into
+`~/.claude/skills/`:
+
+```bash
+git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git
+mkdir -p "$HOME/.claude/skills"
+cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-claude "$HOME/.claude/skills/"
+```
+
+### Project-level installation
+
+From the destination project's root, copy the package into `.claude/skills/`:
+
+```bash
+mkdir -p .claude/skills
+cp -R /path/to/semantic-knowledge-graph/skills/semantic-knowledge-graph-claude .claude/skills/
+```
+
+The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
+`references/`, `scripts/`, and `assets/`. Claude Code detects new skills in
+these directories during a session; if the skill does not appear, run
+`/reload-skills` or restart Claude Code. See the
+[Claude Code skills guide](https://code.claude.com/docs/en/skills).
+
+## Use the skill
+
+### Create the graph
+
+The agent reads the resource, constructs and saves the Turtle graph, then runs
+structural validation and reports the results. Validation checks structure, not
+factual accuracy.
+
+Invoke the installed skill, replacing square-bracket placeholders with your
+values:
+
+```text
+/semantic-knowledge-graph-claude Construct a knowledge graph of [resource]. Save it to [destination].
+```
+
+#### Anatomy of the creation prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `/semantic-knowledge-graph-claude` | Runs the skill; Claude may also select it automatically from a request that matches its description |
+| Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
+| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
+
+For example:
+
+> /semantic-knowledge-graph-claude Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+
+The skill calls for a single, connected Turtle graph to support reasoning by a
+large language model. It represents key concepts and relationships with concise
+descriptions and links to supporting detail. Its organization emerges from the
+material rather than a prescribed ontology.
+
+The skill never saves the graph to `CLAUDE.md` or modifies `CLAUDE.md`; see
+[Why not CLAUDE.md](#why-not-claudemd).
+
+### Load the graph into a session
+
+Claude Code does not load the graph automatically. Choose one of these:
+
+- **Load it manually.** Ask Claude to read it when you need it:
+
+  > Read KNOWLEDGE.ttl in full.
+
+- **Add an instruction to `CLAUDE.md`.** Claude then reads the graph in any
+  session where it is relevant. Write the filename without a leading `@`:
+
+  ```markdown
+  The project's knowledge graph is in KNOWLEDGE.ttl (Turtle). Read it before
+  answering questions about the project's concepts.
+  ```
+
+Either way, the graph's contents occupy context only in the session where
+Claude reads them. After `/clear` or in a new session, Claude needs to read it
+again.
+
+### Visualize the graph
+
+In a separate task, the agent reads the saved graph and exports the requested
+views. You can then open them in a compatible viewer.
+
+Use an existing Turtle graph as the input:
+
+```text
+/semantic-knowledge-graph-claude Visualize [graph path] as [formats]. Save the views to [output directory].
+```
+
+#### Anatomy of the visualization prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `/semantic-knowledge-graph-claude` | Runs the skill |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` |
+| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
+| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
+
+For example:
+
+> /semantic-knowledge-graph-claude Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+
+Generating the files does not require a browser. If one is available, open the
+HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for
+the static diagram or a Mermaid-capable viewer for the Mermaid exports.
+
+The HTML viewer embeds everything it needs: no server, network access,
+JavaScript package installation, or CDN is needed. Search for an entity, click
+a node to inspect its neighbors and RDF facts, drag to pan, and scroll to zoom.
+The **Complete graph** view includes every subject/object node and one directed
+edge per triple. Export the current view as SVG.
+
+Output filenames follow the input graph name. Existing outputs require an
+explicit replacement request or a different output directory or filename stem.
+
+Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid
+`.md`, and Mermaid host configuration `.mermaid-config.json`, alongside HTML.
+The HTML visualizes the RDF directly and is independent of Mermaid.
+
+Large graphs may be too dense for a useful static image. Use search and local
+neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay
+out even when syntax is valid; see [visualization tools](../skills/semantic-knowledge-graph-claude/references/visualization-tools.md).
+
+## Assumptions and limitations
+
+- **Resource access:** The agent needs access to the resource or supplied materials.
+- **Scope:** The request should identify the resource and intended scope clearly
+  enough for the agent to determine what to model.
+- **Destination:** If none is specified, the skill uses `KNOWLEDGE.ttl`. If the
+  destination already exists, the agent asks whether to update it, replace it,
+  or use another path, unless the user has already specified how to proceed.
+- **Visualization input:** The supplied graph must be Turtle, regardless of its
+  filename.
+- **Helper requirements:** Validation and visualization require Python 3.10+
+  and RDFLib in an available Python environment.
+- **Validation limits:** Structural checks do not establish factual correctness
+  or completeness.
+- **Visualization limits:** Large graphs can be difficult to read in static
+  views or impractical to render with Mermaid.
+- **LLM reasoning:** Supporting reasoning by a large language model is an
+  intended outcome, not a measured guarantee. A source link does not supply the
+  source’s contents; the graph needs enough meaning for interpretation, and the
+  agent needs access to retrieve further detail. See the
+  [working hypothesis and considerations](design/graph-reasoning.md).
+
+## Configuration and troubleshooting
+
+### Claude Code
+
+#### Why not CLAUDE.md
+
+In `CLAUDE.md`, a word beginning with `@` imports another file (see the
+[Claude Code memory guide](https://code.claude.com/docs/en/memory)). Turtle
+directives such as `@prefix` and `@base` can therefore collide with file-import
+syntax. A `CLAUDE.md` loaded at launch also consumes context
+in every session, whether or not the graph is relevant.
+
+An earlier check with Claude Code 2.1.287 found that a `CLAUDE.md` containing
+`@prefix` loaded normally when no file named `prefix` existed. When a file with
+that name was present alongside it, Claude Code imported its contents. This is
+a potential filename collision, not evidence that Turtle always fails to load.
+`@base` and language tags were not tested.
+
+Imported files can themselves import other files, so importing the graph may
+expose its directives to the same parsing. The claim that `.ttl` imports are
+skipped has not been verified through a runtime test for this package. Use one
+of the options in [Load the graph into a session](#load-the-graph-into-a-session)
+to avoid relying on extension-specific import behavior.
+
+#### The graph is large
+
+Reading a graph consumes context; the amount depends on its contents and the
+model’s tokenizer. File size alone does not provide a reliable token count.
+Large files may need to be read in parts, and context may later be compacted.
+If the graph is too large to read in full, ask Claude to search or query it for
+the parts you need, for example with an RDFLib SPARQL query.

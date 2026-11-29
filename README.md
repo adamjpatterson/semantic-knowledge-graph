@@ -5,7 +5,8 @@ graph** in Turtle, with optional offline HTML, SVG, Mermaid, and Markdown views.
 
 The agent constructs the graph from supplied resources. Python tools validate
 its structure and export visualizations. Making relationships explicit may help
-AI reasoning; this is a hypothesis to explore, not a measured guarantee.
+reasoning by a large language model; this is a hypothesis to explore, not a
+measured guarantee.
 
 ## Implementations
 
@@ -23,6 +24,12 @@ guide under `docs/`. The Codex package follows the
 | [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/) | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements |
 | [docs/codex.md](docs/codex.md) | Installation, usage, assumptions, and Codex configuration |
 | [tests/](tests/) | Structural, export, CLI, viewer, and package checks |
+
+## Working hypotheses
+
+Our [graph reasoning hypothesis and considerations](docs/design/graph-reasoning.md)
+record the ideas guiding prompt development. Working notes live in `docs/design/`;
+they are revisable research notes, separate from the installed skill’s instructions.
 
 ## Development
 

@@ -61,8 +61,10 @@ For example:
 
 > /semantic-knowledge-graph-claude Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
-The skill's instructions specify a single, self-contained, connected graph,
-optimized for AI reasoning, in Turtle.
+The skill calls for a single, connected Turtle graph to support reasoning by a
+large language model. It represents key concepts and relationships with concise
+descriptions and links to supporting detail. Its organization emerges from the
+material rather than a prescribed ontology.
 
 The skill never saves the graph to `CLAUDE.md` or modifies `CLAUDE.md`; see
 [Why not CLAUDE.md](#why-not-claudemd).
@@ -148,9 +150,11 @@ out even when syntax is valid; see [visualization tools](../skills/semantic-know
   or completeness.
 - **Visualization limits:** Large graphs can be difficult to read in static
   views or impractical to render with Mermaid.
-- **AI reasoning:** “Optimized for AI reasoning” is an intended outcome, not a
-  measured guarantee. What makes a graph effective for that purpose remains
-  to be tested through actual use before prescribing a particular structure.
+- **LLM reasoning:** Supporting reasoning by a large language model is an
+  intended outcome, not a measured guarantee. A source link does not supply the
+  source’s contents; the graph needs enough meaning for interpretation, and the
+  agent needs access to retrieve further detail. See the
+  [working hypothesis and considerations](design/graph-reasoning.md).
 
 ## Configuration and troubleshooting
 

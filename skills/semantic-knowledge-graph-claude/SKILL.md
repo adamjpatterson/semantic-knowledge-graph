@@ -18,8 +18,8 @@ Use [the construction prompt](references/construction-template.md), replacing
 
 ## Validate the graph
 
-Run structural validation after construction and address any reported errors
-before delivery.
+Run structural validation after construction to check Turtle syntax and resource
+connectivity, and address any reported errors before delivery.
 
 Use an available Python 3.10+ environment, respecting the user’s chosen
 environment. Install RDFLib from `${CLAUDE_SKILL_DIR}/requirements.txt` only if

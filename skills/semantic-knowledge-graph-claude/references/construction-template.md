@@ -1,8 +1,13 @@
 # Construction prompt
 
-> Construct a **single**, self-contained, **connected** semantic knowledge graph
-> of [resource], optimized for AI reasoning, using Turtle format.
-> Save it to [destination].
+> Construct a **single, connected** semantic knowledge graph of [resource]
+> to support reasoning by a large language model, using Turtle format.
+> Represent key concepts and their relationships explicitly, include concise
+> descriptions sufficient to interpret them, and link to supporting sources
+> for further detail. Save it to [destination].
+
+Let the graph’s organization emerge from the material. Include rules, timelines,
+examples, hierarchies, or other structures where they help represent its meaning.
 
 Replace square-bracket placeholders with the resource and output path.
 The default destination is `KNOWLEDGE.ttl`.

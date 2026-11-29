@@ -67,9 +67,9 @@ Or, using a short page about the history of the Web:
 
 > /semantic-knowledge-graph-claude Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
 
-#### How it works
+### How it works
 
-##### Graph structure
+#### Graph structure
 
 The skill calls for a single, connected Turtle graph to support reasoning by a large
 language model. It represents key concepts and relationships with concise descriptions
@@ -78,7 +78,7 @@ prescribed ontology. After the vocabulary emerges, the agent describes its intro
 classes and properties using RDF Schema in the same Turtle file, making their intended
 meanings explicit.
 
-##### Saving the graph
+#### Saving the graph
 
 The default destination is `KNOWLEDGE.ttl`. If the destination already exists, the
 agent asks whether to update it, replace it, or use another path, unless you have
@@ -88,7 +88,7 @@ The skill keeps the graph itself outside `CLAUDE.md`. When explicitly requested,
 add a plain instruction there to read the separate graph file; see [Why not
 CLAUDE.md](#why-not-claudemd).
 
-##### Loading the graph
+#### Loading the graph
 
 Claude Code does not load the graph automatically. Choose one of these:
 

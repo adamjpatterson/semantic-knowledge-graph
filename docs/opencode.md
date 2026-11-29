@@ -77,6 +77,10 @@ Or, using a short page about the history of the Web:
 
 > @semantic-knowledge-graph-opencode Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
 
+#### How it works
+
+##### Graph structure
+
 The skill calls for a single, connected Turtle graph to support reasoning by a large
 language model. It represents key concepts and relationships with concise descriptions
 and links to supporting detail. Its organization emerges from the material rather than a
@@ -84,9 +88,33 @@ prescribed ontology. After the vocabulary emerges, the agent describes its intro
 classes and properties using RDF Schema in the same Turtle file, making their intended
 meanings explicit.
 
-The skill writes `AGENTS.md` only when explicitly requested. When an existing file is
-updated or replaced with authorization, applicable project guidance is preserved as
-Turtle comments or graph statements, keeping the complete file valid Turtle.
+##### Saving the graph
+
+The default destination is `KNOWLEDGE.ttl`. If the destination already exists, the
+agent asks whether to update it, replace it, or use another path, unless you have
+already specified how to proceed.
+
+The skill writes `AGENTS.md` only when explicitly requested. When an existing
+`AGENTS.md` is updated or replaced with authorization, applicable project guidance is
+preserved as Turtle comments or graph statements, keeping the complete file valid
+Turtle.
+
+##### Loading the graph
+
+A graph saved separately as `KNOWLEDGE.ttl` is not automatically loaded just
+because it exists. Ask the agent to read it when you need it:
+
+> Read KNOWLEDGE.ttl in full.
+
+Or keep the graph in a separate Turtle file and add a short instruction to
+`AGENTS.md` asking the agent to read it when relevant. A reference to the file does
+not automatically include its contents in the prompt. The agent decides when to
+follow that instruction based on the request and its context.
+
+If you explicitly save the graph itself to an applicable `AGENTS.md`, OpenCode
+loads it through its instruction-file mechanism. That differs from naming a
+separate Turtle file in a plain instruction. See the [OpenCode instructions
+guide](https://opencode.ai/docs/instructions/) for discovery and loading behavior.
 
 ### Visualize the graph
 
@@ -171,23 +199,6 @@ tools](../skills/semantic-knowledge-graph-opencode/references/visualization-tool
 ## Configuration and troubleshooting
 
 ### OpenCode
-
-#### Loading the graph into a session
-
-A graph saved separately as `KNOWLEDGE.ttl` is not automatically loaded just
-because it exists. Ask the agent to read it when you need it:
-
-> Read KNOWLEDGE.ttl in full.
-
-Or keep the graph in a separate Turtle file and add a short instruction to
-`AGENTS.md` asking the agent to read it when relevant. A reference to the file does
-not automatically include its contents in the prompt. The agent decides when to
-follow that instruction based on the request and its context.
-
-If you explicitly save the graph itself to an applicable `AGENTS.md`, OpenCode
-loads it through its instruction-file mechanism. That differs from naming a
-separate Turtle file in a plain instruction. See the [OpenCode instructions
-guide](https://opencode.ai/docs/instructions/) for discovery and loading behavior.
 
 #### Compatibility checks
 

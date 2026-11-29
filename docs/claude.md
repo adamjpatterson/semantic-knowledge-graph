@@ -67,6 +67,10 @@ Or, using a short page about the history of the Web:
 
 > /semantic-knowledge-graph-claude Construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
 
+#### How it works
+
+##### Graph structure
+
 The skill calls for a single, connected Turtle graph to support reasoning by a large
 language model. It represents key concepts and relationships with concise descriptions
 and links to supporting detail. Its organization emerges from the material rather than a
@@ -74,11 +78,17 @@ prescribed ontology. After the vocabulary emerges, the agent describes its intro
 classes and properties using RDF Schema in the same Turtle file, making their intended
 meanings explicit.
 
+##### Saving the graph
+
+The default destination is `KNOWLEDGE.ttl`. If the destination already exists, the
+agent asks whether to update it, replace it, or use another path, unless you have
+already specified how to proceed.
+
 The skill keeps the graph itself outside `CLAUDE.md`. When explicitly requested, it can
 add a plain instruction there to read the separate graph file; see [Why not
 CLAUDE.md](#why-not-claudemd).
 
-### Load the graph into a session
+##### Loading the graph
 
 Claude Code does not load the graph automatically. Choose one of these:
 
@@ -202,8 +212,7 @@ to import only files with recognized text extensions, excluding `.ttl`; the [Cla
 memory guide](https://code.claude.com/docs/en/memory) does not document such a
 restriction, so other versions may differ. Importing the graph under an extension that
 loads would expose its directives to the same parsing, because imported files can
-themselves import other files. Use one of the options in [Load the graph into a
-session](#load-the-graph-into-a-session) instead.
+themselves import other files. Use one of the options in [Loading the graph](#loading-the-graph) instead.
 
 #### The graph is large
 

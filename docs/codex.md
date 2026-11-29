@@ -65,6 +65,10 @@ Or, using a short page about the history of the Web:
 
 > Use $semantic-knowledge-graph-codex to construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
 
+#### How it works
+
+##### Graph structure
+
 The skill calls for a single, connected Turtle graph to support reasoning by a large
 language model. It represents key concepts and relationships with concise descriptions
 and links to supporting detail. Its organization emerges from the material rather than a
@@ -72,9 +76,26 @@ prescribed ontology. After the vocabulary emerges, the agent describes its intro
 classes and properties using RDF Schema in the same Turtle file, making their intended
 meanings explicit.
 
-The skill writes `AGENTS.md` only when explicitly requested. When an existing file is
-updated or replaced with authorization, applicable project guidance is preserved as
-Turtle comments or graph statements, keeping the complete file valid Turtle.
+##### Saving the graph
+
+The default destination is `KNOWLEDGE.ttl`. If the destination already exists, the
+agent asks whether to update it, replace it, or use another path, unless you have
+already specified how to proceed.
+
+The skill writes `AGENTS.md` only when explicitly requested. When an existing
+`AGENTS.md` is updated or replaced with authorization, applicable project guidance is
+preserved as Turtle comments or graph statements, keeping the complete file valid
+Turtle.
+
+##### Loading the graph
+
+For a graph saved separately, ask Codex to read it when needed:
+
+> Read KNOWLEDGE.ttl in full.
+
+If you save the graph to `AGENTS.md`, start a new Codex session for it to load as
+project instructions.
+
 Platform-specific considerations for that destination appear under [Configuration and
 troubleshooting](#configuration-and-troubleshooting).
 

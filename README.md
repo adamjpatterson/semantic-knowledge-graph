@@ -9,7 +9,7 @@ Python visualization tools. Graph construction is
 performed by the agent; the Python scripts validate existing RDF and export it to HTML, SVG, Mermaid,
 and Markdown.
 
-## Use the skill
+## Choose your agent
 
 Each guide covers installation, creating a graph, visualizing it, and
 troubleshooting for your agent:

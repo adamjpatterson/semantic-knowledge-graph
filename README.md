@@ -211,6 +211,13 @@ Before the next release, add `metadata.version` to `SKILL.md` as a quoted string
 matching that release version. It is currently omitted because `main` has
 changed since the published release.
 
+## Credits
+
+Developed by Adam Patterson in collaboration with OpenAI Codex. Codex contributed
+the implementation, Python validation and visualization tools, documentation,
+and automated tests. Adam guided the concept, scope, and editorial direction,
+and conducted practical testing.
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).

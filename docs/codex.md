@@ -1,8 +1,7 @@
 # Semantic Knowledge Graph for Codex
 
 Codex reads the interface metadata in [agents/openai.yaml](../agents/openai.yaml).
-Return to the [README](../README.md) for what the skill does, its limitations, and
-the anatomy of each prompt.
+Return to the [README](../README.md) for what the skill does and its limitations.
 
 ## Install the skill
 
@@ -43,8 +42,14 @@ For example:
 
 > Use $semantic-knowledge-graph to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
-Each part of the prompt is described in the
-[anatomy of the creation prompt](../README.md#anatomy-of-the-creation-prompt).
+#### Anatomy of the creation prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill |
+| Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
+| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 
 ### Visualize the graph
 
@@ -58,8 +63,14 @@ For example:
 
 > Use $semantic-knowledge-graph to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
-Each part of the prompt is described in the
-[anatomy of the visualization prompt](../README.md#anatomy-of-the-visualization-prompt).
+#### Anatomy of the visualization prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `Use $semantic-knowledge-graph` | Selects the skill |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
+| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
+| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 ## Configuration and troubleshooting
 

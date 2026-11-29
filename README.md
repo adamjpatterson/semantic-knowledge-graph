@@ -24,16 +24,7 @@ skills directory your agent supports.
 
 The agent reads the resource, constructs and saves the Turtle graph, then runs
 structural validation and reports the results. Validation checks structure, not
-factual accuracy.
-
-#### Anatomy of the creation prompt
-
-| Part | Example | Purpose |
-| --- | --- | --- |
-| Skill invocation | Agent-specific; see your [agent's guide](#use-the-skill) | Selects the skill |
-| Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
-| Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
-| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
+factual accuracy. Each agent guide describes the parts of its creation prompt.
 
 The skill's instructions specify a single, self-contained, connected graph,
 optimized for AI reasoning, in Turtle.
@@ -49,16 +40,7 @@ the [Codex](docs/codex.md#configuration-and-troubleshooting) and
 
 In a separate task, the agent reads the saved graph and exports the requested
 views. You can then open them in a compatible viewer. The input is an existing
-Turtle graph.
-
-#### Anatomy of the visualization prompt
-
-| Part | Example | Purpose |
-| --- | --- | --- |
-| Skill invocation | Agent-specific; see your [agent's guide](#use-the-skill) | Selects the skill |
-| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
-| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
-| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
+Turtle graph. Each agent guide describes the parts of its visualization prompt.
 
 Generating the files does not require a browser. If one is available, open the
 HTML to explore the graph offline. Alternatively, use an SVG-capable viewer for

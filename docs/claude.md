@@ -1,8 +1,6 @@
 # Semantic Knowledge Graph for Claude
 
-Claude Code also loads the skill automatically when a request matches its
-description. Return to the [README](../README.md) for what the skill does, its limitations, and
-the anatomy of each prompt.
+Return to the [README](../README.md) for what the skill does and its limitations.
 
 ## Install the skill
 
@@ -44,8 +42,14 @@ For example:
 
 > /semantic-knowledge-graph Construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
 
-Each part of the prompt is described in the
-[anatomy of the creation prompt](../README.md#anatomy-of-the-creation-prompt).
+#### Anatomy of the creation prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `/semantic-knowledge-graph` | Selects the skill; Claude Code also loads it automatically when a request matches its description |
+| Resource | `[resource]` | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Sources | `[sources]` | Optionally supplies reference URLs or materials with the request |
+| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`. Prefer `KNOWLEDGE.ttl` over `AGENTS.md`; see [Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files) |
 
 ### Visualize the graph
 
@@ -59,8 +63,14 @@ For example:
 
 > /semantic-knowledge-graph Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
-Each part of the prompt is described in the
-[anatomy of the visualization prompt](../README.md#anatomy-of-the-visualization-prompt).
+#### Anatomy of the visualization prompt
+
+| Part | Example | Purpose |
+| --- | --- | --- |
+| Skill invocation | `/semantic-knowledge-graph` | Selects the skill; Claude Code also loads it automatically when a request matches its description |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl`. Do not specify a Turtle-formatted `AGENTS.md`; see [Turtle `@` lines in instruction files](#turtle--lines-in-instruction-files) |
+| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
+| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 ## Configuration and troubleshooting
 

@@ -78,9 +78,25 @@ meanings as well as identifiers, even when no explicit schemas have been declare
 Where schemas exist, their definitions and constraints may also need reconciliation.
 Alignment need not force every source into one vocabulary or erase useful distinctions.
 
+## Structure and context scale
+
+The organization of context may affect how well a large language model uses it as
+its size increases. Explicit relationships and defined properties could help a model
+locate relevant facts and connect information across a large graph. Structure also
+consumes tokens, however, and dense graphs may introduce distracting relationships.
+Its usefulness may vary with the reasoning task.
+
+Comparisons between graphs and prose containing equivalent substantive information,
+at several context sizes, could help distinguish an effect of structure from an effect
+of summarization. Tasks could include finding facts and connecting information across
+distant parts of the context. Both representation size and available context capacity
+would need to be recorded.
+
 ## Questions for future evaluation
 
 - What contribution comes from explicit relationships versus concise prose?
+- Does highly structured context preserve reasoning performance as context size
+  increases, compared with prose containing equivalent information?
 - How much supporting detail belongs in the graph, and when is retrieval useful?
 - Which structures emerge usefully across different resource types?
 - When do explicit class and property definitions help reasoning, and how can they

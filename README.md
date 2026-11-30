@@ -25,15 +25,18 @@ export scripts, viewer, and runtime requirements.
 
 ### What's included
 
-| File or directory                                                                  | Purpose                                                                                                            |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| [skills/semantic-knowledge-graph-codex/](skills/semantic-knowledge-graph-codex/)   | Self-contained Codex package: instructions, templates, validator, exporter, viewer, and runtime requirements       |
-| [skills/semantic-knowledge-graph-claude-code/](skills/semantic-knowledge-graph-claude-code/) | Self-contained Claude Code package: instructions, templates, validator, exporter, viewer, and runtime requirements |
-| [skills/semantic-knowledge-graph-opencode/](skills/semantic-knowledge-graph-opencode/) | Self-contained OpenCode package: instructions, templates, validator, exporter, viewer, and runtime requirements |
-| [docs/codex.md](docs/codex.md)                                                     | Installation, usage, assumptions, and Codex configuration                                                          |
-| [docs/claude-code.md](docs/claude-code.md)                                                   | Installation, usage, assumptions, and Claude Code configuration                                                    |
-| [docs/opencode.md](docs/opencode.md)                                               | Installation, usage, assumptions, and OpenCode configuration                                                       |
-| [tests/](tests/)                                                                   | Structural, export, CLI, viewer, and package checks                                                                |
+Each skill package contains these components:
+
+| Component | Purpose |
+| --- | --- |
+| `SKILL.md` | Instructions for creating and visualizing a knowledge graph |
+| `references/construction-template.md` | Prompt template for graph construction |
+| `references/visualization-template.md` | Prompt template for a separate visualization task |
+| `references/visualization-tools.md` | Guidance for running the Python tools |
+| `scripts/` | Python tools for reading, validating, and exporting Turtle graphs |
+| `assets/viewer.html` | Offline interactive HTML viewer used by the exporter |
+| `requirements.txt` | Python runtime dependencies |
+| `LICENSE` | License for the skill package |
 
 ## Working hypotheses
 

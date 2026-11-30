@@ -13,7 +13,7 @@ After the graph’s vocabulary emerges, describe its introduced classes and prop
 in the same Turtle file using RDF Schema, making their intended meanings explicit.
 
 Model the meaning of the source material rather than reproducing it. **Link to
-supporting files or passages instead of embedding their full contents, unless
+supporting files, URLs, or specific passages instead of embedding their full contents, unless
 explicitly requested.**
 
 Replace square-bracket placeholders with the resource and output path.

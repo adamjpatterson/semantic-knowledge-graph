@@ -4,9 +4,10 @@ Agent skills for building a **connected, source-grounded semantic knowledge grap
 [RDF](https://www.w3.org/RDF/) serialized as [Turtle](https://www.w3.org/TR/turtle/),
 with optional offline HTML, SVG, Mermaid, and Markdown views.
 
-The agent constructs the graph from supplied resources. The graph can be read into
-context manually or loaded through an agent’s instruction-file mechanism. Packaged
-Python tools validate its structure and optionally export visualizations of the graph.
+The agent constructs the graph from supplied resources, linking to supporting files
+or URLs instead of embedding their full contents. The graph can be read into context
+manually or loaded through an agent’s instruction-file mechanism. Packaged Python
+tools validate its structure and optionally export visualizations of the graph.
 
 This skill explores whether making relationships explicit as a graph in context helps a
 large language model reason about a corpus of knowledge. _Does the structure itself
@@ -27,16 +28,16 @@ export scripts, viewer, and runtime requirements.
 
 Each skill package contains these components:
 
-| Component | Purpose |
-| --- | --- |
-| `SKILL.md` | Instructions for creating and visualizing a knowledge graph |
-| `references/construction-template.md` | Prompt template for graph construction |
-| `references/visualization-template.md` | Prompt template for a separate visualization task |
-| `references/visualization-tools.md` | Guidance for running the Python tools |
-| `scripts/` | Python tools for reading, validating, and exporting Turtle graphs |
-| `assets/viewer.html` | Offline interactive HTML viewer used by the exporter |
-| `requirements.txt` | Python runtime dependencies |
-| `LICENSE` | License for the skill package |
+| Component                              | Purpose                                                           |
+| -------------------------------------- | ----------------------------------------------------------------- |
+| `SKILL.md`                             | Instructions for creating and visualizing a knowledge graph       |
+| `references/construction-template.md`  | Prompt template for graph construction                            |
+| `references/visualization-template.md` | Prompt template for a separate visualization task                 |
+| `references/visualization-tools.md`    | Guidance for running the Python tools                             |
+| `scripts/`                             | Python tools for reading, validating, and exporting Turtle graphs |
+| `assets/viewer.html`                   | Offline interactive HTML viewer used by the exporter              |
+| `requirements.txt`                     | Python runtime dependencies                                       |
+| `LICENSE`                              | License for the skill package                                     |
 
 ## Working hypotheses
 

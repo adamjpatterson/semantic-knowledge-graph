@@ -2,7 +2,6 @@
 
 These instructions target `main` as an installation source and the OpenCode V2
 skill interface documented in the [OpenCode skills guide](https://opencode.ai/docs/skills/).
-The OpenCode package is not included in the published `v0.3.0` release.
 Compatibility with earlier OpenCode versions has not been established.
 
 ## Install the skill

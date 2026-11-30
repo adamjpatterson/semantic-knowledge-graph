@@ -52,18 +52,18 @@ Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]
 | Part             | Example                               | Purpose                                                                                              |
 | ---------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                               |
-| Resource         | `[resource]`                          | Identifies a book, directory, documentation site, language, API, or collection of materials to model |
+| Resource         | `[resource]`                          | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
 | Destination      | `Save it to [destination]`            | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
 
 #### Examples
 
 Documents in a local directory:
 
-> Use $semantic-knowledge-graph-codex to construct a knowledge graph of the documents in materials/. Save it to KNOWLEDGE.ttl.
+> Use $semantic-knowledge-graph-codex to construct a knowledge graph of the documents in materials/, using their contents to identify concepts and relationships. Link to the source files rather than embedding their full contents. Save it to KNOWLEDGE.ttl.
 
 Or, using a short page about the history of the Web:
 
-> Use $semantic-knowledge-graph-codex to construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source. Save it to KNOWLEDGE.ttl.
+> Use $semantic-knowledge-graph-codex to construct a knowledge graph of https://www.w3.org/People/Berners-Lee/ShortHistory.html. Use only this page as the source, using its contents to identify concepts and relationships. Link to the page rather than embedding its full contents. Save it to KNOWLEDGE.ttl.
 
 ### How it works
 

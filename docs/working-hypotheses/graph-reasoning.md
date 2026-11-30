@@ -95,6 +95,9 @@ would need to be recorded.
 ## Questions for future evaluation
 
 - What contribution comes from explicit relationships versus concise prose?
+- Can a graph created by a larger model help a smaller model reason about the same
+  material, compared with the original sources or a prose synthesis created by the
+  larger model with comparable information and context budgets?
 - Does highly structured context preserve reasoning performance as context size
   increases, compared with prose containing equivalent information?
 - How much supporting detail belongs in the graph, and when is retrieval useful?

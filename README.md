@@ -1,6 +1,6 @@
 # Semantic Knowledge Graph
 
-Agent skills for building a **connected, source-grounded semantic knowledge graph** in
+Agent skills for building a **connected, emergent semantic knowledge graph** in
 [RDF](https://www.w3.org/RDF/) serialized as [Turtle](https://www.w3.org/TR/turtle/),
 with optional offline HTML, SVG, Mermaid, and Markdown views.
 

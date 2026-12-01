@@ -6,17 +6,24 @@
 > descriptions sufficient to interpret them, and link to supporting sources
 > for further detail. Save it to [destination].
 
+Replace square-bracket placeholders with the resource and output path.
+
+## Emergent structure
+
 Let the graph’s organization emerge from the material. Include rules, timelines,
 examples, hierarchies, or other structures where they help represent its meaning.
 
 After the graph’s vocabulary emerges, describe its introduced classes and properties
 in the same Turtle file using RDF Schema, making their intended meanings explicit.
 
-Model the meaning of the source material rather than reproducing it. **Link to
-supporting files, URLs, or specific passages instead of embedding their full contents, unless
-explicitly requested.**
+## Source representation
 
-Replace square-bracket placeholders with the resource and output path.
+Model the meaning of the source material rather than reproducing it. **Link to
+supporting files, URLs, or specific passages instead of embedding their full
+contents, unless explicitly requested.**
+
+## Destination handling
+
 The default destination is `KNOWLEDGE.ttl`.
 
 If the destination already exists, ask whether to update it, replace it, or use

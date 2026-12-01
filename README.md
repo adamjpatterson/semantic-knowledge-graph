@@ -6,11 +6,12 @@ with optional offline HTML, SVG, Mermaid, and Markdown views.
 
 ## Introduction
 
-This skill guides an agent in constructing an RDF graph from specified resources.
-The graph makes concepts and relationships explicit and links to supporting files or
-URLs instead of embedding their full contents. It can be read into context
-manually or loaded through an agent’s instruction-file mechanism. Packaged Python
-tools validate its structure and optionally export visualizations of the graph.
+This skill guides an agent in constructing an RDF graph whose vocabulary and
+organization emerge from the specified resources. The graph makes concepts and
+relationships explicit and links to supporting files or URLs instead of embedding
+their full contents. It can be read into context manually or loaded through an
+agent’s instruction-file mechanism. Packaged Python tools validate its structure and
+optionally export visualizations of the graph.
 
 This skill explores whether making relationships explicit as a graph in context helps a
 large language model reason about a corpus of knowledge. _Does the structure itself

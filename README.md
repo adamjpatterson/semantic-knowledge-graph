@@ -4,6 +4,8 @@ Agent skills for building a **connected, source-grounded semantic knowledge grap
 [RDF](https://www.w3.org/RDF/) serialized as [Turtle](https://www.w3.org/TR/turtle/),
 with optional offline HTML, SVG, Mermaid, and Markdown views.
 
+## Introduction
+
 The agent constructs the graph from supplied resources, linking to supporting files
 or URLs instead of embedding their full contents. The graph can be read into context
 manually or loaded through an agent’s instruction-file mechanism. Packaged Python

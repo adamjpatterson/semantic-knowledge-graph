@@ -7,8 +7,8 @@ with optional offline HTML, SVG, Mermaid, and Markdown views.
 ## Introduction
 
 This skill guides an agent in constructing an RDF graph from specified resources.
-The graph represents concepts and relationships, linking to supporting files or URLs
-instead of embedding their full contents. The graph can be read into context
+The graph makes concepts and relationships explicit and links to supporting files or
+URLs instead of embedding their full contents. It can be read into context
 manually or loaded through an agent’s instruction-file mechanism. Packaged Python
 tools validate its structure and optionally export visualizations of the graph.
 

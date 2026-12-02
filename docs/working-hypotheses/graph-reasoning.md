@@ -53,6 +53,9 @@ introduced classes and properties using RDF Schema after the vocabulary emerges,
 making their intended meanings explicit in the same file. Formal constraints remain
 optional.
 
+The [source-linking design note](source-linking.md) records our decision to keep
+provenance flexible and postpone enforcement while domain vocabulary remains emergent.
+
 ## Pruning
 
 Pruning raises the question of which concepts, relationships, or descriptions can be

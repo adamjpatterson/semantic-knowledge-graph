@@ -1,0 +1,206 @@
+# Repository knowledge graph. Source links resolve relative to this file.
+# Scope: repository documentation, skill packages, shared implementation, and tests.
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:Repository a kg:Concept ; rdfs:label "Semantic Knowledge Graph repository" ;
+    rdfs:comment "Agent skills for source-grounded, connected RDF knowledge graphs, with structural validation and optional offline exports." ;
+    dct:source <README.md> ; dct:license <LICENSE> ;
+    kg:provides kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ;
+    kg:uses kg:Construction, kg:Validation, kg:Visualization, kg:Synchronization ;
+    kg:explores kg:ReasoningHypothesis ; kg:verifiedBy kg:PythonSuite, kg:ViewerSuite .
+
+kg:KnowledgeGraph a kg:Artifact ; rdfs:label "Connected semantic knowledge graph" ;
+    rdfs:comment "Concise concepts and explicit meaningful relationships support interpretation; source links retain access to detail without copying whole source contents." ;
+    dct:source <README.md>, <skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
+    kg:uses kg:RDF, kg:Turtle, kg:EmergentVocabulary, kg:Provenance ;
+    kg:constrainedBy kg:Connectivity, kg:ContextCost .
+kg:RDF a kg:Concept ; rdfs:label "RDF triples" ;
+    rdfs:comment "Subject-predicate-object statements express graph facts; resources and literals retain distinct identities." ;
+    dct:source <shared/scripts/graph_io.py>, <shared/scripts/export_graph.py> ; kg:uses kg:Turtle .
+kg:Turtle a kg:Concept ; rdfs:label "Turtle serialization" ;
+    rdfs:comment "Input format is Turtle regardless of filename extension; the default construction destination is KNOWLEDGE.ttl." ;
+    dct:source <shared/scripts/validate_graph.py>, <skills/semantic-knowledge-graph-codex/SKILL.md> .
+kg:Construction a kg:Workflow ; rdfs:label "Source-driven graph construction" ;
+    rdfs:comment "The agent reads supplied resources, discovers concepts and relationships, supplies concise descriptions and source links, and defines the resulting vocabulary in the graph." ;
+    dct:source <skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
+    kg:produces kg:KnowledgeGraph ; kg:uses kg:EmergentVocabulary, kg:Provenance ;
+    kg:followedBy kg:Validation ; kg:constrainedBy kg:FileProtection .
+kg:EmergentVocabulary a kg:Principle ; rdfs:label "Vocabulary emerges from the material" ;
+    rdfs:comment "No fixed domain ontology is prescribed. Introduced classes and properties receive RDF Schema definitions in the same Turtle file after the vocabulary develops." ;
+    dct:source <skills/semantic-knowledge-graph-codex/references/construction-template.md>, <docs/working-hypotheses.md> ;
+    kg:uses kg:RDFSchema .
+kg:RDFSchema a kg:Concept ; rdfs:label "RDF Schema definitions" ;
+    rdfs:comment "Class and property definitions make the graph's intended meanings explicit." ;
+    dct:source <docs/working-hypotheses.md> .
+kg:Provenance a kg:Principle ; rdfs:label "Flexible source attribution" ;
+    rdfs:comment "Sources can support concepts or individual claims. A source link requires retrieval and does not automatically substantiate every statement about its node. No mandatory provenance vocabulary or SHACL constraints are imposed." ;
+    dct:source <docs/working-hypotheses.md> ; kg:constrainedBy kg:ContextCost .
+kg:Connectivity a kg:Constraint ; rdfs:label "One resource component" ;
+    rdfs:comment "Validation requires a single connected component of subject-object resource links. Shared literals do not connect resources; predicates alone do not form traversal edges. Common membership links alone may be semantically unhelpful." ;
+    dct:source <shared/scripts/graph_io.py>, <shared/scripts/validate_graph.py>, <docs/working-hypotheses.md> .
+
+kg:Validation a kg:Workflow ; rdfs:label "Structural validation" ;
+    rdfs:comment "Required after construction. Checks nonempty parseable Turtle, resource connectivity, and optionally definitions of local IRIs, including predicates and literal datatypes. Reports imports without fetching them." ;
+    dct:source <shared/scripts/validate_graph.py>, <skills/semantic-knowledge-graph-codex/SKILL.md> ;
+    kg:implementedBy kg:Validator ; kg:uses kg:LocalLoading ; kg:checks kg:KnowledgeGraph, kg:Connectivity ;
+    kg:constrainedBy kg:ValidationLimits ; kg:produces kg:ValidationReport .
+kg:Validator a kg:Component ; rdfs:label "validate_graph.py" ;
+    rdfs:comment "CLI accepts a local graph path and repeatable --namespace checks; JSON report and exit status distinguish success from failure." ;
+    dct:source <shared/scripts/validate_graph.py> ; kg:uses kg:GraphIO ; kg:verifiedBy kg:CLITests, kg:GraphTests .
+kg:ValidationReport a kg:Artifact ; rdfs:label "Structural validation JSON report" ;
+    rdfs:comment "Reports validity, triples, nodes, literal nodes, component sizes, undefined local terms, imports, errors, warnings, and validation limits." ;
+    dct:source <shared/scripts/validate_graph.py> .
+kg:ValidationLimits a kg:Constraint ; rdfs:label "Structural checks do not establish semantic correctness" ;
+    rdfs:comment "Validation does not certify factual accuracy, coverage, execution, or OWL consistency; software tests also do not measure agent construction quality." ;
+    dct:source <shared/scripts/validate_graph.py>, <tests/README.md> .
+kg:LocalLoading a kg:Workflow ; rdfs:label "Explicit local Turtle loading" ;
+    rdfs:comment "Loads only the specified local file, expands home paths, uses its resolved URI as the base, preserves typed literal spellings, and canonicalizes blank nodes. Does not retrieve linked sources or imports." ;
+    dct:source <shared/scripts/graph_io.py>, <README.md> ;
+    kg:implementedBy kg:GraphIO ; kg:requires kg:RDFLib ; kg:produces kg:KnowledgeGraph .
+kg:GraphIO a kg:Component ; rdfs:label "graph_io.py" ;
+    rdfs:comment "Shared loading, RDF identity, deterministic ordering, labels, local paths, and resource-component traversal support validation and export." ;
+    dct:source <shared/scripts/graph_io.py> ; kg:verifiedBy kg:GraphTests .
+kg:RDFLib a kg:Dependency ; rdfs:label "RDFLib >=7.1,<8" ;
+    rdfs:comment "Only Python runtime dependency; Python 3.10 or later is required for helper tools." ;
+    dct:source <shared/requirements.txt>, <README.md> .
+
+kg:Visualization a kg:Workflow ; rdfs:label "Separate optional graph visualization" ;
+    rdfs:comment "Exports an existing Turtle graph after creation and validation. Generation needs Python and RDFLib, without installing a browser or Mermaid." ;
+    dct:source <shared/references/visualization-template.md>, <shared/references/visualization-tools.md> ;
+    kg:uses kg:KnowledgeGraph ; kg:implementedBy kg:Exporter ;
+    kg:produces kg:HTMLView, kg:SVGView, kg:MermaidView, kg:MarkdownView ;
+    kg:constrainedBy kg:FileProtection, kg:VisualizationLimits .
+kg:Exporter a kg:Component ; rdfs:label "export_graph.py" ;
+    rdfs:comment "Creates deterministic complete-triple exports with selectable formats, output directory, filename stem and title. Defaults to all formats in visualizations/; CLI stem derives from the input filename." ;
+    dct:source <shared/scripts/export_graph.py>, <shared/references/visualization-tools.md> ;
+    kg:uses kg:GraphIO, kg:Viewer ; kg:requires kg:RDFLib ;
+    kg:constrainedBy kg:FileProtection ; kg:verifiedBy kg:GraphTests, kg:CLITests .
+kg:FileProtection a kg:Constraint ; rdfs:label "Preserve existing files and graph inputs" ;
+    rdfs:comment "Construction prompts ask how to handle an existing destination unless already authorized. Export rejects existing outputs without --force and protects the input even with --force, including alias paths and hard links." ;
+    dct:source <skills/semantic-knowledge-graph-codex/references/construction-template.md>, <shared/scripts/export_graph.py>, <tests/test_graph_tools.py> .
+kg:HTMLView a kg:Artifact ; rdfs:label "Self-contained offline HTML" ;
+    rdfs:comment "Embeds every RDF triple and full term identities as JSON, escaped for script embedding; needs no server, network, CDN, or JavaScript installation." ;
+    dct:source <shared/scripts/export_graph.py>, <shared/assets/viewer.html> ; kg:uses kg:Viewer .
+kg:Viewer a kg:Component ; rdfs:label "Interactive graph viewer" ;
+    rdfs:comment "Searches resource labels and identifiers, shows selected-node RDF facts and triple counts, supports pan and zoom, and exports the selected view as SVG including offscreen nodes." ;
+    dct:source <shared/assets/viewer.html>, <docs/codex.md> ;
+    kg:provides kg:OverviewMode, kg:NeighborhoodMode, kg:ResourceMode, kg:CompleteMode ;
+    kg:verifiedBy kg:ViewerSuite .
+kg:OverviewMode a kg:Concept ; rdfs:label "Overview" ;
+    rdfs:comment "Displays up to 60 resources with the most connections and their mutual relationships." ; dct:source <shared/assets/viewer.html> .
+kg:NeighborhoodMode a kg:Concept ; rdfs:label "Selected neighborhood" ;
+    rdfs:comment "Selecting a node displays it and directly connected resources." ; dct:source <shared/assets/viewer.html> .
+kg:ResourceMode a kg:Concept ; rdfs:label "All resources" ;
+    rdfs:comment "Displays nonliteral subject/object nodes and relationships between them." ; dct:source <shared/assets/viewer.html> .
+kg:CompleteMode a kg:Concept ; rdfs:label "Complete graph" ;
+    rdfs:comment "Displays subject/object nodes including literal values, with a directed edge for every triple." ; dct:source <shared/assets/viewer.html> .
+kg:SVGView a kg:Artifact ; rdfs:label "Complete static SVG" ;
+    rdfs:comment "Every triple is an edge; shortened display labels have full RDF terms in tooltips. XML-forbidden characters become visible Unicode escapes." ;
+    dct:source <shared/scripts/export_graph.py> .
+kg:MermaidView a kg:Artifact ; rdfs:label "Mermaid source and host configuration" ;
+    rdfs:comment "Produces .mmd with one edge per triple and complete literal values, plus .mermaid-config.json sized for the graph. Rendering needs a compatible host." ;
+    dct:source <shared/scripts/export_graph.py>, <shared/references/visualization-tools.md> .
+kg:MarkdownView a kg:Artifact ; rdfs:label "Markdown with fenced Mermaid" ;
+    rdfs:comment "Wraps the complete Mermaid graph in a fenced block and includes host configuration." ;
+    dct:source <shared/scripts/export_graph.py> ; kg:uses kg:MermaidView .
+kg:VisualizationLimits a kg:Constraint ; rdfs:label "Display grouping and scale limits" ;
+    rdfs:comment "Deterministic layout groups nodes by RDF type, without inferring domain roles; positions are not semantic distances. Dense static graphs and Mermaid host limits can reduce usability." ;
+    dct:source <shared/scripts/export_graph.py>, <shared/references/visualization-tools.md>, <tests/test_graph_tools.py> .
+
+kg:CodexPackage a kg:Package ; rdfs:label "Codex skill" ;
+    dct:source <skills/semantic-knowledge-graph-codex/SKILL.md>, <docs/codex.md>, <skills/semantic-knowledge-graph-codex/agents/openai.yaml> ;
+    rdfs:comment "Install under ~/.agents/skills or project .agents/skills; invoke $semantic-knowledge-graph-codex. Agent metadata supplies the default invocation prompt." ;
+    kg:provides kg:Construction, kg:Validation, kg:Visualization ; kg:uses kg:CodexGraphLoading ; kg:verifiedBy kg:PackageTests .
+kg:ClaudePackage a kg:Package ; rdfs:label "Claude Code skill" ;
+    dct:source <skills/semantic-knowledge-graph-claude-code/SKILL.md>, <docs/claude-code.md> ;
+    rdfs:comment "Install under ~/.claude/skills or project .claude/skills; invoke /semantic-knowledge-graph-claude-code. Uses CLAUDE_SKILL_DIR for installed resource paths." ;
+    kg:provides kg:Construction, kg:Validation, kg:Visualization ; kg:uses kg:ClaudeGraphLoading ; kg:verifiedBy kg:PackageTests .
+kg:OpenCodePackage a kg:Package ; rdfs:label "OpenCode skill" ;
+    dct:source <skills/semantic-knowledge-graph-opencode/SKILL.md>, <docs/opencode.md> ;
+    rdfs:comment "Agent Skills package with its own installation and @-ID invocation guide; platform-specific skill instructions are maintained separately." ;
+    kg:provides kg:Construction, kg:Validation, kg:Visualization ; kg:uses kg:OpenCodeGraphLoading ; kg:verifiedBy kg:PackageTests .
+kg:GraphLoading a kg:Workflow ; rdfs:label "Load graph into agent context" ;
+    rdfs:comment "Read the separate Turtle file manually or add a requested instruction to the agent's instruction file. Links alone do not load source contents; graph reading consumes context. Package-specific workflows describe loading behavior." ;
+    dct:source <docs/codex.md>, <docs/claude-code.md>, <docs/opencode.md> ;
+    kg:uses kg:KnowledgeGraph ; kg:constrainedBy kg:ContextCost .
+kg:CodexGraphLoading a kg:Workflow ; rdfs:label "Codex graph loading" ;
+    rdfs:comment "For a separate Turtle file, ask Codex to read it when needed. If the graph itself is saved to AGENTS.md, start a new Codex session for it to load as project instructions; that differs from asking the current session to read a separate graph." ;
+    dct:source <docs/codex.md> ; kg:uses kg:GraphLoading .
+kg:ClaudeGraphLoading a kg:Workflow ; rdfs:label "Claude Code graph loading" ;
+    rdfs:comment "Ask Claude to read the separate Turtle file, or add a requested plain instruction in CLAUDE.md naming when to read it. A plain reference is not automatic inclusion. After /clear or in a new session, the graph must be read again. Do not put the Turtle graph itself in CLAUDE.md because directives can collide with file-import syntax; the guide also records version-specific extension handling." ;
+    dct:source <docs/claude-code.md>, <skills/semantic-knowledge-graph-claude-code/references/construction-template.md> ; kg:uses kg:GraphLoading .
+kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode graph loading" ;
+    rdfs:comment "A separate KNOWLEDGE.ttl is not loaded merely because it exists. Ask OpenCode to read it, or add a requested plain instruction to AGENTS.md to read it when relevant. Saving the graph itself to an applicable AGENTS.md instead uses the instruction-file loading mechanism." ;
+    dct:source <docs/opencode.md> ; kg:uses kg:GraphLoading .
+kg:Synchronization a kg:Workflow ; rdfs:label "Synchronize installable package copies" ;
+    rdfs:comment "Edit common scripts, viewer, runtime requirements and visualization references in shared/. make sync copies these and root LICENSE into all three packages; make check-sync checks consistency. Keep sources and copies together in commits." ;
+    dct:source <Makefile>, <README.md> ;
+    kg:produces kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:verifiedBy kg:PackageTests .
+kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installations" ;
+    rdfs:comment "Commits capture iteration; milestone tags align all SKILL.md metadata versions and passing CI. Installation follows main; GitHub releases and ZIP assets are not part of the workflow." ;
+    dct:source <README.md> ; kg:uses kg:Synchronization, kg:CI .
+
+kg:PythonSuite a kg:Workflow ; rdfs:label "Python unit, CLI, and package tests" ;
+    rdfs:comment "Run python -m unittest discover -s tests -v. Development requirements include PyYAML in addition to runtime RDFLib." ;
+    dct:source <tests/README.md>, <requirements.txt> ;
+    kg:provides kg:GraphTests, kg:CLITests, kg:PackageTests ; kg:constrainedBy kg:TestLimits .
+kg:GraphTests a kg:Workflow ; rdfs:label "Graph tool regression tests" ;
+    rdfs:comment "Cover connectivity, local definitions, RDF identity and literal spelling, imports, deterministic exports, escaping, generic grouping, and source overwrite protection." ;
+    dct:source <tests/test_graph_tools.py>, <tests/fixtures/queue.ttl>, <tests/fixtures/queue-reference.md> .
+kg:CLITests a kg:Workflow ; rdfs:label "CLI integration tests" ;
+    rdfs:comment "Exercise exit codes and reports, selected and default outputs, paths with spaces, Turtle independent of extension, invalid inputs and options, and output replacement policy." ;
+    dct:source <tests/test_cli.py> .
+kg:PackageTests a kg:Workflow ; rdfs:label "Package contracts and byte consistency" ;
+    rdfs:comment "Check shared versions, authoritative source copies, local documentation links, frontmatter, and agent-specific invocation metadata through common checks and client suites." ;
+    dct:source <tests/test_packages.py>, <tests/skill_checks.py>, <tests/codex/test_codex_skill.py>, <tests/claude-code/test_claude_code_skill.py>, <tests/opencode/test_opencode_skill.py> .
+kg:ViewerSuite a kg:Workflow ; rdfs:label "Node.js viewer unit tests" ;
+    rdfs:comment "Run node --test tests/test_viewer.cjs with Node.js 22+. Tests execute viewer JavaScript with minimal DOM substitutes and cover search, selection, bounds, zoom, literal display, triple counts and SVG escaping." ;
+    dct:source <tests/test_viewer.cjs>, <tests/README.md> ; kg:constrainedBy kg:TestLimits .
+kg:TestLimits a kg:Constraint ; rdfs:label "Software verification boundaries" ;
+    rdfs:comment "Unit tests do not verify browser rendering, gestures, downloads, accessibility or visual readability; Mermaid exports are not rendered. Client instruction-file behavior needs manual checks. These tests do not establish reasoning improvement." ;
+    dct:source <tests/README.md>, <docs/working-hypotheses.md> .
+kg:CI a kg:Workflow ; rdfs:label "GitHub Actions verification matrix" ;
+    rdfs:comment "Push and pull-request jobs run both Python and JavaScript suites on Linux and macOS with Python 3.10 and 3.14, plus Python 3.13 on Linux; every job installs Node.js 22." ;
+    dct:source <.github/workflows/check.yml> ; kg:uses kg:PythonSuite, kg:ViewerSuite .
+
+kg:ReasoningHypothesis a kg:Hypothesis ; rdfs:label "Explicit structure may improve reasoning" ;
+    rdfs:comment "Open, revisable hypothesis: source-grounded relationships in context may help language models reason across a corpus. Benefits from structure must be distinguished from synthesis, selection, extra analysis, and information coverage." ;
+    dct:source <docs/working-hypotheses.md>, <README.md> ;
+    kg:uses kg:EmergentVocabulary, kg:Provenance ;
+    kg:constrainedBy kg:ContextCost ; kg:explores kg:CrossModelUse, kg:PruningAndMerging, kg:PracticalExploration .
+kg:ContextCost a kg:Constraint ; rdfs:label "Meaning versus context cost" ;
+    rdfs:comment "Graph structure consumes tokens and can introduce distracting links. Appropriate detail versus retrieval depends on task and scale; file size is not a reliable token count." ;
+    dct:source <docs/working-hypotheses.md>, <docs/codex.md> .
+kg:CrossModelUse a kg:Hypothesis ; rdfs:label "Larger-model synthesis for smaller models" ;
+    rdfs:comment "A larger model's graph may assist a smaller model, but synthesis and organization are confounded and construction errors may transfer." ;
+    dct:source <docs/working-hypotheses.md> .
+kg:PruningAndMerging a kg:Concept ; rdfs:label "Meaning-preserving pruning and graph alignment" ;
+    rdfs:comment "Connection count alone cannot guide safe pruning. Triple union does not resolve identifier or meaning collisions; merging should preserve provenance, unresolved conflicts, and useful distinctions." ;
+    dct:source <docs/working-hypotheses.md> ; kg:uses kg:Provenance .
+kg:PracticalExploration a kg:Workflow ; rdfs:label "Demanding applications as exploration" ;
+    rdfs:comment "Immediate direction is practical problems with interacting concepts and constraints. Observe verified outcomes, missed constraints, corrections, retrieval and effort. More reported findings alone do not establish improvement; formal comparisons remain possible." ;
+    dct:source <docs/working-hypotheses.md> ; kg:constrainedBy kg:TestLimits .
+
+# Vocabulary: repository-specific categories and relationships.
+kg:Concept a rdfs:Class ; rdfs:label "Concept" ; rdfs:comment "Interpretable repository idea or mechanism." .
+kg:Artifact a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Artifact" ; rdfs:comment "Graph or generated representation produced or consumed by a workflow." .
+kg:Workflow a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Workflow" ; rdfs:comment "Documented activity or executable verification process." .
+kg:Component a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Component" ; rdfs:comment "Implementation module or viewer supporting workflows." .
+kg:Package a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Package" ; rdfs:comment "Installable agent-specific skill distribution." .
+kg:Principle a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Principle" ; rdfs:comment "Guidance governing graph construction and interpretation." .
+kg:Constraint a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Constraint" ; rdfs:comment "Requirement, qualification, or boundary on behavior or evidence." .
+kg:Dependency a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Dependency" ; rdfs:comment "External software needed by repository tools." .
+kg:Hypothesis a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Hypothesis" ; rdfs:comment "Revisable research proposition rather than established capability." .
+kg:provides a rdf:Property ; rdfs:label "provides" ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ; rdfs:comment "Offers a capability, constituent process, package, or viewing mode." .
+kg:uses a rdf:Property ; rdfs:label "uses" ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ; rdfs:comment "Consumes, relies on, or applies another concept." .
+kg:produces a rdf:Property ; rdfs:label "produces" ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ; rdfs:comment "Creates a graph, representation, report, or synchronized package." .
+kg:requires a rdf:Property ; rdfs:label "requires" ; rdfs:domain kg:Concept ; rdfs:range kg:Dependency ; rdfs:comment "Needs a software dependency for execution." .
+kg:implementedBy a rdf:Property ; rdfs:label "implemented by" ; rdfs:domain kg:Workflow ; rdfs:range kg:Component ; rdfs:comment "Identifies the implementation supporting a workflow." .
+kg:constrainedBy a rdf:Property ; rdfs:label "constrained by" ; rdfs:domain kg:Concept ; rdfs:range kg:Constraint ; rdfs:comment "Qualifies behavior or interpretation with a requirement or limitation." .
+kg:verifiedBy a rdf:Property ; rdfs:label "verified by" ; rdfs:domain kg:Concept ; rdfs:range kg:Workflow ; rdfs:comment "Identifies software checks covering behavior, within their stated limits." .
+kg:checks a rdf:Property ; rdfs:label "checks" ; rdfs:domain kg:Workflow ; rdfs:range kg:Concept ; rdfs:comment "Identifies an artifact or structural requirement inspected by validation." .
+kg:followedBy a rdf:Property ; rdfs:label "followed by" ; rdfs:domain kg:Workflow ; rdfs:range kg:Workflow ; rdfs:comment "Specifies a required subsequent workflow." .
+kg:explores a rdf:Property ; rdfs:label "explores" ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ; rdfs:comment "Identifies an open research question, topic, or practical investigation." .

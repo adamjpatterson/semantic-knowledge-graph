@@ -84,6 +84,28 @@ class GraphToolsTests(unittest.TestCase):
             self.assertEqual(len(data['edges']), len(expected))
             self.assertEqual(len(re.findall(r'^    n\d+ -->', to_mermaid(graph), re.M)), len(expected))
 
+    def test_bare_numeric_literals_preserve_lexical_identity(self):
+        values = [('01', XSD.integer), ('1', XSD.integer), ('+1', XSD.integer),
+                  ('1.0', XSD.decimal), ('+1.0', XSD.decimal),
+                  ('1e0', XSD.double), ('1E+0', XSD.double),
+                  ('-0', XSD.integer), ('-0.0', XSD.decimal),
+                  ('.5', XSD.decimal), ('1.e0', XSD.double)]
+        expected = {Literal(text, datatype=datatype, normalize=False)
+                    for text, datatype in values}
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'numeric.ttl'
+            source.write_text('<urn:a> <urn:p> ' +
+                              ', '.join(text for text, _ in values) + ' .', encoding='utf-8')
+            graph = load_graph(source)
+            self.assertEqual(set(graph.objects()), expected)
+            self.assertEqual(len(graph), len(values))
+            data = graph_data(graph, 'Numbers')
+            self.assertEqual(len(data['edges']), len(values))
+            self.assertEqual({n['term'] for n in data['nodes'] if n['kind'] == 'Literal'},
+                             {literal.n3() for literal in expected})
+            self.assertEqual(len(re.findall(r'^    n\d+ -->', to_mermaid(graph), re.M)),
+                             len(values))
+
     def test_svg_escapes_xml_forbidden_characters_without_changing_graph_data(self):
         graph = Graph()
         graph.add((URIRef('urn:a'), URIRef('urn:p'), Literal('before\x01after\ufffe')))

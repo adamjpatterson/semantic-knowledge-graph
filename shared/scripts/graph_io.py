@@ -1,9 +1,11 @@
 """Local-only RDF loading and shared identity/display helpers."""
 from pathlib import Path
 
-from rdflib import BNode, Graph, Literal, URIRef
+from rdflib import BNode, Graph, Literal, URIRef, XSD
 from rdflib.compare import to_canonical_graph
-from rdflib.plugins.parsers.notation3 import RDFSink, SinkParser
+from rdflib.plugins.parsers.notation3 import (
+    RDFSink, SinkParser, decimal_syntax, exponent_syntax, integer_syntax,
+)
 
 
 def local_path(value):
@@ -16,12 +18,31 @@ class LexicalSink(RDFSink):
         return Literal(value, datatype=datatype, lang=language, normalize=False)
 
 
+class LexicalParser(SinkParser):
+    """Capture numeric tokens before RDFLib converts them to Python numbers."""
+    def nodeOrLiteral(self, argstr, i, res):
+        # Preserve RDFLib's node-before-literal precedence and token grammar.
+        end = self.node(argstr, i, res)
+        if end >= 0:
+            return end
+        start = self.skipSpace(argstr, i)
+        if start >= 0:
+            for syntax, datatype in ((exponent_syntax, XSD.double),
+                                     (decimal_syntax, XSD.decimal),
+                                     (integer_syntax, XSD.integer)):
+                match = syntax.match(argstr, start)
+                if match:
+                    res.append(Literal(match.group(), datatype=datatype, normalize=False))
+                    return match.end()
+        return super().nodeOrLiteral(argstr, i, res)
+
+
 def load_graph(path):
     path = local_path(path)
     if not path.is_file():
         raise ValueError(f'Input is not a local file: {path}')
     original = Graph()
-    parser = SinkParser(LexicalSink(original), baseURI=path.resolve().as_uri(), turtle=True)
+    parser = LexicalParser(LexicalSink(original), baseURI=path.resolve().as_uri(), turtle=True)
     with path.open('rb') as stream:
         parser.loadStream(stream)
     for prefix, namespace in parser._bindings.items():

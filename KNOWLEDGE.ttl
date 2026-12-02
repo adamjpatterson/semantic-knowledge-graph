@@ -57,7 +57,7 @@ kg:ValidationLimits a kg:Constraint ; rdfs:label "Structural checks do not estab
     rdfs:comment "Validation does not certify factual accuracy, coverage, execution, or OWL consistency; software tests also do not measure agent construction quality." ;
     dct:source <shared/scripts/validate_graph.py>, <tests/README.md> .
 kg:LocalLoading a kg:Workflow ; rdfs:label "Explicit local Turtle loading" ;
-    rdfs:comment "Loads only the specified local file, expands home paths, uses its resolved URI as the base, preserves typed literal spellings, and canonicalizes blank nodes. Does not retrieve linked sources or imports." ;
+    rdfs:comment "Loads only the specified local file, expands home paths, uses its resolved URI as the base, preserves explicitly typed and bare numeric literal spellings, and canonicalizes blank nodes. Does not retrieve linked sources or imports." ;
     dct:source <shared/scripts/graph_io.py>, <README.md> ;
     kg:implementedBy kg:GraphIO ; kg:requires kg:RDFLib ; kg:produces kg:KnowledgeGraph .
 kg:GraphIO a kg:Component ; rdfs:label "graph_io.py" ;
@@ -148,7 +148,7 @@ kg:PythonSuite a kg:Workflow ; rdfs:label "Python unit, CLI, and package tests" 
     dct:source <tests/README.md>, <requirements.txt> ;
     kg:provides kg:GraphTests, kg:CLITests, kg:PackageTests, kg:SynchronizationTests ; kg:constrainedBy kg:TestLimits .
 kg:GraphTests a kg:Workflow ; rdfs:label "Graph tool regression tests" ;
-    rdfs:comment "Cover connectivity, local definitions, RDF identity and literal spelling, imports, deterministic exports, escaping, generic grouping, source overwrite protection, and rejection of aliased outputs." ;
+    rdfs:comment "Cover connectivity, local definitions, RDF identity and literal spelling including bare numeric tokens, imports, deterministic exports, escaping, generic grouping, source overwrite protection, and rejection of aliased outputs." ;
     dct:source <tests/test_graph_tools.py>, <tests/fixtures/queue.ttl>, <tests/fixtures/queue-reference.md> .
 kg:CLITests a kg:Workflow ; rdfs:label "CLI integration tests" ;
     rdfs:comment "Exercise exit codes and reports, selected and default outputs, paths with spaces, Turtle independent of extension, invalid inputs and options, and output replacement policy." ;

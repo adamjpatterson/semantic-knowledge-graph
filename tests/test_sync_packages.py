@@ -1,6 +1,7 @@
 """Exercise synchronization through its public CLI in isolated repositories."""
 from pathlib import Path
 import shutil
+import os
 import subprocess
 import sys
 import tempfile
@@ -14,8 +15,8 @@ class SynchronizationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / 'repository'
-        (self.root / 'scripts').mkdir(parents=True)
-        shutil.copyfile(ROOT / 'scripts/sync_packages.py', self.root / 'scripts/sync_packages.py')
+        self.root.mkdir(parents=True)
+        shutil.copyfile(ROOT / 'build.py', self.root / 'build.py')
         for name in ('requirements.txt', 'scripts/tool.py', 'assets/viewer.html',
                      'references/visualization-template.md', 'references/visualization-tools.md'):
             self.write('shared/' + name, 'source: ' + name)
@@ -29,7 +30,7 @@ class SynchronizationTests(unittest.TestCase):
         return path
 
     def run_sync(self, *args):
-        return subprocess.run([sys.executable, str(self.root / 'scripts/sync_packages.py'), *args],
+        return subprocess.run([sys.executable, str(self.root / 'build.py'), *args],
                               cwd=self.temp.name, capture_output=True, text=True)
 
     def synchronize(self):
@@ -91,6 +92,40 @@ class SynchronizationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn('shared source', result.stdout)
         self.assertFalse((self.root / 'skills').exists())
+
+    def test_unreadable_shared_directory_fails_without_deleting_copies(self):
+        self.synchronize()
+        directory = self.root / 'shared/scripts'
+        directory.chmod(0)
+        try:
+            if os.access(directory, os.R_OK):
+                self.skipTest('User can bypass directory permissions')
+            for args in ((), ('--check',)):
+                result = self.run_sync(*args)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn('Permission denied', result.stdout)
+                self.assertTrue((self.root / self.package / 'scripts/tool.py').exists())
+        finally:
+            directory.chmod(0o755)
+
+    def test_managed_file_can_become_directory(self):
+        self.synchronize()
+        (self.root / 'shared/scripts/tool.py').unlink()
+        self.write('shared/scripts/tool.py/child.py', 'replacement')
+        self.assertEqual(self.run_sync('--check').returncode, 1)
+        self.synchronize()
+        self.assertEqual((self.root / self.package / 'scripts/tool.py/child.py').read_text(), 'replacement')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+
+    def test_managed_directory_can_become_file(self):
+        self.write('shared/assets/previous/nested/child.txt', 'old')
+        self.synchronize()
+        shutil.rmtree(self.root / 'shared/assets/previous')
+        self.write('shared/assets/previous', 'replacement')
+        self.assertEqual(self.run_sync('--check').returncode, 1)
+        self.synchronize()
+        self.assertEqual((self.root / self.package / 'assets/previous').read_text(), 'replacement')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
 
     def test_python_caches_are_ignored(self):
         self.write('shared/scripts/__pycache__/tool.pyc', 'cache')

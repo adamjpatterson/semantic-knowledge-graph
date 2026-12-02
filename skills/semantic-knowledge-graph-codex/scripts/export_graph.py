@@ -102,7 +102,12 @@ def svg_text(data):
            '<g stroke="#94a3b8" stroke-width="0.7" stroke-opacity="0.15" marker-end="url(#arrow)">']
     for a, b, predicate, _, full_iri in data['edges']:
         s, t = nodes[a], nodes[b]
-        out.append(f'<line x1="{s["x"]}" y1="{s["y"]}" x2="{t["x"]}" y2="{t["y"]}"><title>{xml_escape(predicate)} ({xml_escape(full_iri)})</title></line>')
+        title = f'<title>{xml_escape(predicate)} ({xml_escape(full_iri)})</title>'
+        if a == b:
+            x, y = s['x'], s['y']
+            out.append(f'<path d="M {x-4} {y-3} C {x-40} {y-55}, {x+40} {y-55}, {x+4} {y-3}" fill="none">{title}</path>')
+        else:
+            out.append(f'<line x1="{s["x"]}" y1="{s["y"]}" x2="{t["x"]}" y2="{t["y"]}">{title}</line>')
     out.append('</g>')
     for node in nodes:
         label = node['label'][:42] + ('…' if len(node['label']) > 42 else '')

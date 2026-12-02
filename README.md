@@ -80,8 +80,8 @@ in `shared/`. The root `LICENSE` is the source for package licenses. Synchronize
 installable copies with:
 
 ```bash
-python scripts/sync_packages.py
-python scripts/sync_packages.py --check
+python build.py
+python build.py --check
 ```
 
 `--check` reports stale, missing, or obsolete copies without changing files.

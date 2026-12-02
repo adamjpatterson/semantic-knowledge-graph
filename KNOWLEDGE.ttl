@@ -85,7 +85,7 @@ kg:HTMLView a kg:Artifact ; rdfs:label "Self-contained offline HTML" ;
     rdfs:comment "Embeds every RDF triple and full term identities as JSON, escaped for script embedding; needs no server, network, CDN, or JavaScript installation." ;
     dct:source <shared/scripts/export_graph.py>, <shared/assets/viewer.html> ; kg:uses kg:Viewer .
 kg:Viewer a kg:Component ; rdfs:label "Interactive graph viewer" ;
-    rdfs:comment "Searches resource labels and identifiers, shows selected-node RDF facts and triple counts, supports pan and zoom, and exports the selected view as SVG including offscreen nodes." ;
+    rdfs:comment "Searches resource labels and identifiers, shows selected-node RDF facts and triple counts, supports pan and zoom, renders self-relationships as curved loops, and exports the selected view as SVG including offscreen nodes." ;
     dct:source <shared/assets/viewer.html>, <docs/codex.md> ;
     kg:provides kg:OverviewMode, kg:NeighborhoodMode, kg:ResourceMode, kg:CompleteMode ;
     kg:verifiedBy kg:ViewerSuite .
@@ -98,7 +98,7 @@ kg:ResourceMode a kg:Concept ; rdfs:label "All resources" ;
 kg:CompleteMode a kg:Concept ; rdfs:label "Complete graph" ;
     rdfs:comment "Displays subject/object nodes including literal values, with a directed edge for every triple." ; dct:source <shared/assets/viewer.html> .
 kg:SVGView a kg:Artifact ; rdfs:label "Complete static SVG" ;
-    rdfs:comment "Every triple is an edge; shortened display labels have full RDF terms in tooltips. XML-forbidden characters become visible Unicode escapes." ;
+    rdfs:comment "Every triple is an edge, including visible curved loops for self-relationships; shortened display labels have full RDF terms in tooltips. XML-forbidden characters become visible Unicode escapes." ;
     dct:source <shared/scripts/export_graph.py> .
 kg:MermaidView a kg:Artifact ; rdfs:label "Mermaid source and host configuration" ;
     rdfs:comment "Produces .mmd with one edge per triple and complete literal values, plus .mermaid-config.json sized for the graph. Rendering needs a compatible host." ;
@@ -136,8 +136,8 @@ kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode graph loading" ;
     rdfs:comment "A separate KNOWLEDGE.ttl is not loaded merely because it exists. Ask OpenCode to read it, or add a requested plain instruction to AGENTS.md to read it when relevant. Saving the graph itself to an applicable AGENTS.md instead uses the instruction-file loading mechanism." ;
     dct:source <docs/opencode.md> ; kg:uses kg:GraphLoading .
 kg:Synchronization a kg:Workflow ; rdfs:label "Synchronize installable package copies" ;
-    rdfs:comment "Edit common scripts, viewer, runtime requirements and visualization references in shared/. python scripts/sync_packages.py copies these and root LICENSE into all three packages; --check reports stale, missing, or obsolete copies without writing. Scripts and assets are discovered from shared/ and fully managed; obsolete files in those package directories are removed during synchronization. Platform-specific files elsewhere are preserved. Keep sources and copies together in commits." ;
-    dct:source <scripts/sync_packages.py>, <README.md> ;
+    rdfs:comment "Edit common scripts, viewer, runtime requirements and visualization references in shared/. python build.py copies these and root LICENSE into all three packages; --check reports stale, missing, or obsolete copies without writing. Scripts and assets are discovered from shared/ and fully managed; obsolete files in those package directories are removed during synchronization. Platform-specific files elsewhere are preserved. Directory traversal errors abort synchronization, and managed file/directory transitions are supported. Keep sources and copies together in commits." ;
+    dct:source <build.py>, <README.md> ;
     kg:produces kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:verifiedBy kg:PackageTests, kg:SynchronizationTests .
 kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installations" ;
     rdfs:comment "Commits capture iteration; milestone tags align all SKILL.md metadata versions and passing CI. Installation follows main; GitHub releases and ZIP assets are not part of the workflow." ;
@@ -157,7 +157,7 @@ kg:PackageTests a kg:Workflow ; rdfs:label "Package contracts and byte consisten
     rdfs:comment "Check shared versions, authoritative source copies, local documentation links, frontmatter, and agent-specific invocation metadata through common checks and client suites." ;
     dct:source <tests/test_packages.py>, <tests/skill_checks.py>, <tests/codex/test_codex_skill.py>, <tests/claude-code/test_claude_code_skill.py>, <tests/opencode/test_opencode_skill.py> .
 kg:SynchronizationTests a kg:Workflow ; rdfs:label "Package synchronization CLI tests" ;
-    rdfs:comment "Isolated repositories verify missing and stale copies, automatic discovery of new shared files, removal of obsolete managed files, preservation of platform-specific files, missing source failures, and exclusion of Python caches." ;
+    rdfs:comment "Isolated repositories verify missing and stale copies, automatic discovery of new shared files, removal of obsolete managed files, preservation of platform-specific files, unreadable directories, file/directory transitions, missing source failures, and exclusion of Python caches." ;
     dct:source <tests/test_sync_packages.py> .
 kg:ViewerSuite a kg:Workflow ; rdfs:label "Node.js viewer unit tests" ;
     rdfs:comment "Run node --test tests/test_viewer.cjs with Node.js 22+. Tests execute viewer JavaScript with minimal DOM substitutes and cover search, selection, bounds, zoom, literal display, triple counts and SVG escaping." ;

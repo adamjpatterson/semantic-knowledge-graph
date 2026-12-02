@@ -133,6 +133,17 @@ class GraphToolsTests(unittest.TestCase):
         self.assertEqual(json.loads(payload), data)
         self.assertNotRegex(html, r'<script[^>]+src=')
 
+    def test_svg_self_relationship_has_visible_loop_geometry(self):
+        graph = Graph().parse(data='<urn:self> <urn:rel> <urn:self> .', format='turtle')
+        root = ET.fromstring(svg_text(graph_data(graph, 'Self relationship')))
+        ns = {'s': 'http://www.w3.org/2000/svg'}
+        edge_group = root.find("s:g[@marker-end]", ns)
+        loop = edge_group.find('s:path', ns)
+        self.assertIsNotNone(loop)
+        self.assertIn('C ', loop.attrib['d'])
+        self.assertIn('urn:rel', loop.find('s:title', ns).text)
+        self.assertIsNone(edge_group.find('s:line', ns))
+
     def test_svg_matches_graph_and_has_viewbox_for_every_node(self):
         data = graph_data(self.graph, 'Queue & <work>')
         root = ET.fromstring(svg_text(data))

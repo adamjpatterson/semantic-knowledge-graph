@@ -135,3 +135,24 @@ test('details count incoming, outgoing, and self-referencing triples once each',
   vm.runInContext('adjacency[0] = [2]; details(0)', context);
   assert.equal(box.children[1].textContent, 'Resource · 1 connected RDF triple');
 });
+
+test('self relationships render as loops while ordinary relationships remain lines', () => {
+  const context = vm.createContext({
+    positions: new Map([[0, {x: 100, y: 200}], [1, {x: 300, y: 400}]]),
+    element: (tag, attrs = {}, text) => ({tag, attrs, text, children: [],
+      append(child) { this.children.push(child); }}),
+  });
+  const start = script.indexOf('function edgeElement(');
+  const end = script.indexOf('function render()', start);
+  vm.runInContext(script.slice(start, end), context);
+  const self = vm.runInContext("edgeElement(0,0,'self relation','all')", context);
+  assert.equal(self.tag, 'path');
+  assert.match(self.attrs.d, /C /);
+  assert.equal(self.attrs.class, 'edge');
+  assert.equal(self.attrs['marker-end'], 'url(#arrow)');
+  assert.equal(self.children[0].text, 'self relation');
+  const ordinary = vm.runInContext("edgeElement(0,1,'relation','overview')", context);
+  assert.equal(ordinary.tag, 'line');
+  assert.equal(ordinary.attrs.x1, 100);
+  assert.equal(ordinary.attrs.x2, 300);
+});

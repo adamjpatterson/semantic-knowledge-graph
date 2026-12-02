@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import shutil
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 PACKAGES = ('codex', 'claude-code', 'opencode')
 MANAGED_DIRECTORIES = ('scripts', 'assets')
 SHARED_FILES = (
@@ -13,6 +13,10 @@ SHARED_FILES = (
     'references/visualization-template.md',
     'references/visualization-tools.md',
 )
+
+
+def raise_walk_error(error):
+    raise error
 
 
 def directory_files(directory):
@@ -24,7 +28,7 @@ def directory_files(directory):
     if not directory.is_dir():
         raise ValueError(f'Expected a managed directory: {directory}')
     result = set()
-    for parent, directories, files in os.walk(directory, followlinks=False):
+    for parent, directories, files in os.walk(directory, followlinks=False, onerror=raise_walk_error):
         directories[:] = sorted(name for name in directories if name != '__pycache__')
         for name in directories + files:
             path = Path(parent) / name
@@ -63,9 +67,11 @@ def plan(root):
             if any(parent.is_symlink() for parent in (destination, *destination.parents)
                    if parent != root and root in parent.parents):
                 raise ValueError(f'Managed destination must not traverse a symlink: {destination}')
-            if destination.exists() and not destination.is_file():
+            managed_destination = name.parts[0] in MANAGED_DIRECTORIES
+            if destination.exists() and not destination.is_file() and not (
+                    managed_destination and destination.is_dir()):
                 raise ValueError(f'Expected a regular package file: {destination}')
-            if not destination.exists() or destination.read_bytes() != source.read_bytes():
+            if not destination.is_file() or destination.read_bytes() != source.read_bytes():
                 copies.append((source, destination))
     return copies, obsolete
 
@@ -82,14 +88,20 @@ def main(argv=None):
             for path in obsolete:
                 print(f'Obsolete: {path.relative_to(ROOT)}')
             if copies or obsolete:
-                print('Run python scripts/sync_packages.py to synchronize package copies.')
+                print('Run python build.py to synchronize package copies.')
                 return 1
         else:
+            for path in obsolete:
+                path.unlink()
+            # Remove empty former directories before copying a file at their path.
+            for _, destination in copies:
+                if destination.is_dir():
+                    for parent, _, _ in os.walk(destination, topdown=False,
+                                                 onerror=raise_walk_error):
+                        Path(parent).rmdir()
             for source, destination in copies:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, destination)
-            for path in obsolete:
-                path.unlink()
     except (OSError, ValueError) as exc:
         print(f'Synchronization failed: {exc}')
         return 1

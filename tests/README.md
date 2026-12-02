@@ -4,7 +4,7 @@ Run from the repository root in a chosen Python 3.10+ environment with Node.js
 22+ available:
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 node --test tests/test_viewer.cjs
 ```

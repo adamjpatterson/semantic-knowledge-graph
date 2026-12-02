@@ -57,7 +57,7 @@ The full test suite requires Python 3.10+ and Node.js 22+. From the repository r
 your chosen Python environment and run:
 
 ```bash
-python -m pip install -r requirements-dev.txt
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 node --test tests/test_viewer.cjs
 ```

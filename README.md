@@ -45,10 +45,9 @@ Each skill package contains these components:
 
 ## Working hypotheses
 
-Our [graph reasoning hypothesis and
-considerations](docs/working-hypotheses/graph-reasoning.md) record the ideas guiding
-prompt development. Working notes live in `docs/working-hypotheses/`; they are revisable
-research notes, separate from the installed skill’s instructions.
+Our [working hypotheses](docs/working-hypotheses.md) describe the ideas guiding
+this project, including emergence, provenance, context scale, and cross-model use.
+These revisable notes are separate from the installed skill's instructions.
 
 ## Development
 
@@ -85,11 +84,11 @@ Change them in every package together.
 For each release, keep the quoted `metadata.version` in each package's `SKILL.md`
 aligned with the release tag and publish only after CI passes for the release commit.
 
-### Evaluations (under development)
+### Practical exploration
 
-Agent-output evaluations are not yet operational. Draft cases and a proposed comparison
-procedure are available in [evals/](evals/README.md). No evaluation runs have been
-completed.
+Exploration will proceed through demanding applications that require reasoning across
+many interacting concepts and constraints. The [working hypotheses](docs/working-hypotheses.md)
+record the open questions. Software tests check the tools' behavior separately.
 
 ## Credits
 

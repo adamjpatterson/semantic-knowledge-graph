@@ -195,7 +195,7 @@ tools](../skills/semantic-knowledge-graph-opencode/references/visualization-tool
   intended outcome, not a measured guarantee. A source link does not supply the
   source’s contents; the graph needs enough meaning for interpretation, and the
   agent needs access to retrieve further detail. See the
-  [working hypothesis and considerations](working-hypotheses/graph-reasoning.md).
+  [working hypothesis and considerations](working-hypotheses.md).
 
 ## Configuration and troubleshooting
 

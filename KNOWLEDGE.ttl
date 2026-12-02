@@ -140,8 +140,8 @@ kg:Synchronization a kg:Workflow ; rdfs:label "Synchronize installable package c
     dct:source <build.py>, <README.md> ;
     kg:produces kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:verifiedBy kg:PackageTests, kg:SynchronizationTests .
 kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installations" ;
-    rdfs:comment "Commits capture iteration; milestone tags align all SKILL.md metadata versions and passing CI. Installation follows main; GitHub releases and ZIP assets are not part of the workflow." ;
-    dct:source <README.md> ; kg:uses kg:Synchronization, kg:CI .
+    rdfs:comment "Commits capture iteration; milestone tags align all SKILL.md metadata versions and passing local test suites. Installation follows main; GitHub releases and ZIP assets are not part of the workflow." ;
+    dct:source <README.md> ; kg:uses kg:Synchronization, kg:PythonSuite, kg:ViewerSuite .
 
 kg:PythonSuite a kg:Workflow ; rdfs:label "Python unit, CLI, and package tests" ;
     rdfs:comment "Run python -m unittest discover -s tests -v. Development requirements include PyYAML in addition to runtime RDFLib." ;
@@ -165,10 +165,6 @@ kg:ViewerSuite a kg:Workflow ; rdfs:label "Node.js viewer unit tests" ;
 kg:TestLimits a kg:Constraint ; rdfs:label "Software verification boundaries" ;
     rdfs:comment "Unit tests do not verify browser rendering, gestures, downloads, accessibility or visual readability; Mermaid exports are not rendered. Client instruction-file behavior needs manual checks. These tests do not establish reasoning improvement." ;
     dct:source <tests/README.md>, <docs/working-hypotheses.md> .
-kg:CI a kg:Workflow ; rdfs:label "GitHub Actions verification matrix" ;
-    rdfs:comment "Push and pull-request jobs run both Python and JavaScript suites on Linux and macOS with Python 3.10 and 3.14, plus Python 3.13 on Linux; every job installs Node.js 22." ;
-    dct:source <.github/workflows/check.yml> ; kg:uses kg:PythonSuite, kg:ViewerSuite .
-
 kg:ReasoningHypothesis a kg:Hypothesis ; rdfs:label "Explicit structure may improve reasoning" ;
     rdfs:comment "Open, revisable hypothesis: source-grounded relationships in context may help language models reason across a corpus. Benefits from structure must be distinguished from synthesis, selection, extra analysis, and information coverage." ;
     dct:source <docs/working-hypotheses.md>, <README.md> ;

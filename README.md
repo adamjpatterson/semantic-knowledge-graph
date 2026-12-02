@@ -61,9 +61,9 @@ python -m unittest discover -s tests -v
 node --test tests/test_viewer.cjs
 ```
 
-Both test commands must pass. CI runs them on Linux and macOS with Python 3.10 and 3.14,
-plus Python 3.13 on Linux. See [tests/README.md](tests/README.md) for coverage and
-verification limits. No browser is required for these checks.
+Run both test commands locally before pushing changes. See
+[tests/README.md](tests/README.md) for coverage and verification limits. No browser
+is required for these checks.
 
 ### Runtime dependencies
 
@@ -96,8 +96,8 @@ separately in each package.
 ### Milestone tags
 
 Use commits for iteration and tags for milestones. When tagging a version, align the
-quoted `metadata.version` in each package's `SKILL.md` with the tag and confirm CI
-passes for that commit. Installations follow `main`, which can include changes since
+quoted `metadata.version` in each package's `SKILL.md` with the tag and confirm both local test suites
+pass for that commit. Installations follow `main`, which can include changes since
 the last tag. GitHub releases and ZIP assets are not part of the current workflow.
 
 ### Practical exploration

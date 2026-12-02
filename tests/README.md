@@ -36,9 +36,7 @@ SVG downloads, accessibility, or visual readability. The export tests verify
 Mermaid source generation but do not render it with Mermaid. These suites also
 do not assess graph factual accuracy or the agent's construction quality.
 
-GitHub Actions runs both suites on Linux and macOS with Python 3.10 and 3.14,
-and on Linux with Python 3.13. CI installs Node.js 22 explicitly, so viewer tests
-are required in every job.
+Run both suites locally before pushing changes.
 
 The CLI, graph-tool, and JavaScript suites exercise the Codex copy of the shared
 implementation. The package check invokes the synchronization script in `--check` mode to establish

@@ -47,7 +47,6 @@ Each skill package contains these components:
 
 Our [working hypotheses](docs/working-hypotheses.md) describe the ideas guiding
 this project, including emergence, provenance, context scale, and cross-model use.
-These revisable notes are separate from the installed skill's instructions.
 
 ## Development
 

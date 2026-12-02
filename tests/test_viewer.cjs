@@ -156,3 +156,54 @@ test('self relationships render as loops while ordinary relationships remain lin
   assert.equal(ordinary.attrs.x1, 100);
   assert.equal(ordinary.attrs.x2, 300);
 });
+
+test('a selected literal keeps all connected resources and edges in its neighborhood', () => {
+  const context = vm.createContext({
+    $: () => ({value: 'neighbors'}), selected: 2,
+    nodes: [{id: 0, kind: 'Resource'}, {id: 1, kind: 'Resource'},
+      {id: 2, kind: 'Literal'}, {id: 3, kind: 'Literal'}],
+    edges: [[0, 2, 'value'], [1, 2, 'value'], [0, 3, 'other']],
+    adjacency: [[0, 2], [1], [0, 1], [2]],
+  });
+  const start = script.indexOf(" const mode=$('mode').value;let ids;");
+  const end = script.indexOf(' positions=new Map();', start);
+  vm.runInContext(script.slice(start, end), context);
+  assert.deepEqual(Array.from(context.shown, n => n.id), [0, 1, 2]);
+  assert.equal(context.shownEdges.length, 2);
+  // Resource neighborhoods continue to omit literal values.
+  vm.runInContext('selected=0', context);
+  vm.runInContext(`{${script.slice(start, end)}}`, context);
+  assert.deepEqual(Array.from(context.shown, n => n.id), [0]);
+});
+
+test('SVG export includes measured label and loop bounds, with cleanup on failure', () => {
+  let attached = false;
+  const host = {style: {}, append() {}, remove() { attached = false; }};
+  const attrs = {};
+  let fail = false;
+  const clone = {
+    querySelector: () => ({getBBox() {
+      assert.equal(attached, true);
+      if (fail) throw new Error('measurement failed');
+      // Label extends 300 units left of its node; loop extends above it.
+      return {x: -750, y: -70, width: 1100, height: 670};
+    }}),
+    setAttribute(name, value) { attrs[name] = value; },
+    remove() {},
+  };
+  const context = vm.createContext({document: {
+    createElement: () => host,
+    body: {append() { attached = true; }},
+  }});
+  const start = script.indexOf('function sizeExport(');
+  const end = script.indexOf("$('export').addEventListener", start);
+  vm.runInContext(script.slice(start, end), context);
+  context.sizeExport(clone);
+  assert.equal(attrs.viewBox, '-770 -90 1140 710');
+  assert.equal(attrs.width, 1140);
+  assert.equal(attrs.height, 710);
+  assert.equal(attached, false);
+  fail = true;
+  assert.throws(() => context.sizeExport(clone), /measurement failed/);
+  assert.equal(attached, false);
+});

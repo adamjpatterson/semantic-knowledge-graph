@@ -85,14 +85,14 @@ kg:HTMLView a kg:Artifact ; rdfs:label "Self-contained offline HTML" ;
     rdfs:comment "Embeds every RDF triple and full term identities as JSON, escaped for script embedding; needs no server, network, CDN, or JavaScript installation." ;
     dct:source <shared/scripts/export_graph.py>, <shared/assets/viewer.html> ; kg:uses kg:Viewer .
 kg:Viewer a kg:Component ; rdfs:label "Interactive graph viewer" ;
-    rdfs:comment "Searches resource labels and identifiers, shows selected-node RDF facts and triple counts, supports pan and zoom, renders self-relationships as curved loops, and exports the selected view as SVG including offscreen nodes." ;
+    rdfs:comment "Searches resource labels and identifiers, shows selected-node RDF facts and triple counts, supports pan and zoom, renders self-relationships as curved loops, and exports the selected view as SVG including offscreen nodes, with measured label and curved-edge bounds." ;
     dct:source <shared/assets/viewer.html>, <docs/codex.md> ;
     kg:provides kg:OverviewMode, kg:NeighborhoodMode, kg:ResourceMode, kg:CompleteMode ;
     kg:verifiedBy kg:ViewerSuite .
 kg:OverviewMode a kg:Concept ; rdfs:label "Overview" ;
     rdfs:comment "Displays up to 60 resources with the most connections and their mutual relationships." ; dct:source <shared/assets/viewer.html> .
 kg:NeighborhoodMode a kg:Concept ; rdfs:label "Selected neighborhood" ;
-    rdfs:comment "Selecting a node displays it and directly connected resources." ; dct:source <shared/assets/viewer.html> .
+    rdfs:comment "Selecting a resource displays it and directly connected resources; selecting a literal displays it and all resources linked to that value." ; dct:source <shared/assets/viewer.html> .
 kg:ResourceMode a kg:Concept ; rdfs:label "All resources" ;
     rdfs:comment "Displays nonliteral subject/object nodes and relationships between them." ; dct:source <shared/assets/viewer.html> .
 kg:CompleteMode a kg:Concept ; rdfs:label "Complete graph" ;
@@ -160,7 +160,7 @@ kg:SynchronizationTests a kg:Workflow ; rdfs:label "Package synchronization CLI 
     rdfs:comment "Isolated repositories verify missing and stale copies, automatic discovery of new shared files, removal of obsolete managed files, preservation of platform-specific files, unreadable directories, file/directory transitions, missing source failures, exclusion of Python caches, and directory-to-file replacement when ignored caches remain." ;
     dct:source <tests/test_sync_packages.py> .
 kg:ViewerSuite a kg:Workflow ; rdfs:label "Node.js viewer unit tests" ;
-    rdfs:comment "Run node --test tests/test_viewer.cjs with Node.js 22+. Tests execute viewer JavaScript with minimal DOM substitutes and cover search, selection, bounds, zoom, literal display, triple counts and SVG escaping." ;
+    rdfs:comment "Run node --test tests/test_viewer.cjs with Node.js 22+. Tests execute viewer JavaScript with minimal DOM substitutes and cover search, selection, bounds, zoom, literal display, literal neighborhoods, triple counts, SVG escaping, and measured export bounds with cleanup on measurement failure." ;
     dct:source <tests/test_viewer.cjs>, <tests/README.md> ; kg:constrainedBy kg:TestLimits .
 kg:TestLimits a kg:Constraint ; rdfs:label "Software verification boundaries" ;
     rdfs:comment "Unit tests do not verify browser rendering, gestures, downloads, accessibility or visual readability; Mermaid exports are not rendered. Client instruction-file behavior needs manual checks. These tests do not establish reasoning improvement." ;

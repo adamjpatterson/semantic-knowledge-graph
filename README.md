@@ -14,8 +14,9 @@ agent’s instruction-file mechanism. Packaged Python tools validate its structu
 optionally export visualizations of the graph.
 
 This skill explores whether making relationships explicit as a graph in context helps a
-large language model reason about a corpus of knowledge. _Does the structure itself
-improve reasoning?_ That is the hypothesis explored here.
+large language model reason about a corpus of knowledge. The
+[working hypotheses](docs/working-hypotheses.md) document discusses ideas guiding the
+development of this skill.
 
 ## Choose your agent
 

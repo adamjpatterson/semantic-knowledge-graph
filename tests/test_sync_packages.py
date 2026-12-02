@@ -1,0 +1,107 @@
+"""Exercise synchronization through its public CLI in isolated repositories."""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SynchronizationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name) / 'repository'
+        (self.root / 'scripts').mkdir(parents=True)
+        shutil.copyfile(ROOT / 'scripts/sync_packages.py', self.root / 'scripts/sync_packages.py')
+        for name in ('requirements.txt', 'scripts/tool.py', 'assets/viewer.html',
+                     'references/visualization-template.md', 'references/visualization-tools.md'):
+            self.write('shared/' + name, 'source: ' + name)
+        self.write('LICENSE', 'license')
+        self.package = 'skills/semantic-knowledge-graph-codex/'
+
+    def write(self, name, text):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        return path
+
+    def run_sync(self, *args):
+        return subprocess.run([sys.executable, str(self.root / 'scripts/sync_packages.py'), *args],
+                              cwd=self.temp.name, capture_output=True, text=True)
+
+    def synchronize(self):
+        result = self.run_sync()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_missing_copies_and_check_mode_does_not_write(self):
+        result = self.run_sync('--check')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Stale or missing:', result.stdout)
+        self.assertFalse((self.root / 'skills').exists())
+        self.synchronize()
+        for client in ('codex', 'claude-code', 'opencode'):
+            package = self.root / 'skills' / f'semantic-knowledge-graph-{client}'
+            self.assertEqual((package / 'scripts/tool.py').read_text(), 'source: scripts/tool.py')
+            self.assertEqual((package / 'LICENSE').read_text(), 'license')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+
+    def test_stale_copy_is_detected_without_writing_and_repaired(self):
+        self.synchronize()
+        destination = self.write(self.package + 'requirements.txt', 'stale')
+        self.assertEqual(self.run_sync('--check').returncode, 1)
+        self.assertEqual(destination.read_text(), 'stale')
+        self.synchronize()
+        self.assertEqual(destination.read_bytes(), (self.root / 'shared/requirements.txt').read_bytes())
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+
+    def test_new_nested_shared_files_are_discovered(self):
+        self.synchronize()
+        self.write('shared/scripts/nested/new.py', 'new script')
+        self.write('shared/assets/new.css', 'new asset')
+        self.assertEqual(self.run_sync('--check').returncode, 1)
+        self.synchronize()
+        self.assertEqual((self.root / self.package / 'scripts/nested/new.py').read_text(), 'new script')
+        self.assertEqual((self.root / self.package / 'assets/new.css').read_text(), 'new asset')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+
+    def test_obsolete_files_removed_only_in_managed_directories(self):
+        self.synchronize()
+        (self.root / 'shared/scripts/tool.py').unlink()
+        obsolete = self.write(self.package + 'assets/old.svg', 'obsolete')
+        preserved = [self.write(self.package + name, 'platform specific') for name in
+                     ('SKILL.md', 'references/construction-template.md', 'references/custom.md',
+                      'agents/openai.yaml', 'custom.txt')]
+        result = self.run_sync('--check')
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('Obsolete:', result.stdout)
+        self.assertTrue(obsolete.exists())
+        self.synchronize()
+        self.assertFalse(obsolete.exists())
+        self.assertFalse((self.root / self.package / 'scripts/tool.py').exists())
+        for path in preserved:
+            self.assertEqual(path.read_text(), 'platform specific')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+
+    def test_missing_authoritative_source_fails_before_changes(self):
+        (self.root / 'shared/requirements.txt').unlink()
+        result = self.run_sync()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('shared source', result.stdout)
+        self.assertFalse((self.root / 'skills').exists())
+
+    def test_python_caches_are_ignored(self):
+        self.write('shared/scripts/__pycache__/tool.pyc', 'cache')
+        self.write('shared/scripts/tool.pyc', 'cache')
+        self.synchronize()
+        cache = self.write(self.package + 'scripts/__pycache__/local.pyc', 'local cache')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+        self.synchronize()
+        self.assertTrue(cache.exists())
+        self.assertFalse((self.root / self.package / 'scripts/tool.pyc').exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -136,9 +136,9 @@ kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode graph loading" ;
     rdfs:comment "A separate KNOWLEDGE.ttl is not loaded merely because it exists. Ask OpenCode to read it, or add a requested plain instruction to AGENTS.md to read it when relevant. Saving the graph itself to an applicable AGENTS.md instead uses the instruction-file loading mechanism." ;
     dct:source <docs/opencode.md> ; kg:uses kg:GraphLoading .
 kg:Synchronization a kg:Workflow ; rdfs:label "Synchronize installable package copies" ;
-    rdfs:comment "Edit common scripts, viewer, runtime requirements and visualization references in shared/. make sync copies these and root LICENSE into all three packages; make check-sync checks consistency. Keep sources and copies together in commits." ;
-    dct:source <Makefile>, <README.md> ;
-    kg:produces kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:verifiedBy kg:PackageTests .
+    rdfs:comment "Edit common scripts, viewer, runtime requirements and visualization references in shared/. python scripts/sync_packages.py copies these and root LICENSE into all three packages; --check reports stale, missing, or obsolete copies without writing. Scripts and assets are discovered from shared/ and fully managed; obsolete files in those package directories are removed during synchronization. Platform-specific files elsewhere are preserved. Keep sources and copies together in commits." ;
+    dct:source <scripts/sync_packages.py>, <README.md> ;
+    kg:produces kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:verifiedBy kg:PackageTests, kg:SynchronizationTests .
 kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installations" ;
     rdfs:comment "Commits capture iteration; milestone tags align all SKILL.md metadata versions and passing CI. Installation follows main; GitHub releases and ZIP assets are not part of the workflow." ;
     dct:source <README.md> ; kg:uses kg:Synchronization, kg:CI .
@@ -146,7 +146,7 @@ kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installat
 kg:PythonSuite a kg:Workflow ; rdfs:label "Python unit, CLI, and package tests" ;
     rdfs:comment "Run python -m unittest discover -s tests -v. Development requirements include PyYAML in addition to runtime RDFLib." ;
     dct:source <tests/README.md>, <requirements.txt> ;
-    kg:provides kg:GraphTests, kg:CLITests, kg:PackageTests ; kg:constrainedBy kg:TestLimits .
+    kg:provides kg:GraphTests, kg:CLITests, kg:PackageTests, kg:SynchronizationTests ; kg:constrainedBy kg:TestLimits .
 kg:GraphTests a kg:Workflow ; rdfs:label "Graph tool regression tests" ;
     rdfs:comment "Cover connectivity, local definitions, RDF identity and literal spelling, imports, deterministic exports, escaping, generic grouping, and source overwrite protection." ;
     dct:source <tests/test_graph_tools.py>, <tests/fixtures/queue.ttl>, <tests/fixtures/queue-reference.md> .
@@ -156,6 +156,9 @@ kg:CLITests a kg:Workflow ; rdfs:label "CLI integration tests" ;
 kg:PackageTests a kg:Workflow ; rdfs:label "Package contracts and byte consistency" ;
     rdfs:comment "Check shared versions, authoritative source copies, local documentation links, frontmatter, and agent-specific invocation metadata through common checks and client suites." ;
     dct:source <tests/test_packages.py>, <tests/skill_checks.py>, <tests/codex/test_codex_skill.py>, <tests/claude-code/test_claude_code_skill.py>, <tests/opencode/test_opencode_skill.py> .
+kg:SynchronizationTests a kg:Workflow ; rdfs:label "Package synchronization CLI tests" ;
+    rdfs:comment "Isolated repositories verify missing and stale copies, automatic discovery of new shared files, removal of obsolete managed files, preservation of platform-specific files, missing source failures, and exclusion of Python caches." ;
+    dct:source <tests/test_sync_packages.py> .
 kg:ViewerSuite a kg:Workflow ; rdfs:label "Node.js viewer unit tests" ;
     rdfs:comment "Run node --test tests/test_viewer.cjs with Node.js 22+. Tests execute viewer JavaScript with minimal DOM substitutes and cover search, selection, bounds, zoom, literal display, triple counts and SVG escaping." ;
     dct:source <tests/test_viewer.cjs>, <tests/README.md> ; kg:constrainedBy kg:TestLimits .

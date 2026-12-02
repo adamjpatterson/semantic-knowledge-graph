@@ -80,14 +80,18 @@ in `shared/`. The root `LICENSE` is the source for package licenses. Synchronize
 installable copies with:
 
 ```bash
-make sync
-make check-sync
+python scripts/sync_packages.py
+python scripts/sync_packages.py --check
 ```
 
-`make check-sync` runs the package consistency tests. Set `PYTHON` to your chosen
-interpreter if needed, for example `make check-sync PYTHON=/path/to/python`.
+`--check` reports stale, missing, or obsolete copies without changing files.
+The `scripts/` and `assets/` directories in each package are fully managed: new
+shared files are copied automatically, and obsolete package files are removed when
+synchronizing. Only the named visualization references, requirements, and license
+are managed outside those directories. The script uses
+only the Python standard library and can run from any working directory.
 Commit the shared sources and package copies together; installing a skill does not
-require Make. Platform-specific instructions and construction templates are maintained
+require running the script. Platform-specific instructions and construction templates are maintained
 separately in each package.
 
 ### Milestone tags

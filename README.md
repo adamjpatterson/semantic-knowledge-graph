@@ -90,10 +90,12 @@ Commit the shared sources and package copies together; installing a skill does n
 require Make. Platform-specific instructions and construction templates are maintained
 separately in each package.
 
-### Releases
+### Milestone tags
 
-For each release, keep the quoted `metadata.version` in each package's `SKILL.md`
-aligned with the release tag and publish only after CI passes for the release commit.
+Use commits for iteration and tags for milestones. When tagging a version, align the
+quoted `metadata.version` in each package's `SKILL.md` with the tag and confirm CI
+passes for that commit. Installations follow `main`, which can include changes since
+the last tag. GitHub releases and ZIP assets are not part of the current workflow.
 
 ### Practical exploration
 

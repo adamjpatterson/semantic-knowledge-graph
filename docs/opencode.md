@@ -117,6 +117,17 @@ loads it through its instruction-file mechanism. That differs from naming a
 separate Turtle file in a plain instruction. See the [OpenCode instructions
 guide](https://opencode.ai/docs/instructions/) for discovery and loading behavior.
 
+### Work with the graph
+
+After constructing the graph and loading it into context, continue with the task it
+is intended to support. For a graph of a software repository, for example:
+
+> Review this repository for bugs involving interactions between components. Use the knowledge graph to guide the investigation, consult the source files for implementation details, and verify findings with reproductions or tests where possible.
+
+The graph provides an organization of the material to build on during the work.
+Source files remain available for detail and verification. If the investigation
+reveals an error or omission in the graph, discuss revising it as a separate task.
+
 ### Visualize the graph
 
 In a separate task, the agent reads the saved graph and exports the requested views. You

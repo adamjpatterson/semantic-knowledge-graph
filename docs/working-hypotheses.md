@@ -1,9 +1,8 @@
 # Working hypotheses
 
-November 29, 2026 · Updated December 1, 2026
+November 29, 2026 · Updated December 2, 2026
 
-These notes describe the ideas guiding this project. They are revisable research
-notes, separate from the installed skill's instructions.
+These notes describe the ideas guiding this project.
 
 ## Structure and emergence
 
@@ -18,13 +17,16 @@ material. Rules, timelines, examples, hierarchies, or other structures can emerg
 where they express meaning. Iteration can refine that organization as understanding
 develops.
 
-RDF and Turtle do not require a predefined schema. The current prompt asks the
-agent to describe introduced classes and properties using RDF Schema after the
-vocabulary emerges. These definitions live in the graph and make intended meanings
-explicit without requiring a fixed domain ontology.
+The current prompt asks the agent to describe introduced classes and properties
+using RDF Schema after the vocabulary emerges. These definitions are included in
+the same Turtle file and make intended meanings explicit without requiring a fixed
+domain ontology.
 
-Connectivity alone is insufficient: a common membership node can connect everything
-without expressing useful relationships among concepts.
+Whether a graph-assisted workflow helps accomplish a task is distinct from whether
+graph structure itself causes the benefit. The hypothesis remains open.
+
+The immediate direction is practical use on demanding problems requiring many
+interacting constraints and connections across sources.
 
 ## Sources and provenance
 
@@ -32,19 +34,14 @@ The graph carries concise meanings and links to supporting files, URLs, or passa
 Following a source link requires retrieval; the linked contents are not automatically
 included in context.
 
-A node need not link outside the graph to be meaningful. Vocabulary definitions,
+**A node need not link outside the graph to be meaningful. Vocabulary definitions,
 groupings, and structural nodes may be defined entirely by their descriptions and
-relationships within the graph.
+relationships within the graph.**
 
-Provenance records where a claim came from or how it was derived. Attribution can
-apply to a concept, use a shared source-document node, or describe an individual
-claim when sources differ, dates matter, or an interpretation combines evidence.
-More precise attribution costs additional triples and need not be required everywhere.
-A citation on a concept does not automatically support every claim about it.
-
-Keep provenance flexible. We are not adding a required provenance vocabulary or
-SHACL constraints. Revisit enforcement if practical use reveals a recurring problem
-that a specific check can address without constraining legitimate emergent structures.
+Provenance tells us where information came from. The graph can link a concept to a
+source or give a particular statement its own node, with links to its sources.
+**It can also show when a conclusion was drawn by combining information from
+several sources.**
 
 ## Context scale and cross-model use
 
@@ -62,26 +59,9 @@ Pruning may reduce context cost, but removing concepts, relationships, or descri
 can erase important exceptions and qualifications. Connection count alone does not
 identify what can be removed without losing useful meaning.
 
-Merging graphs may reveal relationships across resources. Combining triples does not
-resolve different identifiers for the same concept, shared identifiers with different
-meanings, property collisions, or differences in detail. Alignment involves meanings
-as well as identifiers and any schema definitions. It should preserve provenance,
-unresolved conflicts, and useful distinctions between sources.
-
-## Exploration through difficult applications
-
-The immediate direction is practical use on demanding problems requiring many
-interacting constraints and connections across sources. Simple tasks may be solved
-well with or without a graph and reveal little about the intended benefit.
-
-Useful observations include verified findings, working implementations, missed
-constraints, repeated corrections, source retrieval, and the effort of constructing
-and using the graph. More reported findings alone do not establish improvement.
-
-Whether a graph-assisted workflow helps accomplish a task is distinct from whether
-graph structure itself causes the benefit. Selection, synthesis, additional analysis,
-and information coverage can also contribute. Formal comparisons remain possible,
-but are not the project's immediate commitment. The hypothesis remains open.
+Merging graphs may reveal relationships across resources. It may also require
+reconciling different identifiers for the same concept, shared identifiers with
+different meanings, property collisions, and differences in detail.
 
 ## Open questions
 

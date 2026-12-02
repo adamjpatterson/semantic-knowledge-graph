@@ -26,6 +26,9 @@ Model the meaning of the source material rather than reproducing it. **Link to
 supporting files, URLs, or specific passages instead of embedding their full
 contents, unless explicitly requested.**
 
+A node need not link outside the graph to be meaningful; its description and
+relationships within the graph may be sufficient.
+
 ## Destination handling
 
 The default destination is `KNOWLEDGE.ttl`.

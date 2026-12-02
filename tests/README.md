@@ -21,7 +21,7 @@ requirements; graph export needs only Python and RDFLib.
 | `codex/test_codex_skill.py` | Codex package: supported frontmatter fields and metadata types, `agents/openai.yaml` invocation, and local links in its skill and guide |
 | `claude-code/test_claude_code_skill.py` | Claude Code package: supported frontmatter fields and metadata types, `${CLAUDE_SKILL_DIR}` paths, guide invocation, and local links in its skill and guide |
 | `opencode/test_opencode_skill.py` | OpenCode package: supported frontmatter fields and metadata types, `@`-ID invocation in the guide, and local links in its skill and guide |
-| `test_packages.py` | Cross-package: shared version, identical shared scripts, assets, and references, and local links in the root README |
+| `test_packages.py` | Cross-package: shared version, package copies matching authoritative shared sources, and local links in the root README |
 | `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, large-graph bounds calculations, search result counts, zoom scale limits, literal datatype and language display, selected-node triple counts, and SVG text escaping |
 
 File-writing tests use temporary directories. Fixtures are synthetic and contain
@@ -40,7 +40,9 @@ and on Linux with Python 3.13. CI installs Node.js 22 explicitly, so viewer test
 are required in every job.
 
 The CLI, graph-tool, and JavaScript suites exercise the Codex copy of the shared
-implementation. Cross-package byte comparisons establish that the Claude Code and OpenCode
-copies contain the same scripts and viewer. Platform-specific agent behavior, including
-instruction-file handling, requires manual checks; documentation text assertions
+implementation. Source-to-package byte comparisons establish that all three packages contain the
+scripts and viewer from `shared/`. Run `make sync` after editing shared sources;
+`make check-sync` runs the package checks and accepts `PYTHON=/path/to/python`.
+Platform-specific agent behavior, including instruction-file handling, requires manual
+checks; documentation text assertions
 do not establish that behavior.

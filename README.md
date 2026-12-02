@@ -75,9 +75,20 @@ large files.
 
 ### Maintaining all packages
 
-Shared files (`LICENSE`, `requirements.txt`, `scripts/`, `assets/`, and the
-visualization references) must stay identical across packages; the tests enforce this.
-Change them in every package together.
+Edit common Python scripts, viewer, runtime requirements, and visualization references
+in `shared/`. The root `LICENSE` is the source for package licenses. Synchronize the
+installable copies with:
+
+```bash
+make sync
+make check-sync
+```
+
+`make check-sync` runs the package consistency tests. Set `PYTHON` to your chosen
+interpreter if needed, for example `make check-sync PYTHON=/path/to/python`.
+Commit the shared sources and package copies together; installing a skill does not
+require Make. Platform-specific instructions and construction templates are maintained
+separately in each package.
 
 ### Releases
 

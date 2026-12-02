@@ -1,4 +1,4 @@
-"""Cross-package checks: what the Codex, Claude Code, and OpenCode packages must keep in common."""
+"""Check package copies against authoritative shared sources and package contracts."""
 from pathlib import Path
 import unittest
 
@@ -21,13 +21,16 @@ class PackageTests(unittest.TestCase):
         self.assertTrue(all(versions))
         self.assertEqual(len(set(versions)), 1)
 
-    def test_shared_files_are_identical(self):
+    def test_packages_match_shared_sources(self):
         for name in SHARED:
             with self.subTest(name=name):
-                reference = files(PACKAGES[0] / name)
-                for package in PACKAGES[1:]:
-                    self.assertEqual(files(package / name), reference,
-                                     f'{package.name} differs from {PACKAGES[0].name} in {name}')
+                source = ROOT / 'LICENSE' if name == 'LICENSE' else ROOT / 'shared' / name
+                self.assertTrue(source.exists(), f'Missing shared source: {source}')
+                reference = files(source)
+                for package in PACKAGES:
+                    with self.subTest(package=package.name):
+                        self.assertEqual(files(package / name), reference,
+                                         f'{package.name}/{name} is stale; run make sync')
 
     def test_readme_links_resolve_locally(self):
         assert_local_links_resolve(self, [ROOT / 'README.md'])

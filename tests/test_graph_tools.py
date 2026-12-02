@@ -195,6 +195,24 @@ class GraphToolsTests(unittest.TestCase):
                 export(self.graph, directory, stem='source', formats=['markdown'], input_path=home_path)
             self.assertEqual(source.read_text(), original)
 
+    def test_export_rejects_aliased_outputs_before_writing(self):
+        for link_type in ('hardlink', 'symlink'):
+            with self.subTest(link_type=link_type), tempfile.TemporaryDirectory() as temp:
+                directory = Path(temp)
+                html = directory / 'graph.html'
+                svg = directory / 'graph.svg'
+                html.write_text('preserve existing output', encoding='utf-8')
+                if link_type == 'hardlink':
+                    svg.hardlink_to(html)
+                else:
+                    svg.symlink_to(html.name)
+                original = html.read_bytes()
+                with self.assertRaisesRegex(ValueError, 'same file'):
+                    export(self.graph, directory, stem='graph', formats=['html', 'svg'], force=True)
+                self.assertEqual(html.read_bytes(), original)
+                self.assertEqual(svg.read_bytes(), original)
+                self.assertEqual(len(list(directory.iterdir())), 2)
+
     def test_input_overwrite_protection_detects_hard_links(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / 'source.ttl'

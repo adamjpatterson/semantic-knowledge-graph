@@ -79,7 +79,7 @@ kg:Exporter a kg:Component ; rdfs:label "export_graph.py" ;
     kg:uses kg:GraphIO, kg:Viewer ; kg:requires kg:RDFLib ;
     kg:constrainedBy kg:FileProtection ; kg:verifiedBy kg:GraphTests, kg:CLITests .
 kg:FileProtection a kg:Constraint ; rdfs:label "Preserve existing files and graph inputs" ;
-    rdfs:comment "Construction prompts ask how to handle an existing destination unless already authorized. Export rejects existing outputs without --force and protects the input even with --force, including alias paths and hard links." ;
+    rdfs:comment "Construction prompts ask how to handle an existing destination unless already authorized. Export rejects existing outputs without --force and protects the input even with --force, including alias paths and hard links. Export also rejects outputs that alias each other before writing." ;
     dct:source <skills/semantic-knowledge-graph-codex/references/construction-template.md>, <shared/scripts/export_graph.py>, <tests/test_graph_tools.py> .
 kg:HTMLView a kg:Artifact ; rdfs:label "Self-contained offline HTML" ;
     rdfs:comment "Embeds every RDF triple and full term identities as JSON, escaped for script embedding; needs no server, network, CDN, or JavaScript installation." ;
@@ -148,7 +148,7 @@ kg:PythonSuite a kg:Workflow ; rdfs:label "Python unit, CLI, and package tests" 
     dct:source <tests/README.md>, <requirements.txt> ;
     kg:provides kg:GraphTests, kg:CLITests, kg:PackageTests, kg:SynchronizationTests ; kg:constrainedBy kg:TestLimits .
 kg:GraphTests a kg:Workflow ; rdfs:label "Graph tool regression tests" ;
-    rdfs:comment "Cover connectivity, local definitions, RDF identity and literal spelling, imports, deterministic exports, escaping, generic grouping, and source overwrite protection." ;
+    rdfs:comment "Cover connectivity, local definitions, RDF identity and literal spelling, imports, deterministic exports, escaping, generic grouping, source overwrite protection, and rejection of aliased outputs." ;
     dct:source <tests/test_graph_tools.py>, <tests/fixtures/queue.ttl>, <tests/fixtures/queue-reference.md> .
 kg:CLITests a kg:Workflow ; rdfs:label "CLI integration tests" ;
     rdfs:comment "Exercise exit codes and reports, selected and default outputs, paths with spaces, Turtle independent of extension, invalid inputs and options, and output replacement policy." ;
@@ -157,7 +157,7 @@ kg:PackageTests a kg:Workflow ; rdfs:label "Package contracts and byte consisten
     rdfs:comment "Check shared versions, authoritative source copies, local documentation links, frontmatter, and agent-specific invocation metadata through common checks and client suites." ;
     dct:source <tests/test_packages.py>, <tests/skill_checks.py>, <tests/codex/test_codex_skill.py>, <tests/claude-code/test_claude_code_skill.py>, <tests/opencode/test_opencode_skill.py> .
 kg:SynchronizationTests a kg:Workflow ; rdfs:label "Package synchronization CLI tests" ;
-    rdfs:comment "Isolated repositories verify missing and stale copies, automatic discovery of new shared files, removal of obsolete managed files, preservation of platform-specific files, unreadable directories, file/directory transitions, missing source failures, and exclusion of Python caches." ;
+    rdfs:comment "Isolated repositories verify missing and stale copies, automatic discovery of new shared files, removal of obsolete managed files, preservation of platform-specific files, unreadable directories, file/directory transitions, missing source failures, exclusion of Python caches, and directory-to-file replacement when ignored caches remain." ;
     dct:source <tests/test_sync_packages.py> .
 kg:ViewerSuite a kg:Workflow ; rdfs:label "Node.js viewer unit tests" ;
     rdfs:comment "Run node --test tests/test_viewer.cjs with Node.js 22+. Tests execute viewer JavaScript with minimal DOM substitutes and cover search, selection, bounds, zoom, literal display, triple counts and SVG escaping." ;

@@ -93,12 +93,11 @@ def main(argv=None):
         else:
             for path in obsolete:
                 path.unlink()
-            # Remove empty former directories before copying a file at their path.
+            # Replaced managed directories may still contain ignored Python caches.
+            # Remove only directories whose exact path is becoming a shared file.
             for _, destination in copies:
                 if destination.is_dir():
-                    for parent, _, _ in os.walk(destination, topdown=False,
-                                                 onerror=raise_walk_error):
-                        Path(parent).rmdir()
+                    shutil.rmtree(destination)
             for source, destination in copies:
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, destination)

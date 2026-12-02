@@ -162,6 +162,11 @@ def export(graph, output_dir, stem='knowledge-graph', title='Semantic knowledge 
             raise ValueError(f'Output is not a regular file: {path}')
         if path.exists() and not force:
             raise FileExistsError(f'Output already exists: {path}; choose another directory/stem or use --force to replace it')
+    for index, path in enumerate(paths):
+        for other in paths[:index]:
+            if path.resolve() == other.resolve() or (
+                    path.exists() and other.exists() and path.samefile(other)):
+                raise ValueError(f'Output paths refer to the same file: {other} and {path}')
     output_dir.mkdir(parents=True, exist_ok=True)
     for path, text in zip(paths, outputs.values()):
         with path.open('w' if force else 'x', encoding='utf-8') as stream:

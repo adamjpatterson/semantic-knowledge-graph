@@ -127,6 +127,25 @@ class SynchronizationTests(unittest.TestCase):
         self.assertEqual((self.root / self.package / 'assets/previous').read_text(), 'replacement')
         self.assertEqual(self.run_sync('--check').returncode, 0)
 
+    def test_directory_to_file_replacement_removes_only_its_caches(self):
+        self.write('shared/scripts/old/module.py', 'old module')
+        self.synchronize()
+        for client in ('codex', 'claude-code', 'opencode'):
+            package = f'skills/semantic-knowledge-graph-{client}/'
+            self.write(package + 'scripts/old/__pycache__/module.pyc', 'old cache')
+            self.write(package + 'scripts/old/module.pyc', 'legacy cache')
+            self.write(package + 'scripts/__pycache__/other.pyc', 'keep cache')
+        shutil.rmtree(self.root / 'shared/scripts/old')
+        self.write('shared/scripts/old', 'replacement')
+        self.assertEqual(self.run_sync('--check').returncode, 1)
+        self.assertTrue((self.root / self.package / 'scripts/old/module.py').exists())
+        self.synchronize()
+        for client in ('codex', 'claude-code', 'opencode'):
+            package = self.root / 'skills' / f'semantic-knowledge-graph-{client}'
+            self.assertEqual((package / 'scripts/old').read_text(), 'replacement')
+            self.assertEqual((package / 'scripts/__pycache__/other.pyc').read_text(), 'keep cache')
+        self.assertEqual(self.run_sync('--check').returncode, 0)
+
     def test_python_caches_are_ignored(self):
         self.write('shared/scripts/__pycache__/tool.pyc', 'cache')
         self.write('shared/scripts/tool.pyc', 'cache')

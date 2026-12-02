@@ -13,6 +13,10 @@ Replace square-bracket placeholders with the resource and output path.
 Let the graph’s organization emerge from the material. Include rules, timelines,
 examples, hierarchies, or other structures where they help represent its meaning.
 
+Where useful, connect concepts across the supplied materials to make implicit
+relationships explicit, while distinguishing interpretation from directly supported
+statements.
+
 After the graph’s vocabulary emerges, describe its introduced classes and properties
 in the same Turtle file using RDF Schema, making their intended meanings explicit.
 

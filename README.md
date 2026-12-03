@@ -13,12 +13,6 @@ their full contents. It can be read into context manually or loaded through an
 agent’s instruction-file mechanism. Packaged Python tools validate its structure and
 optionally export visualizations of the graph.
 
-By default, the skill creates one graph. Add **“Use modular graphs.”** to request
-a catalog at the destination (default `KNOWLEDGE.ttl`) and related graphs in a
-companion `knowledge/` directory, which an agent can select and read as needed.
-Visualizing the catalog combines its modules into one view unless you request
-otherwise.
-
 This skill explores whether making relationships explicit as a graph in context helps a
 large language model reason about a corpus of knowledge. The
 [working hypotheses](docs/working-hypotheses.md) document discusses questions guiding the
@@ -30,8 +24,12 @@ development of this skill.
 - [Claude Code installation and usage](docs/claude-code.md)
 - [OpenCode installation and usage](docs/opencode.md)
 
-Each agent skill implementation is in its own folder under `skills/`, with its client
-guide under `docs/`. All packages follow the [Agent Skills
+By default, the skill creates one connected graph, saved to `KNOWLEDGE.ttl`.
+Add **“Use modular graphs.”** to your request to create a catalog and related graphs
+in a companion `knowledge/` directory, which an agent can load as needed. The skill
+also provides tools for visualizing both single and modular graphs.
+
+All packages follow the [Agent Skills
 specification](https://agentskills.io/specification) and share identical validation and
 export scripts, viewer, and runtime requirements.
 
@@ -43,7 +41,7 @@ Each skill package contains these components:
 | -------------------------------------- | ----------------------------------------------------------------- |
 | `SKILL.md`                             | Instructions for creating and visualizing a knowledge graph       |
 | `references/construction-template.md`  | Prompt template for graph construction                            |
-| `references/modular-graphs.md`        | Instructions for optional catalog and module construction         |
+| `references/modular-graphs.md`         | Instructions for optional catalog and module construction         |
 | `references/visualization-template.md` | Prompt template for a separate visualization task                 |
 | `references/visualization-tools.md`    | Guidance for running the Python tools                             |
 | `scripts/`                             | Python tools for reading, validating, and exporting Turtle graphs |

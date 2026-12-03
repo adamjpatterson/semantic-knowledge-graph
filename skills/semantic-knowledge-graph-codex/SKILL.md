@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.10+ and RDFLib are required for validation and visualization.
 metadata:
   author: Adam Patterson
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Semantic Knowledge Graph

@@ -1,7 +1,7 @@
 # Modular graphs
 
-Use these instructions when the user requests modular graphs, for example by adding
-“Use modular graphs.” Keep the construction template's guidance on meaning, sources,
+Use these instructions when the user requests modular graphs.
+Keep the construction template's guidance on meaning, sources,
 emergent vocabulary, and destination handling, but replace its single-file output
 requirement with a catalog and related Turtle graphs.
 
@@ -20,6 +20,10 @@ The catalog describes the modules rather than duplicating their contents. Includ
 each module’s relative file link, subject, concise description, and meaningful relationships
 to other modules, including dependencies needed to interpret it. Give the catalog's
 introduced classes and properties concise RDF Schema definitions.
+
+Describe each module so an agent can decide whether to read it for a task without
+first reading its contents. Distinguish dependencies supplying required definitions
+from related modules offering optional context.
 
 Use consistent IRIs for concepts shared across files. Reuse an explicit namespace
 or base IRI so relative identifiers do not accidentally create different concepts
@@ -47,8 +51,7 @@ Link the catalog and module directory and report the files checked.
 
 Read the catalog first. Select modules relevant to the task and read their declared
 dependencies as needed, using the agent's existing file tools. Follow source links
-for supporting detail. Loading a catalog does not load its modules, and reading a
-module does not remove previously read material from context.
+for supporting detail.
 
 Visualization remains a separate task with the usual visualization prompt. When
 the supplied path is a catalog, read it and gather all module file paths it describes,

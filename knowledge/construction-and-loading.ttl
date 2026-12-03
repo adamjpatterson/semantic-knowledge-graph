@@ -22,7 +22,7 @@ kg:ModularConstruction a kg:Workflow ; rdfs:label "Optional catalog plus related
     kg:produces kg:GraphCatalog, kg:GraphModule ; kg:uses kg:CrossModuleIdentity ;
     kg:followedBy kg:Validation ; kg:constrainedBy kg:DestinationProtection .
 kg:GraphCatalog a kg:Artifact ; rdfs:label "Index of graph subjects and relationships" ;
-    rdfs:comment "Saved at the requested destination, default KNOWLEDGE.ttl. Describes module file links, subjects, concise meanings, relationships and definition dependencies, with a dictionary for its introduced terms. Catalog vocabulary is not fixed by a parser contract." ;
+    rdfs:comment "Saved at the requested destination, default KNOWLEDGE.ttl. Describes module file links, subjects, concise meanings, relationships and definition dependencies, with a dictionary for its introduced terms. Descriptions support task-based selection without first reading module contents; required definition dependencies are distinguished from related modules offering optional context. Catalog vocabulary is not fixed by a parser contract." ;
     dct:source <../shared/references/modular-graphs.md> ; kg:uses kg:GraphModule, kg:RDFSchema ; kg:constrainedBy kg:Connectivity .
 kg:GraphModule a kg:Artifact ; rdfs:label "Separately readable connected Turtle graph" ;
     rdfs:comment "Defaults to knowledge/ beside the catalog. Retains cross-module relationships and shared concept identifiers; defines introduced vocabulary locally or identifies a shared-definition module as a dependency in the catalog." ;

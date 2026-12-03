@@ -3,12 +3,25 @@
 Run the commands below from the repository root. Keep maintenance tooling and notes
 in `dev/`; keep user documentation focused on installing and using the skills.
 
+## Starting or resuming work
+
+Inspect the current branch, working tree, and relevant source files before editing.
+Preserve existing user and other-agent changes. The repository graph is a navigation
+map; source files determine current behavior when the two disagree.
+
+Update affected documentation and repository graph entries when moving files or
+changing behavior. Keep durable maintenance decisions here so a later agent can
+resume without the original conversation.
+
 ## Environment
 
 Use Python 3.10+ and Node.js 22+. Python development dependencies belong in the
 Git-ignored `dev/.venv`, not the user's active environment.
 
-If the environment is absent, create it with the user's selected Python interpreter:
+Check the available interpreter and Node versions. Honor the user's selected Python
+interpreter when one is specified; otherwise use an available compatible interpreter.
+If the environment is absent, create it with that interpreter (`python` below is an
+example command name):
 
 ```bash
 python -m venv dev/.venv
@@ -38,8 +51,9 @@ dev/.venv/bin/python -m unittest discover -s dev/tests -v
 node --test dev/tests/test_viewer.cjs
 ```
 
-All commands must succeed. Python discovery includes all three platform suites but
-does not run the JavaScript tests. See [test coverage and limits](tests/README.md).
+Check each command’s result and report failures or checks that could not run.
+Python discovery includes all three platform suites but does not run the JavaScript
+tests. See [test coverage and limits](tests/README.md).
 There is no CI workflow or automated browser test.
 
 When changing the repository graph, also validate it:
@@ -66,13 +80,19 @@ dev/.venv/bin/python dev/build.py
 The build script discovers files under shared `scripts/` and `assets/`. Their package
 counterparts are fully managed: new files are copied and obsolete files removed.
 Outside those trees, only the license, requirements, and two visualization references
-listed in `build.py` are managed. Platform-specific content elsewhere is preserved.
+listed in `dev/build.py` are managed. Platform-specific content elsewhere is preserved.
 `--check` reports differences without writing. The script uses only the standard
 library and resolves repository paths independently of the working directory.
 
 Commit shared sources and generated package copies together. Installed packages are
 self-contained and do not require `dev/` or a build step. Edit platform-specific
 instructions separately and keep their common intent aligned.
+
+## Commit and handoff
+
+Follow the user’s instructions for committing and pushing. Report the resulting
+changes, verification performed, remaining work, and commit/push status. Keep
+transient progress in the handoff rather than accumulating status files in `dev/`.
 
 ## Milestones
 

@@ -17,7 +17,8 @@ Use the environment and verification commands in [maintenance.md](../maintenance
 
 The graph-tool, CLI, and viewer suites exercise the Codex package's shared code.
 Package consistency checks establish that the other packages contain identical
-copies. Platform-specific instruction tests inspect metadata and text, not live agents.
+copies. Codex here identifies the package under test, not the maintenance agent.
+Platform-specific instruction tests inspect metadata and text, not live agents.
 
 ## Test design
 

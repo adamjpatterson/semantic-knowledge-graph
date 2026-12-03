@@ -53,6 +53,14 @@ A larger model could organize material into a graph that a smaller model then us
 An improvement could come from the organization, the larger model's synthesis, or
 both. Errors in construction could transfer as well.
 
+## Modular organization
+
+A catalog can keep the subjects and relationships of several graphs in context while
+an agent reads selected graphs for detail. This may reduce the initial context cost,
+but useful connections could be missed if the catalog does not reveal when another
+graph is relevant. Single and modular graphs offer different ways to explore that
+balance; neither organization is assumed to improve reasoning in every task.
+
 ## Pruning and merging
 
 Pruning may reduce context cost, but removing concepts, relationships, or descriptions
@@ -73,3 +81,5 @@ different meanings, property collisions, and differences in detail.
 - Does structured context remain useful as the corpus and graph grow?
 - Can a larger model's graph help a smaller model reason about the material?
 - How do iteration, pruning, and merging change the graph's usefulness?
+- When does selective loading from a graph catalog preserve or obscure useful
+  connections compared with reading one graph?

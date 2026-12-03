@@ -1,0 +1,6 @@
+@prefix e: <urn:example:queue:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:Writable a e:Rule ; rdfs:label "Writable queue" ;
+    rdfs:comment "Reject enqueue on a read-only queue." .
+e:Rule a rdfs:Class ; rdfs:label "Rule" .

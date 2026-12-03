@@ -66,7 +66,7 @@ dev/.venv/bin/python shared/scripts/validate_graph.py KNOWLEDGE.ttl
 
 | Content | Authoritative location |
 | --- | --- |
-| Common Python tools, viewer, runtime requirements, visualization references | `shared/` |
+| Common Python tools, viewer, runtime requirements, modular and visualization references | `shared/` |
 | Package licenses | Root `LICENSE` |
 | Agent-specific instructions, construction templates, invocation metadata | Each package under `skills/` |
 | Build tooling, development requirements, tests | `dev/` |
@@ -79,7 +79,7 @@ dev/.venv/bin/python dev/build.py
 
 The build script discovers files under shared `scripts/` and `assets/`. Their package
 counterparts are fully managed: new files are copied and obsolete files removed.
-Outside those trees, only the license, requirements, and two visualization references
+Outside those trees, only the license, requirements, and shared references
 listed in `dev/build.py` are managed. Platform-specific content elsewhere is preserved.
 `--check` reports differences without writing. The script uses only the standard
 library and resolves repository paths independently of the working directory.

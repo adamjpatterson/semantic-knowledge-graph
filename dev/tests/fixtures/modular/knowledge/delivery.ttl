@@ -1,0 +1,9 @@
+@prefix e: <urn:example:queue:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:enqueue a e:Operation ; rdfs:label "enqueue" ; e:requires e:Writable .
+e:Writable a e:Rule ; rdfs:label "Writable queue" .
+e:Operation a rdfs:Class ; rdfs:label "Operation" .
+e:Rule a rdfs:Class ; rdfs:label "Rule" .
+e:requires a rdf:Property ; rdfs:domain e:Operation ; rdfs:range e:Rule .

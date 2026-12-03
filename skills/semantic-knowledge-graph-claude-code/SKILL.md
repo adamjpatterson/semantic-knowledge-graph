@@ -1,6 +1,6 @@
 ---
 name: semantic-knowledge-graph-claude-code
-description: Build source-grounded, connected semantic knowledge graphs from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use when asked to construct or visualize a semantic knowledge graph.
+description: Build source-grounded, connected semantic knowledge graphs in single or modular form from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use when asked to construct or visualize a semantic knowledge graph.
 license: MIT
 compatibility: Designed for Claude Code. Python 3.10+ and RDFLib are required for validation and visualization.
 metadata:
@@ -21,6 +21,10 @@ After creating a graph, tell the user that later sessions do not load it
 automatically: they can ask Claude to read it, or add an instruction to
 `CLAUDE.md` to read it when relevant.
 
+When the user requests modular graphs, such as “Use modular graphs.”, apply
+[the modular instructions](references/modular-graphs.md) in place of the
+construction template's single-file output requirement. Keep its other guidance.
+
 ## Validate the graph
 
 Run structural validation after construction to check Turtle syntax and resource
@@ -34,6 +38,9 @@ missing. Use the chosen graph path:
 python "${CLAUDE_SKILL_DIR}/scripts/validate_graph.py" KNOWLEDGE.ttl
 ```
 
+For modular output, validate the catalog and each module separately and check
+the catalog’s local file links.
+
 Use `--namespace` to check local definitions when needed; see
 `validate_graph.py --help` for options.
 
@@ -44,5 +51,9 @@ Visualization is a separate task after graph creation and validation. Use
 graph path, formats, and output directory. Follow
 [the tool documentation](references/visualization-tools.md) to generate the
 views, where `<skill-dir>` is `${CLAUDE_SKILL_DIR}`.
+
+If the input is a modular catalog, follow [the modular instructions](references/modular-graphs.md)
+to gather its module paths and export their contents as one combined view. Honor
+requests for a catalog-only or individual-module view.
 
 Link the graph or generated views and report validation results.

@@ -47,12 +47,33 @@ def load_graph(path):
         parser.loadStream(stream)
     for prefix, namespace in parser._bindings.items():
         original.bind(prefix, namespace)
+    return canonical_graph(original)
+
+
+def canonical_graph(original):
+    """Canonicalize blank nodes while retaining namespace bindings."""
     graph = Graph()
     for prefix, namespace in original.namespaces():
         graph.bind(prefix, namespace)
     for triple in to_canonical_graph(original):
         graph.add(triple)
     return graph
+
+
+def load_graphs(paths):
+    """Union explicit local files, keeping blank nodes scoped to their document."""
+    sources = sorted({local_path(path).resolve() for path in paths})
+    if not sources:
+        raise ValueError('At least one graph file is required')
+    combined = Graph()
+    for index, path in enumerate(sources):
+        graph = load_graph(path)
+        for prefix, namespace in graph.namespaces():
+            combined.bind(prefix, namespace)
+        for triple in graph:
+            combined.add(tuple(BNode(f'file{index}_{term}') if isinstance(term, BNode)
+                               else term for term in triple))
+    return canonical_graph(combined)
 
 
 def local_name(value):

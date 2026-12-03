@@ -9,11 +9,11 @@ kg:Repository a kg:Concept ; rdfs:label "Semantic Knowledge Graph repository" ;
     rdfs:comment "Agent skills for source-grounded, connected RDF knowledge graphs, with structural validation and optional offline exports." ;
     dct:source <README.md> ; dct:license <LICENSE> ;
     kg:provides kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ;
-    kg:uses kg:Construction, kg:Validation, kg:Visualization, kg:Synchronization, kg:Development ;
+    kg:uses kg:Construction, kg:ModularConstruction, kg:Validation, kg:Visualization, kg:Synchronization, kg:Development ;
     kg:explores kg:ReasoningHypothesis ; kg:verifiedBy kg:PythonSuite, kg:ViewerSuite .
 
 kg:KnowledgeGraph a kg:Artifact ; rdfs:label "Connected semantic knowledge graph" ;
-    rdfs:comment "Concise concepts and explicit meaningful relationships support interpretation; source links retain access to detail without copying whole source contents." ;
+    rdfs:comment "Concise concepts and explicit meaningful relationships support interpretation; source links retain access to detail without copying whole source contents. Single-file output is the default; optional modular output adds a graph catalog and related Turtle modules." ;
     dct:source <README.md>, <skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
     kg:uses kg:RDF, kg:Turtle, kg:EmergentVocabulary, kg:Provenance ;
     kg:constrainedBy kg:Connectivity, kg:ContextCost .
@@ -27,6 +27,7 @@ kg:Construction a kg:Workflow ; rdfs:label "Source-driven graph construction" ;
     rdfs:comment "The agent reads supplied resources, discovers concepts and relationships, supplies concise descriptions and source links, and defines the resulting vocabulary in the graph." ;
     dct:source <skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
     kg:produces kg:KnowledgeGraph ; kg:uses kg:EmergentVocabulary, kg:Provenance ;
+    kg:provides kg:ModularConstruction ;
     kg:followedBy kg:Validation ; kg:constrainedBy kg:FileProtection .
 kg:EmergentVocabulary a kg:Principle ; rdfs:label "Vocabulary emerges from the material" ;
     rdfs:comment "No fixed domain ontology is prescribed. Introduced classes and properties receive RDF Schema definitions in the same Turtle file after the vocabulary develops." ;
@@ -39,7 +40,7 @@ kg:Provenance a kg:Principle ; rdfs:label "Flexible source attribution" ;
     rdfs:comment "Sources can support concepts or individual claims. A source link requires retrieval and does not automatically substantiate every statement about its node. No mandatory provenance vocabulary or SHACL constraints are imposed." ;
     dct:source <docs/working-hypotheses.md> ; kg:constrainedBy kg:ContextCost .
 kg:Connectivity a kg:Constraint ; rdfs:label "One resource component" ;
-    rdfs:comment "Validation requires a single connected component of subject-object resource links. Shared literals do not connect resources; predicates alone do not form traversal edges. Common membership links alone may be semantically unhelpful." ;
+    rdfs:comment "Validation requires a single connected component of subject-object resource links in the supplied file; modular output validates each file separately. Shared literals do not connect resources; predicates alone do not form traversal edges. Common membership links alone may be semantically unhelpful." ;
     dct:source <shared/scripts/graph_io.py>, <shared/scripts/validate_graph.py>, <docs/working-hypotheses.md> .
 
 kg:Validation a kg:Workflow ; rdfs:label "Structural validation" ;
@@ -61,7 +62,7 @@ kg:LocalLoading a kg:Workflow ; rdfs:label "Explicit local Turtle loading" ;
     dct:source <shared/scripts/graph_io.py>, <README.md> ;
     kg:implementedBy kg:GraphIO ; kg:requires kg:RDFLib ; kg:produces kg:KnowledgeGraph .
 kg:GraphIO a kg:Component ; rdfs:label "graph_io.py" ;
-    rdfs:comment "Shared loading, RDF identity, deterministic ordering, labels, local paths, and resource-component traversal support validation and export." ;
+    rdfs:comment "Shared loading, RDF identity, deterministic ordering, labels, local paths, and resource-component traversal support validation and export. Catalog links remain RDF terms and do not trigger loading. load_graphs unions explicitly supplied files with document-scoped blank nodes and a canonical combined result." ;
     dct:source <shared/scripts/graph_io.py> ; kg:verifiedBy kg:GraphTests .
 kg:RDFLib a kg:Dependency ; rdfs:label "RDFLib >=7.1,<8" ;
     rdfs:comment "Only Python runtime dependency; Python 3.10 or later is required for helper tools." ;
@@ -70,16 +71,16 @@ kg:RDFLib a kg:Dependency ; rdfs:label "RDFLib >=7.1,<8" ;
 kg:Visualization a kg:Workflow ; rdfs:label "Separate optional graph visualization" ;
     rdfs:comment "Exports an existing Turtle graph after creation and validation. Generation needs Python and RDFLib, without installing a browser or Mermaid." ;
     dct:source <shared/references/visualization-template.md>, <shared/references/visualization-tools.md> ;
-    kg:uses kg:KnowledgeGraph ; kg:implementedBy kg:Exporter ;
+    kg:uses kg:KnowledgeGraph, kg:GraphCatalog, kg:GraphModule ; kg:implementedBy kg:Exporter ;
     kg:produces kg:HTMLView, kg:SVGView, kg:MermaidView, kg:MarkdownView ;
     kg:constrainedBy kg:FileProtection, kg:VisualizationLimits .
 kg:Exporter a kg:Component ; rdfs:label "export_graph.py" ;
-    rdfs:comment "Creates deterministic complete-triple exports with selectable formats, output directory, filename stem and title. Defaults to all formats in visualizations/; CLI stem derives from the input filename." ;
+    rdfs:comment "Creates deterministic complete-triple exports with selectable formats, output directory, filename stem and title. Defaults to all formats in visualizations/; CLI stem derives from the input filename. For modular catalogs the agent supplies explicit module paths with --modules to export their union, excluding catalog metadata. Catalog-only and individual-module views remain available; links are not inferred by the exporter." ;
     dct:source <shared/scripts/export_graph.py>, <shared/references/visualization-tools.md> ;
-    kg:uses kg:GraphIO, kg:Viewer ; kg:requires kg:RDFLib ;
+    kg:uses kg:GraphIO, kg:Viewer, kg:ModuleAssembly ; kg:requires kg:RDFLib ;
     kg:constrainedBy kg:FileProtection ; kg:verifiedBy kg:GraphTests, kg:CLITests .
 kg:FileProtection a kg:Constraint ; rdfs:label "Preserve existing files and graph inputs" ;
-    rdfs:comment "Construction prompts ask how to handle an existing destination unless already authorized. Export rejects existing outputs without --force and protects the input even with --force, including alias paths and hard links. Export also rejects outputs that alias each other before writing." ;
+    rdfs:comment "Construction prompts ask how to handle an existing destination unless already authorized. Export rejects existing outputs without --force and protects the input even with --force, including alias paths and hard links. Combined exports protect the catalog and every supplied module. Export also rejects outputs that alias each other before writing." ;
     dct:source <skills/semantic-knowledge-graph-codex/references/construction-template.md>, <shared/scripts/export_graph.py>, <dev/tests/test_graph_tools.py> .
 kg:HTMLView a kg:Artifact ; rdfs:label "Self-contained offline HTML" ;
     rdfs:comment "Embeds every RDF triple and full term identities as JSON, escaped for script embedding; needs no server, network, CDN, or JavaScript installation." ;
@@ -141,7 +142,7 @@ kg:Development a kg:Workflow ; rdfs:label "Agent-managed maintenance" ;
     kg:uses kg:Synchronization, kg:PythonSuite, kg:ViewerSuite .
 
 kg:Synchronization a kg:Workflow ; rdfs:label "Synchronize installable package copies" ;
-    rdfs:comment "Edit common scripts, viewer, runtime requirements and visualization references in shared/. python dev/build.py copies these and root LICENSE into all three packages; --check reports stale, missing, or obsolete copies without writing. Scripts and assets are discovered from shared/ and fully managed; obsolete files in those package directories are removed during synchronization. Platform-specific files elsewhere are preserved. Directory traversal errors abort synchronization, and managed file/directory transitions are supported. Keep sources and copies together in commits." ;
+    rdfs:comment "Edit common scripts, viewer, runtime requirements, modular instructions and visualization references in shared/. python dev/build.py copies these and root LICENSE into all three packages; --check reports stale, missing, or obsolete copies without writing. Scripts and assets are discovered from shared/ and fully managed; obsolete files in those package directories are removed during synchronization. Platform-specific files elsewhere are preserved. Directory traversal errors abort synchronization, and managed file/directory transitions are supported. Keep sources and copies together in commits." ;
     dct:source <dev/build.py>, <dev/maintenance.md> ;
     kg:produces kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:verifiedBy kg:PackageTests, kg:SynchronizationTests .
 kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installations" ;
@@ -151,7 +152,7 @@ kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installat
 kg:PythonSuite a kg:Workflow ; rdfs:label "Python unit, CLI, and package tests" ;
     rdfs:comment "Run dev/.venv/bin/python -m unittest discover -s dev/tests -v (Scripts/python.exe on Windows). Development requirements include PyYAML in addition to runtime RDFLib and are installed in the isolated dev/.venv environment." ;
     dct:source <dev/tests/README.md>, <dev/requirements.txt> ;
-    kg:provides kg:GraphTests, kg:CLITests, kg:PackageTests, kg:SynchronizationTests ; kg:constrainedBy kg:TestLimits .
+    kg:provides kg:GraphTests, kg:ModularTests, kg:CLITests, kg:PackageTests, kg:SynchronizationTests ; kg:constrainedBy kg:TestLimits .
 kg:GraphTests a kg:Workflow ; rdfs:label "Graph tool regression tests" ;
     rdfs:comment "Cover connectivity, local definitions, RDF identity and literal spelling including bare numeric tokens, imports, deterministic exports, escaping, generic grouping, source overwrite protection, and rejection of aliased outputs." ;
     dct:source <dev/tests/test_graph_tools.py>, <dev/tests/fixtures/queue.ttl>, <dev/tests/fixtures/queue-reference.md> .
@@ -174,7 +175,7 @@ kg:ReasoningHypothesis a kg:Hypothesis ; rdfs:label "Explicit structure may impr
     rdfs:comment "Open, revisable hypothesis: source-grounded relationships in context may help language models reason across a corpus. Benefits from structure must be distinguished from synthesis, selection, extra analysis, and information coverage." ;
     dct:source <docs/working-hypotheses.md>, <README.md> ;
     kg:uses kg:EmergentVocabulary, kg:Provenance ;
-    kg:constrainedBy kg:ContextCost ; kg:explores kg:CrossModelUse, kg:PruningAndMerging, kg:PracticalExploration .
+    kg:constrainedBy kg:ContextCost ; kg:explores kg:CrossModelUse, kg:ModularContextTradeoff, kg:PruningAndMerging, kg:PracticalExploration .
 kg:ContextCost a kg:Constraint ; rdfs:label "Meaning versus context cost" ;
     rdfs:comment "Graph structure consumes tokens and can introduce distracting links. Appropriate detail versus retrieval depends on task and scale; file size is not a reliable token count." ;
     dct:source <docs/working-hypotheses.md>, <docs/codex.md> .
@@ -187,6 +188,40 @@ kg:PruningAndMerging a kg:Concept ; rdfs:label "Meaning-preserving pruning and g
 kg:PracticalExploration a kg:Workflow ; rdfs:label "Demanding applications as exploration" ;
     rdfs:comment "Immediate direction is practical problems with interacting concepts and constraints. Observe verified outcomes, missed constraints, corrections, retrieval and effort. More reported findings alone do not establish improvement; formal comparisons remain possible." ;
     dct:source <docs/working-hypotheses.md> ; kg:constrainedBy kg:TestLimits .
+
+# Optional modular construction uses the same explicit-file tools.
+kg:ModularConstruction a kg:Workflow ; rdfs:label "Optional modular graphs" ;
+    rdfs:comment "Requests such as Use modular graphs select a catalog and related Turtle modules in place of the default single-file output. The common source, vocabulary, and host-specific destination rules still apply. Boundaries emerge from meaning unless user-defined; existing catalog/module files retain destination protection." ;
+    dct:source <shared/references/modular-graphs.md>, <skills/semantic-knowledge-graph-codex/SKILL.md>, <docs/codex.md>, <docs/claude-code.md>, <docs/opencode.md> ;
+    kg:uses kg:EmergentVocabulary, kg:Provenance, kg:CrossModuleIdentity ;
+    kg:produces kg:GraphCatalog, kg:GraphModule ;
+    kg:followedBy kg:Validation ; kg:constrainedBy kg:FileProtection ; kg:verifiedBy kg:ModularTests .
+kg:GraphCatalog a kg:Artifact ; rdfs:label "Graph catalog at the requested destination" ;
+    rdfs:comment "Defaults to KNOWLEDGE.ttl. Describes module locations, subjects, concise meanings, relationships and dependencies, with embedded RDF Schema definitions for introduced catalog vocabulary. Guides selection without reproducing module contents; no fixed catalog vocabulary is prescribed." ;
+    dct:source <shared/references/modular-graphs.md> ;
+    kg:uses kg:GraphModule, kg:RDFSchema ; kg:constrainedBy kg:Connectivity .
+kg:GraphModule a kg:Artifact ; rdfs:label "Separately readable Turtle module" ;
+    rdfs:comment "Connected graph organized by meaningful concepts and relationships. Saved in knowledge/ beside the catalog by default; location and boundaries can be user-specified. Defines vocabulary where used or has a catalog dependency on shared definitions." ;
+    dct:source <shared/references/modular-graphs.md> ; kg:uses kg:KnowledgeGraph, kg:CrossModuleIdentity ; kg:constrainedBy kg:Connectivity .
+kg:CrossModuleIdentity a kg:Principle ; rdfs:label "Consistent concept identifiers across modules" ;
+    rdfs:comment "Shared concepts retain consistent IRIs through an explicit namespace or base IRI. Blank nodes remain local to each file. Cross-module relationships and definition dependencies remain visible rather than being cut at boundaries." ;
+    dct:source <shared/references/modular-graphs.md> ; kg:uses kg:RDF, kg:EmergentVocabulary .
+kg:CatalogLoading a kg:Workflow ; rdfs:label "Agent-directed selective module loading" ;
+    rdfs:comment "Read the catalog first, then select relevant modules and dependencies using existing file tools. No automatic loader is added. Reading a catalog does not load module contents or evict material already in context. Namespace definition checks remain local to each supplied file." ;
+    dct:source <shared/references/modular-graphs.md> ; kg:uses kg:GraphCatalog, kg:GraphModule, kg:GraphLoading ; kg:constrainedBy kg:ContextCost .
+kg:ModularTests a kg:Workflow ; rdfs:label "Explicit-file modular software checks" ;
+    rdfs:comment "A synthetic catalog and two modules check resolving local file links, independent validation, shared resource identity, separate and combined CLI exports, document-scoped blank nodes, lexical preservation, prefix collisions, all-input overwrite protection, failure without partial output, and the absence of implicit module loading. These checks do not evaluate model-chosen boundaries or selective-retrieval quality." ;
+    dct:source <dev/tests/test_modular_graphs.py>, <dev/tests/fixtures/modular/KNOWLEDGE.ttl>, <dev/tests/fixtures/modular/knowledge/delivery.ttl>, <dev/tests/fixtures/modular/knowledge/recovery.ttl> ;
+    kg:checks kg:GraphCatalog, kg:GraphModule, kg:CrossModuleIdentity ; kg:uses kg:Validator, kg:Exporter ; kg:constrainedBy kg:TestLimits .
+kg:ModuleAssembly a kg:Workflow ; rdfs:label "Combine explicit modules for one visualization" ;
+    rdfs:comment "For an ordinary visualization request whose input is a catalog, the agent reads it and resolves its module links. export_graph.py accepts the catalog plus --modules paths; it names output from the catalog while exporting only module contents. Shared IRIs and identical triples coalesce, blank nodes remain document-scoped, and all inputs are protected. Files are explicit; the exporter never infers catalog vocabulary or follows links." ;
+    dct:source <shared/scripts/graph_io.py>, <shared/scripts/export_graph.py>, <shared/references/modular-graphs.md>, <shared/references/visualization-tools.md> ;
+    kg:uses kg:GraphCatalog, kg:GraphModule, kg:CrossModuleIdentity, kg:GraphIO ;
+    kg:produces kg:HTMLView, kg:SVGView, kg:MermaidView, kg:MarkdownView ;
+    kg:constrainedBy kg:FileProtection ; kg:verifiedBy kg:ModularTests .
+kg:ModularContextTradeoff a kg:Hypothesis ; rdfs:label "Catalog-guided loading versus whole-graph context" ;
+    rdfs:comment "Keeping graph subjects and relationships in the initial context may reduce its size, while selective loading can miss connections when the catalog fails to reveal relevant modules. The useful balance depends on the task; modular organization is not assumed universally better." ;
+    dct:source <docs/working-hypotheses.md> ; kg:uses kg:CatalogLoading, kg:ContextCost .
 
 # Vocabulary: repository-specific categories and relationships.
 kg:Concept a rdfs:Class ; rdfs:label "Concept" ; rdfs:comment "Interpretable repository idea or mechanism." .

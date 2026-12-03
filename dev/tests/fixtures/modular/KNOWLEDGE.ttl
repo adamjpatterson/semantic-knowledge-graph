@@ -1,0 +1,19 @@
+@prefix c: <urn:example:catalog:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+c:index a c:Catalog ; c:hasModule c:delivery, c:recovery .
+c:delivery a c:Module ;
+    rdfs:label "Queue operations" ;
+    rdfs:comment "How enqueue depends on a writable queue." ;
+    c:file <knowledge/delivery.ttl> ; c:dependsOn c:recovery .
+c:recovery a c:Module ;
+    rdfs:label "Queue restrictions" ;
+    rdfs:comment "Meaning of the writable condition." ;
+    c:file <knowledge/recovery.ttl> .
+
+c:Catalog a rdfs:Class ; rdfs:label "Graph catalog" .
+c:Module a rdfs:Class ; rdfs:label "Graph module" .
+c:hasModule a rdf:Property ; rdfs:domain c:Catalog ; rdfs:range c:Module .
+c:file a rdf:Property ; rdfs:domain c:Module .
+c:dependsOn a rdf:Property ; rdfs:domain c:Module ; rdfs:range c:Module .

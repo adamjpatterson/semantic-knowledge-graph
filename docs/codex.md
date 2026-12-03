@@ -47,6 +47,13 @@ Invoke the installed skill, replacing square-bracket placeholders with your valu
 Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]. Save it to [destination].
 ```
 
+To create a catalog and separately loadable graphs instead of one graph, add
+**“Use modular graphs.”**:
+
+```text
+Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]. Save it to [destination]. Use modular graphs.
+```
+
 #### Anatomy of the creation prompt
 
 | Part             | Example                               | Purpose                                                                                              |
@@ -54,6 +61,7 @@ Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]
 | Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                               |
 | Resource         | `[resource]`                          | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
 | Destination      | `Save it to [destination]`            | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
+| Graph organization | `Use modular graphs.` | Optionally creates a catalog and related graphs; one graph is the default |
 
 #### Examples
 
@@ -69,18 +77,35 @@ Or, using a short page about the history of the Web:
 
 #### Graph structure
 
-The skill calls for a single, connected Turtle graph to support reasoning by a large
-language model. It represents key concepts and relationships with concise descriptions
+By default, the skill creates a single, connected Turtle graph to support reasoning
+by a large language model. It represents key concepts and relationships with concise descriptions
 and links to supporting detail. Its organization emerges from the material rather than a
 prescribed ontology. After the vocabulary emerges, the agent describes its introduced
 classes and properties using RDF Schema in the same Turtle file, making their intended
 meanings explicit.
 
+With **modular graphs**, the destination holds a catalog describing the subjects,
+locations, and relationships of related Turtle graphs. Those graphs are saved in
+`knowledge/` beside the catalog unless you choose another directory:
+
+```text
+KNOWLEDGE.ttl
+knowledge/
+  architecture.ttl
+  concurrency.ttl
+  testing.ttl
+```
+
+These names are illustrative. Boundaries emerge from the material unless you specify
+divisions. Shared concepts retain consistent identifiers across files. The catalog
+provides enough meaning to select graphs without reproducing their contents.
+
 #### Saving the graph
 
 The default destination is `KNOWLEDGE.ttl`. If the destination already exists, the
 agent asks whether to update it, replace it, or use another path, unless you have
-already specified how to proceed.
+already specified how to proceed. For modular output, this applies to the catalog
+and affected module files.
 
 The skill writes `AGENTS.md` only when explicitly requested. When an existing
 `AGENTS.md` is updated or replaced with authorization, applicable project guidance is
@@ -88,6 +113,11 @@ preserved as Turtle comments or graph statements, keeping the complete file vali
 Turtle.
 
 #### Loading the graph
+
+For modular output, read the catalog first, then ask the agent to select and read
+graphs relevant to the task, including any dependencies described in the catalog.
+Reading the catalog does not automatically load the modules. Modules already read
+remain in the current context unless the host replaces or compacts it.
 
 For a graph saved separately, ask Codex to read it when needed:
 
@@ -114,6 +144,12 @@ reveals an error or omission in the graph, discuss revising it as a separate tas
 
 In a separate task, the agent reads the saved graph and exports the requested views. You
 can then open them in a compatible viewer.
+
+The same prompt works for modular graphs: supply the catalog path, and the agent
+reads it, gathers the referenced modules, and combines their contents into one
+visualization. Shared concept identifiers appear as the same node. The catalog
+guides assembly; its metadata is not included in that combined view. You can
+explicitly request a catalog-only view or name an individual module instead.
 
 Use an existing Turtle graph as the input:
 

@@ -7,6 +7,7 @@ Use the environment and verification commands in [maintenance.md](../maintenance
 | Suite | Behavior checked |
 | --- | --- |
 | `test_graph_tools.py` | Connectivity, local definitions, RDF identity and lexical spellings, deterministic exports, escaping, file protection, grouping, self-loops |
+| `test_modular_graphs.py` | Catalog file links, independent validation, combined module exports, shared IRIs, document-scoped blank nodes, lexical preservation, input protection, and no implicit loading |
 | `test_cli.py` | Exit codes, JSON reports, format selection, paths with spaces, Turtle in `AGENTS.md`, invalid inputs, replacement policy |
 | `test_sync_packages.py` | Missing/stale/new/obsolete copies, platform-file preservation, source failures, file/directory transitions, Python caches |
 | `test_packages.py` | Shared versions, synchronization check, root README links |
@@ -24,7 +25,10 @@ Platform-specific instruction tests inspect metadata and text, not live agents.
 
 Use temporary directories for file-writing tests and synthetic fixtures for source
 material. `fixtures/queue.ttl` and `fixtures/queue-reference.md` describe a fictional
-API; other tests create small graphs for specific cases.
+API. `fixtures/modular/` supplies a catalog and two related graphs for checking
+the existing tools with explicit modular inputs; these are software fixtures, not
+evaluations of model-generated segmentation. Other tests create small graphs for
+specific cases.
 
 Retain regressions when refactoring. Add tests for demonstrated failures and observable
 behavior rather than exact prose or incidental layout coordinates. The synchronization

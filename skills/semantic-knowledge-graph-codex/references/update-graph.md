@@ -17,9 +17,10 @@ and repair references to them. Preserve identifiers where meanings remain the sa
 Allow the organization to evolve when the material warrants it. Preserve unrelated
 content unless the requested change requires broader revision.
 
-For modular graphs, read the catalog's Headers and select modules for review across
-the recorded scope, including required definition dependencies. Check cross-module
-references and update catalog descriptions, paths, and dependencies when affected.
+When the supplied path is a catalog, review its recorded resource and scope and
+update affected modules as well as catalog entries. Read required definition
+dependencies. Check cross-module references and update catalog descriptions, paths,
+and dependencies when affected.
 Follow [the modular instructions](modular-graphs.md) when changing between single
 and modular organization.
 

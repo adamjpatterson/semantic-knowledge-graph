@@ -15,7 +15,7 @@ class PackageTests(unittest.TestCase):
 
     def test_packages_match_shared_sources(self):
         result = subprocess.run(
-            [sys.executable, str(ROOT / 'build.py'), '--check'],
+            [sys.executable, str(ROOT / 'dev/build.py'), '--check'],
             cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 

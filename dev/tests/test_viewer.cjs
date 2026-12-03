@@ -4,7 +4,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname, '../skills/semantic-knowledge-graph-codex/assets/viewer.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '../../skills/semantic-knowledge-graph-codex/assets/viewer.html'), 'utf8');
 const script = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 
 test('viewer script has valid JavaScript syntax', () => {

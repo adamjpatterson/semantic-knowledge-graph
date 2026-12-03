@@ -11,13 +11,13 @@ from pathlib import Path
 from rdflib import Graph, Literal, Namespace, RDF, URIRef, XSD
 from rdflib.util import from_n3
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'skills' / 'semantic-knowledge-graph-codex' / 'scripts'))
 from export_graph import export, graph_data, html_text, svg_text, to_mermaid
 from graph_io import load_graph, resource_components
 from validate_graph import validate
 
-FIXTURE = ROOT / 'tests' / 'fixtures' / 'queue.ttl'
+FIXTURE = ROOT / 'dev' / 'tests' / 'fixtures' / 'queue.ttl'
 NS = 'urn:example:queue:'
 
 

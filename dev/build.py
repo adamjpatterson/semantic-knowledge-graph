@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import shutil
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ('codex', 'claude-code', 'opencode')
 MANAGED_DIRECTORIES = ('scripts', 'assets')
 SHARED_FILES = (
@@ -88,7 +88,7 @@ def main(argv=None):
             for path in obsolete:
                 print(f'Obsolete: {path.relative_to(ROOT)}')
             if copies or obsolete:
-                print('Run python build.py to synchronize package copies.')
+                print('Run python dev/build.py to synchronize package copies.')
                 return 1
         else:
             for path in obsolete:

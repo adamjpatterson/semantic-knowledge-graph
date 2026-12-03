@@ -4,7 +4,7 @@ import re
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CODEX = ROOT / 'skills/semantic-knowledge-graph-codex'
 CLAUDE_CODE = ROOT / 'skills/semantic-knowledge-graph-claude-code'
 OPENCODE = ROOT / 'skills/semantic-knowledge-graph-opencode'

@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class SynchronizationTests(unittest.TestCase):
@@ -16,7 +16,8 @@ class SynchronizationTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / 'repository'
         self.root.mkdir(parents=True)
-        shutil.copyfile(ROOT / 'build.py', self.root / 'build.py')
+        (self.root / 'dev').mkdir()
+        shutil.copyfile(ROOT / 'dev/build.py', self.root / 'dev/build.py')
         for name in ('requirements.txt', 'scripts/tool.py', 'assets/viewer.html',
                      'references/visualization-template.md', 'references/visualization-tools.md'):
             self.write('shared/' + name, 'source: ' + name)
@@ -30,7 +31,7 @@ class SynchronizationTests(unittest.TestCase):
         return path
 
     def run_sync(self, *args):
-        return subprocess.run([sys.executable, str(self.root / 'build.py'), *args],
+        return subprocess.run([sys.executable, str(self.root / 'dev/build.py'), *args],
                               cwd=self.temp.name, capture_output=True, text=True)
 
     def synchronize(self):

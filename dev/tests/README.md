@@ -4,12 +4,12 @@ Run from the repository root in a chosen Python 3.10+ environment with Node.js
 22+ available:
 
 ```bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-node --test tests/test_viewer.cjs
+python -m pip install -r dev/requirements.txt
+python -m unittest discover -s dev/tests -v
+node --test dev/tests/test_viewer.cjs
 ```
 
-Both commands must exit successfully. Discovery from `tests` includes the
+Both commands must exit successfully. Discovery from `dev/tests` includes the
 package suites in `codex/`, `claude-code/`, and `opencode/`. The Python runner does not
 invoke or silently skip the JavaScript suite. Node.js and PyYAML are development
 requirements; graph export needs only Python and RDFLib.
@@ -41,7 +41,7 @@ Run both suites locally before pushing changes.
 The CLI, graph-tool, and JavaScript suites exercise the Codex copy of the shared
 implementation. The package check invokes the synchronization script in `--check` mode to establish
 that all three packages contain the
-scripts and viewer from `shared/`. Run `python build.py` after editing shared sources;
+scripts and viewer from `shared/`. Run `python dev/build.py` after editing shared sources;
 add `--check` to check copies without writing files.
 Platform-specific agent behavior, including instruction-file handling, requires manual
 checks; documentation text assertions

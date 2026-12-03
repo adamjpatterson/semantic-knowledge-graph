@@ -36,7 +36,7 @@ q:ReadOnly a q:Rule ; rdfs:label "Read-only restriction" ;
     q:consequent "enqueue is not permitted." ;
     q:status "Natural-language guidance; not an executable rule." .
 q:reference a q:ReferenceDocument ; rdfs:label "Bundled fictional queue reference" ;
-    q:status "Authored sample; tests/fixtures/queue-reference.md" .
+    q:status "Authored sample; dev/tests/fixtures/queue-reference.md" .
 
 # Vocabulary links connect the schema through its intended domain and range.
 q:partOf rdfs:domain q:Entity ; rdfs:range q:Entity .

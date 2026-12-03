@@ -1,2 +1,0 @@
--r shared/requirements.txt
-PyYAML>=6,<7

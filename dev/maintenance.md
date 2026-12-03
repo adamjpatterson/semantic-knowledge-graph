@@ -2,14 +2,27 @@
 
 ## Software tests
 
-The full test suite requires Python 3.10+ and Node.js 22+. From the repository root, use
-your chosen Python environment and run:
+Keep development dependencies in `dev/.venv`; do not install them into the user's
+active environment. Create it with the user's selected Python interpreter (Python
+3.10+). The environment is local, ignored by Git, and recreated on each machine.
+Do not commit it or copy it between machines.
+
+From the repository root, create the environment once:
 
 ```bash
-python -m pip install -r dev/requirements.txt
-python -m unittest discover -s dev/tests -v
+python -m venv dev/.venv
+```
+
+Then install or update dependencies and run the tests directly with its interpreter;
+activation is unnecessary. Node.js 22+ must also be available.
+
+```bash
+dev/.venv/bin/python -m pip install -r dev/requirements.txt
+dev/.venv/bin/python -m unittest discover -s dev/tests -v
 node --test dev/tests/test_viewer.cjs
 ```
+
+On Windows, use `dev/.venv/Scripts/python.exe` in place of `dev/.venv/bin/python`.
 
 Run both test commands locally before pushing changes. See
 [tests/README.md](tests/README.md) for coverage and verification limits. No browser

@@ -1,13 +1,14 @@
 # Test suite
 
-Run from the repository root in a chosen Python 3.10+ environment with Node.js
-22+ available:
+Use the isolated environment described in [maintenance.md](../maintenance.md).
+Run from the repository root with Node.js 22+ available:
 
 ```bash
-python -m pip install -r dev/requirements.txt
-python -m unittest discover -s dev/tests -v
+dev/.venv/bin/python -m unittest discover -s dev/tests -v
 node --test dev/tests/test_viewer.cjs
 ```
+
+On Windows, use `dev/.venv/Scripts/python.exe` for the Python command.
 
 Both commands must exit successfully. Discovery from `dev/tests` includes the
 package suites in `codex/`, `claude-code/`, and `opencode/`. The Python runner does not

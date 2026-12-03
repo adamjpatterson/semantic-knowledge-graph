@@ -136,7 +136,7 @@ kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode graph loading" ;
     rdfs:comment "A separate KNOWLEDGE.ttl is not loaded merely because it exists. Ask OpenCode to read it, or add a requested plain instruction to AGENTS.md to read it when relevant. Saving the graph itself to an applicable AGENTS.md instead uses the instruction-file loading mechanism." ;
     dct:source <docs/opencode.md> ; kg:uses kg:GraphLoading .
 kg:Development a kg:Workflow ; rdfs:label "Agent-managed maintenance" ;
-    rdfs:comment "Development tooling, tests, requirements and maintenance instructions reside in dev/ for agent use. The root README provides only a short development pointer." ;
+    rdfs:comment "Development tooling, tests, requirements and maintenance instructions reside in dev/ for agent use. An ignored, machine-local dev/.venv isolates development dependencies from the user’s active environment. The root README provides only a short development pointer." ;
     dct:source <AGENTS.md>, <dev/README.md>, <dev/maintenance.md> ;
     kg:uses kg:Synchronization, kg:PythonSuite, kg:ViewerSuite .
 
@@ -149,7 +149,7 @@ kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Milestone tags and main installat
     dct:source <dev/maintenance.md> ; kg:uses kg:Synchronization, kg:PythonSuite, kg:ViewerSuite .
 
 kg:PythonSuite a kg:Workflow ; rdfs:label "Python unit, CLI, and package tests" ;
-    rdfs:comment "Run python -m unittest discover -s dev/tests -v. Development requirements include PyYAML in addition to runtime RDFLib." ;
+    rdfs:comment "Run dev/.venv/bin/python -m unittest discover -s dev/tests -v (Scripts/python.exe on Windows). Development requirements include PyYAML in addition to runtime RDFLib and are installed in the isolated dev/.venv environment." ;
     dct:source <dev/tests/README.md>, <dev/requirements.txt> ;
     kg:provides kg:GraphTests, kg:CLITests, kg:PackageTests, kg:SynchronizationTests ; kg:constrainedBy kg:TestLimits .
 kg:GraphTests a kg:Workflow ; rdfs:label "Graph tool regression tests" ;

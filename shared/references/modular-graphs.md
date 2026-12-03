@@ -35,9 +35,13 @@ catalog file links resolve and that module descriptions, dependencies, and share
 identifiers agree with the saved files. The optional `--namespace` check examines
 only the supplied file; definitions in another module are not loaded automatically.
 
-Link the catalog and module directory and report the files checked. Do not add
-instructions to project guidance files unless requested; retain the host-specific
-destination rules in the construction template.
+When converting an existing graph to modular form, check for project instructions
+that reference it. If updating those instructions is authorized, revise them to read
+the catalog first, then relevant modules and their dependencies. Otherwise, report
+the needed change. Do not create new project loading instructions unless requested;
+retain the host-specific destination rules in the construction template.
+
+Link the catalog and module directory and report the files checked.
 
 ## Load and visualize
 

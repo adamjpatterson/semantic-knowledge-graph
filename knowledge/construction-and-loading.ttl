@@ -17,7 +17,7 @@ kg:KnowledgeGraph a kg:Artifact ; rdfs:label "Explicit concepts and relationship
     rdfs:comment "Turtle represents a subject's meaningful structure with concise descriptions and access to supporting sources. The intended use is LLM reasoning, followed optionally by visualization as a separate task." ;
     dct:source <../README.md> ; kg:uses kg:Provenance ; kg:constrainedBy kg:Connectivity .
 kg:ModularConstruction a kg:Workflow ; rdfs:label "Optional catalog plus related Turtle graphs" ;
-    rdfs:comment "Requests such as Use modular graphs replace the single-file output requirement with a catalog and modules. Meaningful boundaries emerge unless user-defined; they are not arbitrary file-size or directory divisions. Common source, definition, and host destination rules still apply." ;
+    rdfs:comment "Requests such as Use modular graphs replace the single-file output requirement with a catalog and modules. Meaningful boundaries emerge unless user-defined; they are not arbitrary file-size or directory divisions. Common source, definition, and host destination rules still apply. During conversion, review project loading instructions that reference the graph; update them for catalog-first selective loading when authorized, or report the needed change." ;
     dct:source <../shared/references/modular-graphs.md>, <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-claude-code/SKILL.md>, <../skills/semantic-knowledge-graph-opencode/SKILL.md> ;
     kg:produces kg:GraphCatalog, kg:GraphModule ; kg:uses kg:CrossModuleIdentity ;
     kg:followedBy kg:Validation ; kg:constrainedBy kg:DestinationProtection .

@@ -26,4 +26,5 @@ and modular organization.
 
 Validate changed graphs using the skill's validation instructions. For modular
 output, check catalog links and consistency with the affected modules. Link the
-updated files and summarize substantive changes and validation results.
+updated files and report the scope of the review, the changes made, and the checks
+actually performed.

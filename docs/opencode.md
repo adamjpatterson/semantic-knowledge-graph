@@ -251,8 +251,8 @@ tools](../skills/semantic-knowledge-graph-opencode/references/visualization-tool
 ## Assumptions and limitations
 
 - **Resource access:** The agent needs access to the resource or supplied materials.
-- **Scope:** The request should identify the resource and intended scope clearly
-  enough for the agent to determine what to model.
+- **Scope:** The construction request or existing Headers should identify the
+  resource and intended scope clearly enough for the agent to determine what to model.
 - **Destination:** If none is specified, the skill uses `KNOWLEDGE.ttl`. If the
   destination already exists, the agent asks whether to update it, replace it,
   or use another path, unless the user has already specified how to proceed.

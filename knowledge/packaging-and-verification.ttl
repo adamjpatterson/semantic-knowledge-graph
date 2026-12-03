@@ -8,15 +8,15 @@ kg:Repository a kg:Concept ; rdfs:label "Semantic Knowledge Graph skill reposito
     dct:source <../README.md>, <../AGENTS.md> ; dct:license <../LICENSE> ;
     kg:provides kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:uses kg:Development, kg:Synchronization ; kg:explores kg:ReasoningHypothesis .
 kg:CodexPackage a kg:Package ; rdfs:label "semantic-knowledge-graph-codex" ;
-    rdfs:comment "Metadata version 0.5.1. Install under personal ~/.agents/skills or project .agents/skills. Invoke with $semantic-knowledge-graph-codex; agents/openai.yaml supplies display metadata and a default creation prompt." ;
+    rdfs:comment "Metadata version 0.5.2. Install under personal ~/.agents/skills or project .agents/skills. Invoke with $semantic-knowledge-graph-codex; agents/openai.yaml supplies display metadata and a default creation prompt." ;
     dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-codex/agents/openai.yaml>, <../docs/codex.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:Validation, kg:Visualization ; kg:uses kg:CodexGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:ClaudePackage a kg:Package ; rdfs:label "semantic-knowledge-graph-claude-code" ;
-    rdfs:comment "Metadata version 0.5.1. Install under ~/.claude/skills or project .claude/skills. Invoke with /semantic-knowledge-graph-claude-code; installed resources use CLAUDE_SKILL_DIR. The skill retains its separate-file CLAUDE.md handling." ;
+    rdfs:comment "Metadata version 0.5.2. Install under ~/.claude/skills or project .claude/skills. Invoke with /semantic-knowledge-graph-claude-code; installed resources use CLAUDE_SKILL_DIR. The skill retains its separate-file CLAUDE.md handling." ;
     dct:source <../skills/semantic-knowledge-graph-claude-code/SKILL.md>, <../docs/claude-code.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:Validation, kg:Visualization ; kg:uses kg:ClaudeGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:OpenCodePackage a kg:Package ; rdfs:label "semantic-knowledge-graph-opencode" ;
-    rdfs:comment "Metadata version 0.5.1. The guide targets OpenCode V2, including @semantic-knowledge-graph-opencode and the skill tool's reported base directory. A project installation was reported to work on November 29; that record does not establish invocation or graph-construction behavior and lacks host/model versions." ;
+    rdfs:comment "Metadata version 0.5.2. The guide targets OpenCode V2, including @semantic-knowledge-graph-opencode and the skill tool's reported base directory. A project installation was reported to work on November 29; that record does not establish invocation or graph-construction behavior and lacks host/model versions." ;
     dct:source <../skills/semantic-knowledge-graph-opencode/SKILL.md>, <../docs/opencode.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:Validation, kg:Visualization ; kg:uses kg:OpenCodeGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:Development a kg:Workflow ; rdfs:label "Client-neutral agent maintenance in dev/" ;

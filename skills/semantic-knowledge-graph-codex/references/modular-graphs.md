@@ -21,8 +21,8 @@ each module’s relative file link, subject, concise description, and meaningful
 to other modules, including dependencies needed to interpret it. Give the catalog's
 introduced classes and properties concise RDF Schema definitions.
 
-Describe each module so an agent can decide whether to read it for a task without
-first reading its contents. Distinguish dependencies supplying required definitions
+Keep module descriptions concise, with enough information to decide whether to read
+a module for a task without first reading its contents. Distinguish dependencies supplying required definitions
 from related modules offering optional context.
 
 Use consistent IRIs for concepts shared across files. Reuse an explicit namespace

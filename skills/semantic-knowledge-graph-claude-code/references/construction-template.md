@@ -22,6 +22,9 @@ in the same Turtle file using RDF Schema, making their intended meanings explici
 
 ## Source representation
 
+Keep descriptions concise: explain what is needed to interpret a concept or
+relationship, and link to supporting sources for further detail.
+
 Model the meaning of the source material rather than reproducing it. **Link to
 supporting files, URLs, or specific passages instead of embedding their full
 contents, unless explicitly requested.**

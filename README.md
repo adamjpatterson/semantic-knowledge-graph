@@ -13,8 +13,8 @@ their full contents. It can be read into context manually or loaded through an
 agent’s instruction-file mechanism. Packaged Python tools validate its structure and
 optionally export visualizations of the graph.
 
-This skill explores whether making relationships explicit as a graph in context helps a
-large language model reason about a corpus of knowledge. The
+The motivation for this skill is to explore whether making relationships explicit
+as a graph in context helps a large language model reason about a corpus of knowledge. The
 [working hypotheses](docs/working-hypotheses.md) document discusses questions guiding the
 development of this skill.
 

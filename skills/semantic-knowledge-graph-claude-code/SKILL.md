@@ -1,11 +1,11 @@
 ---
 name: semantic-knowledge-graph-claude-code
-description: Build source-grounded, connected semantic knowledge graphs in single or modular form from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use when asked to construct or visualize a semantic knowledge graph.
+description: Build source-grounded, connected semantic knowledge graphs in single or modular form from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use when asked to construct, update, or visualize a semantic knowledge graph.
 license: MIT
 compatibility: Designed for Claude Code. Python 3.10+ and RDFLib are required for validation and visualization.
 metadata:
   author: Adam Patterson
-  version: "0.5.2"
+  version: "0.6.0"
 ---
 
 # Semantic Knowledge Graph
@@ -25,9 +25,13 @@ When the user requests modular graphs, such as “Use modular graphs.”, apply
 [the modular instructions](references/modular-graphs.md) in place of the
 construction template's single-file output requirement. Keep its other guidance.
 
+## Update the graph
+
+When asked to revise an existing graph, follow [the update guidance](references/update-graph.md).
+
 ## Validate the graph
 
-Run structural validation after construction to check Turtle syntax and resource
+Run structural validation after construction or updates to check Turtle syntax and resource
 connectivity, and address any reported errors before delivery.
 
 Use an available Python 3.10+ environment, respecting the user’s chosen

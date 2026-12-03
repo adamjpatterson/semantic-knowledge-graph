@@ -11,6 +11,7 @@ MANAGED_DIRECTORIES = ('scripts', 'assets')
 SHARED_FILES = (
     'requirements.txt',
     'references/modular-graphs.md',
+    'references/update-graph.md',
     'references/visualization-template.md',
     'references/visualization-tools.md',
 )

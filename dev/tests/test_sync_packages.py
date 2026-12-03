@@ -19,7 +19,8 @@ class SynchronizationTests(unittest.TestCase):
         (self.root / 'dev').mkdir()
         shutil.copyfile(ROOT / 'dev/build.py', self.root / 'dev/build.py')
         for name in ('requirements.txt', 'scripts/tool.py', 'assets/viewer.html',
-                     'references/modular-graphs.md', 'references/visualization-template.md',
+                     'references/modular-graphs.md', 'references/update-graph.md',
+                     'references/visualization-template.md',
                      'references/visualization-tools.md'):
             self.write('shared/' + name, 'source: ' + name)
         self.write('LICENSE', 'license')

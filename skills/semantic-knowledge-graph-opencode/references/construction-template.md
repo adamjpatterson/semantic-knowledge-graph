@@ -32,6 +32,14 @@ contents, unless explicitly requested.**
 A node need not link outside the graph to be meaningful; its description and
 relationships within the graph may be sufficient.
 
+## Headers
+
+Record the resource and scope in concise Turtle `# Resource:` and `# Scope:`
+comments at the top of the graph. Describe the material covered and any selection
+rules or exclusions so future updates can discover additions and removals. Resolve
+relative resource paths from the containing graph file. For modular output, record
+these Headers in the catalog.
+
 ## Destination handling
 
 The default destination is `KNOWLEDGE.ttl`.

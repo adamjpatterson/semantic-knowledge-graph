@@ -10,9 +10,14 @@ Preserve existing user and other-agent changes. The repository graph catalog is 
 their definition dependencies. Source files determine current behavior when the
 graph and implementation disagree.
 
-Update affected documentation and repository graph entries when moving files or
-changing behavior. Keep durable maintenance decisions here so a later agent can
-resume without the original conversation.
+Update affected documentation when moving files or changing behavior. Update
+`KNOWLEDGE.ttl` and affected modules when changes alter the concepts, relationships,
+or navigation they describe. Keep descriptions concise and verify them against
+current sources. Routine wording, formatting, and commit-history changes do not
+require graph updates.
+
+Keep durable maintenance decisions here so a later agent can resume without the
+original conversation.
 
 ## Environment
 

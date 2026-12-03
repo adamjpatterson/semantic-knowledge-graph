@@ -40,8 +40,9 @@ Each skill package contains these components:
 
 | Component                              | Purpose                                                           |
 | -------------------------------------- | ----------------------------------------------------------------- |
-| `SKILL.md`                             | Instructions for creating and visualizing a knowledge graph       |
+| `SKILL.md`                             | Instructions for creating, updating, and visualizing a graph       |
 | `references/construction-template.md`  | Prompt template for graph construction                            |
+| `references/update-graph.md`           | Guidance for revising existing single or modular graphs           |
 | `references/modular-graphs.md`         | Instructions for optional catalog and module construction         |
 | `references/visualization-template.md` | Prompt template for a separate visualization task                 |
 | `references/visualization-tools.md`    | Guidance for running the Python tools                             |

@@ -1,3 +1,5 @@
+# Resource: repository rooted at ./
+# Scope: maintained skills, shared tools, documentation, development tooling, and tests; excludes generated views, installed copies, caches, and local environments.
 # Repository graph catalog, constructed December 2, 2026 from current repository sources.
 # Read this catalog first; load selected graphs and their definition dependencies.
 @prefix cat: <urn:semantic-knowledge-graph:catalog:> .
@@ -22,9 +24,9 @@ cat:Reasoning a cat:Graph ;
     cat:relatedTo cat:Construction, cat:Processing, cat:Maintenance .
 cat:Construction a cat:Graph ;
     rdfs:label "Construction modes and agent context loading" ;
-    rdfs:comment "Single or modular construction, destination protection, shared identity, and platform-specific context loading." ;
+    rdfs:comment "Construction and updates using resource/scope Headers; single or modular organization, shared identity, and platform-specific context loading." ;
     cat:file <knowledge/construction-and-loading.ttl> ;
-    cat:subject kg:Construction, kg:ModularConstruction, kg:GraphLoading ;
+    cat:subject kg:Construction, kg:ModularConstruction, kg:GraphUpdate, kg:GraphHeaders, kg:GraphLoading ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Reasoning, cat:Processing, cat:Visualization, cat:Maintenance .
 cat:Processing a cat:Graph ;

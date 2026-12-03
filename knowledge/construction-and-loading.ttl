@@ -6,8 +6,8 @@
 kg:Construction a kg:Workflow ; rdfs:label "Construct a source-grounded graph" ;
     rdfs:comment "Discover concepts and relationships from requested resources; add concise meanings, source links, and emergent vocabulary definitions." ;
     dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md>, <../docs/codex.md> ;
-    kg:uses kg:EmergentVocabulary, kg:SourceRepresentation, kg:RDFSchema ;
-    kg:provides kg:SingleGraphConstruction, kg:ModularConstruction ;
+    kg:uses kg:EmergentVocabulary, kg:SourceRepresentation, kg:RDFSchema, kg:GraphHeaders ;
+    kg:provides kg:SingleGraphConstruction, kg:ModularConstruction, kg:GraphUpdate ;
     kg:followedBy kg:Validation ; kg:constrainedBy kg:DestinationProtection .
 kg:SingleGraphConstruction a kg:Workflow ; rdfs:label "Default single connected Turtle graph" ;
     rdfs:comment "Default output: one connected Turtle graph with embedded vocabulary definitions, saved to KNOWLEDGE.ttl unless specified." ;
@@ -49,3 +49,14 @@ kg:ClaudeGraphLoading a kg:Workflow ; rdfs:label "Claude Code separate-file load
 kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode explicit read or instruction-file loading" ;
     rdfs:comment "Read separate graphs explicitly or through authorized AGENTS.md instructions. The guide targets OpenCode V2." ;
     dct:source <../docs/opencode.md> ; kg:uses kg:KnowledgeGraph, kg:OpenCodePackage ; kg:constrainedBy kg:ContextCost .
+
+kg:GraphUpdate a kg:Workflow ; rdfs:label "Revise an existing graph" ;
+    rdfs:comment "Review the recorded resource and scope unless qualified by the request; revise affected claims and definitions. Preserve identifiers where meanings persist, update changed Headers and catalog entries, and validate." ;
+    dct:source <../shared/references/update-graph.md>, <../docs/codex.md>, <../docs/claude-code.md>, <../docs/opencode.md> ;
+    kg:uses kg:Construction, kg:CrossModuleIdentity, kg:GraphHeaders ; kg:followedBy kg:Validation ;
+    kg:constrainedBy kg:DestinationProtection .
+
+kg:GraphHeaders a kg:Concept ; rdfs:label "Resource and scope Headers" ;
+    rdfs:comment "Turtle comments record the update target and selection rules; relative resource paths resolve from the containing graph file. Catalogs carry Headers for modular graphs. Preserve comments across serialization and revise the target when requested." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md>, <../shared/references/update-graph.md> ;
+    kg:uses kg:GraphUpdate, kg:GraphCatalog .

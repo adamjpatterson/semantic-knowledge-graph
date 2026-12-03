@@ -158,6 +158,32 @@ The graph provides an organization of the material to build on during the work.
 Source files remain available for detail and verification. If the investigation
 reveals an error or omission in the graph, discuss revising it as a separate task.
 
+### Update the graph
+
+The graph's **Headers** are Turtle `# Resource:` and `# Scope:` comments recording
+what it models. For modular graphs, they appear in the catalog. Relative resource
+paths resolve from the file containing the Headers.
+
+```text
+@semantic-knowledge-graph-opencode Update KNOWLEDGE.ttl.
+```
+
+The agent reviews the recorded resource and scope, including additions and removals,
+revises affected concepts and relationships, and validates the result. Identifiers
+stay stable where meanings remain the same; the organization can evolve.
+
+#### Anatomy of the update prompt
+
+| Part | Purpose |
+| --- | --- |
+| Skill invocation | Selects the installed skill using your agent's syntax |
+| Graph path | Identifies the existing graph, or the catalog for modular graphs; replace `KNOWLEDGE.ttl` with your path |
+
+You can qualify the request with a specific correction or a new resource or scope.
+The agent updates the Headers when you change the target and asks for clarification
+if it cannot determine the target. For modular graphs, it also updates catalog
+descriptions and dependencies when affected.
+
 ### Visualize the graph
 
 In a separate task, the agent reads the saved graph and exports the requested views. You

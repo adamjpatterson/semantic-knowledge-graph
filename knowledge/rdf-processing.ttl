@@ -4,51 +4,51 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 
 kg:GraphIO a kg:Component ; rdfs:label "Shared graph_io.py" ;
-    rdfs:comment "Local file loading, literal identity, canonical blank-node ordering, labels, and resource-component traversal. These helpers are authoritative in shared/ and copied to all packages." ;
+    rdfs:comment "Shared local loading, RDF identity, canonicalization, and connectivity helpers." ;
     dct:source <../shared/scripts/graph_io.py> ;
     kg:provides kg:LocalLoading, kg:LexicalPreservation, kg:ModuleUnion, kg:ResourceConnectivity ;
     kg:requires kg:RDFLib ; kg:verifiedBy kg:GraphTests, kg:ModularTests .
 kg:LocalLoading a kg:Workflow ; rdfs:label "Load exactly the supplied local Turtle file" ;
-    rdfs:comment "Expand home paths, require a local file, use its resolved URI as the parse base, retain namespaces, and canonicalize blank nodes. Turtle is selected regardless of filename extension; linked sources and imports are not retrieved." ;
+    rdfs:comment "Parse local Turtle regardless of extension, using the resolved file URI as base; do not fetch links or imports." ;
     dct:source <../shared/scripts/graph_io.py> ; kg:implementedBy kg:GraphIO ; kg:produces kg:KnowledgeGraph ; kg:uses kg:LexicalPreservation .
 kg:LexicalPreservation a kg:Principle ; rdfs:label "Preserve distinct RDF literal spellings" ;
-    rdfs:comment "LexicalSink disables typed-literal normalization. LexicalParser captures bare integer, decimal, and exponent tokens before Python-number conversion, so spellings such as 01, 1, and +1 retain distinct RDF terms. Full datatypes and language tags remain available for export." ;
+    rdfs:comment "Preserve typed and bare numeric spellings before normalization, plus datatype and language identity." ;
     dct:source <../shared/scripts/graph_io.py>, <../dev/tests/test_graph_tools.py>, <../dev/tests/test_modular_graphs.py> ;
     kg:uses kg:CrossModuleIdentity .
 kg:ModuleUnion a kg:Workflow ; rdfs:label "Union explicit module files without merging blank-node identities" ;
-    rdfs:comment "load_graphs resolves and deduplicates input paths, loads files in sorted order, scopes each document's blank nodes before union, and canonicalizes the result. Shared IRIs and identical triples coalesce; conflicting namespace prefixes do not change full resource identity." ;
+    rdfs:comment "Union explicit files deterministically: shared IRIs and triples coalesce; blank nodes remain document-local." ;
     dct:source <../shared/scripts/graph_io.py>, <../dev/tests/test_modular_graphs.py> ;
     kg:uses kg:LocalLoading, kg:CrossModuleIdentity, kg:LexicalPreservation ;
     kg:verifiedBy kg:ModularTests .
 kg:Validation a kg:Workflow ; rdfs:label "Validate syntax and resource connectivity" ;
-    rdfs:comment "Required after construction. Validate the supplied graph for nonempty parseable Turtle and one subject-object resource component. Modular construction validates the catalog and each module separately; agents additionally check catalog file links and descriptions." ;
+    rdfs:comment "After construction, check nonempty Turtle and one resource component per file. Agents also check catalog links and descriptions." ;
     dct:source <../shared/scripts/validate_graph.py>, <../shared/references/modular-graphs.md>, <../skills/semantic-knowledge-graph-codex/SKILL.md> ;
     kg:implementedBy kg:Validator ; kg:uses kg:LocalLoading, kg:ResourceConnectivity, kg:LocalDefinitions ;
     kg:produces kg:ValidationReport ; kg:constrainedBy kg:ValidationLimits ;
     kg:verifiedBy kg:GraphTests, kg:CLITests, kg:ModularTests .
 kg:Validator a kg:Component ; rdfs:label "validate_graph.py CLI" ;
-    rdfs:comment "Accepts a local Turtle path and repeatable --namespace options; prints JSON and returns success or failure. Parsing failures also produce a failure report." ;
+    rdfs:comment "Local Turtle CLI with optional --namespace checks, JSON reports, and success/failure exit codes." ;
     dct:source <../shared/scripts/validate_graph.py> ; kg:uses kg:GraphIO ; kg:requires kg:RDFLib .
 kg:ResourceConnectivity a kg:Workflow ; rdfs:label "Traverse subject-object resource links" ;
-    rdfs:comment "URI and blank-node objects link resources in an undirected component calculation. Shared literal values do not connect their subjects; predicates alone are not traversal edges. Subjects with only literal objects still count as resources." ;
+    rdfs:comment "Traverse subject-object URI and blank-node links undirected; literals and predicate positions do not connect resources." ;
     dct:source <../shared/scripts/graph_io.py>, <../dev/tests/test_graph_tools.py> ; kg:checks kg:Connectivity .
 kg:Connectivity a kg:Constraint ; rdfs:label "One connected resource component per validated file" ;
-    rdfs:comment "The validator requires a nonempty graph and exactly one resource component. This is the implemented structural criterion, not a judgment of relationship usefulness." ;
+    rdfs:comment "Each validated file must be nonempty with one resource component; this does not measure relationship usefulness." ;
     dct:source <../shared/scripts/validate_graph.py>, <../shared/scripts/graph_io.py> .
 kg:LocalDefinitions a kg:Workflow ; rdfs:label "Optional local namespace definition check" ;
-    rdfs:comment "For requested namespace prefixes, each matching IRI must occur as a subject, including predicates and literal datatypes. Checks only the supplied graph, so a definition in another module is not automatically considered. This is not RDFS/OWL reasoning or a SHACL schema check." ;
+    rdfs:comment "For selected namespaces, require each IRI as a subject in the supplied graph; external module definitions are not loaded." ;
     dct:source <../shared/scripts/validate_graph.py>, <../shared/references/modular-graphs.md> ;
     kg:checks kg:RDFSchema ; kg:constrainedBy kg:ValidationLimits .
 kg:ValidationReport a kg:Artifact ; rdfs:label "Structural validation JSON" ;
-    rdfs:comment "Reports validity, triples, subject/object node and literal counts, resource components and sizes, undefined local terms, imports, errors, warnings, and limits. owl:imports is reported but not fetched." ;
+    rdfs:comment "JSON counts, components, undefined terms, imports, errors, warnings, and limits; imports are not fetched." ;
     dct:source <../shared/scripts/validate_graph.py> ; kg:uses kg:KnowledgeGraph .
 kg:ValidationLimits a kg:Constraint ; rdfs:label "Structural validity does not establish factual correctness" ;
-    rdfs:comment "The checks do not certify factual accuracy, coverage, execution, or OWL consistency. Agent judgment is still required for meaningful boundaries, source interpretation, catalog completeness, and relevance." ;
+    rdfs:comment "Checks structure, not factual accuracy, coverage, execution, OWL consistency, or relevance." ;
     dct:source <../shared/scripts/validate_graph.py>, <../dev/tests/README.md> .
 kg:FileProtection a kg:Constraint ; rdfs:label "Protect all export inputs and existing outputs" ;
-    rdfs:comment "Exporter preflight rejects existing output files without --force and always protects the catalog and every module input, including symlink/hard-link aliases. Outputs may not alias each other. Parse failures occur before output creation; these checks are not a general transactional filesystem guarantee." ;
+    rdfs:comment "Preflight protects catalog/module inputs and output aliases, including hard links and symlinks. Existing outputs require --force." ;
     dct:source <../shared/scripts/export_graph.py>, <../dev/tests/test_graph_tools.py>, <../dev/tests/test_modular_graphs.py> ;
     kg:constrainedBy kg:ValidationLimits .
 kg:RDFLib a kg:Dependency ; rdfs:label "RDFLib >=7.1,<8" ;
-    rdfs:comment "Only direct Python runtime dependency of the distributed graph tools; helpers require Python 3.10+. Development adds PyYAML and Node for its tests." ;
+    rdfs:comment "Only direct runtime dependency; Python 3.10+ required. Development adds PyYAML and Node." ;
     dct:source <../shared/requirements.txt>, <../dev/requirements.txt>, <../dev/maintenance.md> .

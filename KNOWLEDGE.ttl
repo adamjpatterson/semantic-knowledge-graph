@@ -8,49 +8,49 @@
 
 cat:RepositoryCatalog a cat:Catalog ;
     rdfs:label "Semantic Knowledge Graph: modular repository map" ;
-    rdfs:comment "Select graphs by the task and the relationships below. Module descriptions link to repository sources; the catalog does not include source or module contents. Boundaries are an interpretation of the current material, not prescribed package boundaries." ;
+    rdfs:comment "Select topic graphs and required definition dependencies; follow source links for detail." ;
     dct:source <README.md>, <shared/references/modular-graphs.md> ;
     cat:hasGraph cat:Reasoning, cat:Construction, cat:Processing,
         cat:Visualization, cat:Maintenance, cat:Vocabulary .
 
 cat:Reasoning a cat:Graph ;
     rdfs:label "Reasoning, representation, and open hypotheses" ;
-    rdfs:comment "Load to understand why the skill favors emergent vocabulary, concise meaning, source links, and revisable structure; includes context cost, cross-model use, pruning, merging, and the modular tradeoff. These are hypotheses and design choices, not measured efficacy results." ;
+    rdfs:comment "Emergence, provenance, context cost, cross-model use, pruning, and merging; open hypotheses rather than measured benefits." ;
     cat:file <knowledge/reasoning.ttl> ;
     cat:subject kg:ReasoningHypothesis, kg:EmergentVocabulary, kg:Provenance ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Construction, cat:Processing, cat:Maintenance .
 cat:Construction a cat:Graph ;
     rdfs:label "Construction modes and agent context loading" ;
-    rdfs:comment "Load when constructing or revising graphs, choosing single versus modular output, protecting existing destinations, or arranging context loading for Codex, Claude Code, or OpenCode. Explains the catalog/module contract and the distinction between reading a catalog and reading its modules." ;
+    rdfs:comment "Single or modular construction, destination protection, shared identity, and platform-specific context loading." ;
     cat:file <knowledge/construction-and-loading.ttl> ;
     cat:subject kg:Construction, kg:ModularConstruction, kg:GraphLoading ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Reasoning, cat:Processing, cat:Visualization, cat:Maintenance .
 cat:Processing a cat:Graph ;
     rdfs:label "RDF identity, local loading, and structural validation" ;
-    rdfs:comment "Load for parser or validator work, lost triples, literal spellings, resource connectivity, local namespace definitions, blank-node scope, or explicit-file unions. Distinguishes source links from automatically retrieved content and graph validity from factual correctness." ;
+    rdfs:comment "Local Turtle loading, literal identity, blank-node scope, module union, and structural validation." ;
     cat:file <knowledge/rdf-processing.ttl> ;
     cat:subject kg:GraphIO, kg:Validation, kg:LexicalPreservation ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Construction, cat:Visualization, cat:Maintenance .
 cat:Visualization a cat:Graph ;
     rdfs:label "Combined exports and offline exploration" ;
-    rdfs:comment "Load for HTML/SVG/Mermaid/Markdown exports, combining catalog modules, viewer search and neighborhoods, layout semantics, output protection, and SVG download bounds. The exporter receives explicit files; the agent interprets catalog vocabulary." ;
+    rdfs:comment "Combined exports, offline viewer behavior, layout, and output protection." ;
     cat:file <knowledge/visualization.ttl> ;
     cat:subject kg:Visualization, kg:Exporter, kg:Viewer, kg:ModuleAssembly ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Processing, cat:Construction, cat:Maintenance .
 cat:Maintenance a cat:Graph ;
     rdfs:label "Installable packages, synchronization, and verification" ;
-    rdfs:comment "Load to edit the correct authoritative sources, maintain platform differences, synchronize package copies, run checks in dev/.venv, or assess what the tests actually establish. The three packages share tools; development remains agent-client independent." ;
+    rdfs:comment "Authoritative sources, package synchronization, development environment, verification, and milestone tags." ;
     cat:file <knowledge/packaging-and-verification.ttl> ;
     cat:subject kg:Repository, kg:Synchronization, kg:PythonSuite ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Construction, cat:Processing, cat:Visualization, cat:Reasoning .
 cat:Vocabulary a cat:Graph ;
     rdfs:label "Shared repository vocabulary" ;
-    rdfs:comment "Definitions of kg: classes and properties used by the topic graphs. Load when interpreting unfamiliar graph terms. Common meanings and stable urn:semantic-knowledge-graph: identifiers connect modules without repeating the dictionary in every file." ;
+    rdfs:comment "Shared kg: class and property definitions used by the topic graphs." ;
     cat:file <knowledge/vocabulary.ttl> ;
     cat:subject kg:Concept, kg:Workflow, kg:uses .
 

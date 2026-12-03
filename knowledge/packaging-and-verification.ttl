@@ -4,59 +4,59 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 
 kg:Repository a kg:Concept ; rdfs:label "Semantic Knowledge Graph skill repository" ;
-    rdfs:comment "Three independently installable agent packages provide source-grounded graph construction, structural validation, and optional offline visualization. Agent-managed development is separated from user-facing installation and usage guides." ;
+    rdfs:comment "Three agent-specific packages share graph construction, validation, and visualization; development lives in dev/." ;
     dct:source <../README.md>, <../AGENTS.md> ; dct:license <../LICENSE> ;
     kg:provides kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:uses kg:Development, kg:Synchronization ; kg:explores kg:ReasoningHypothesis .
 kg:CodexPackage a kg:Package ; rdfs:label "semantic-knowledge-graph-codex" ;
-    rdfs:comment "Metadata version 0.5.2. Install under personal ~/.agents/skills or project .agents/skills. Invoke with $semantic-knowledge-graph-codex; agents/openai.yaml supplies display metadata and a default creation prompt." ;
+    rdfs:comment "Version 0.5.2. Invoke with $semantic-knowledge-graph-codex; personal/project .agents/skills installation." ;
     dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-codex/agents/openai.yaml>, <../docs/codex.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:Validation, kg:Visualization ; kg:uses kg:CodexGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:ClaudePackage a kg:Package ; rdfs:label "semantic-knowledge-graph-claude-code" ;
-    rdfs:comment "Metadata version 0.5.2. Install under ~/.claude/skills or project .claude/skills. Invoke with /semantic-knowledge-graph-claude-code; installed resources use CLAUDE_SKILL_DIR. The skill retains its separate-file CLAUDE.md handling." ;
+    rdfs:comment "Version 0.5.2. Invoke with /semantic-knowledge-graph-claude-code; personal/project .claude/skills installation." ;
     dct:source <../skills/semantic-knowledge-graph-claude-code/SKILL.md>, <../docs/claude-code.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:Validation, kg:Visualization ; kg:uses kg:ClaudeGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:OpenCodePackage a kg:Package ; rdfs:label "semantic-knowledge-graph-opencode" ;
-    rdfs:comment "Metadata version 0.5.2. The guide targets OpenCode V2, including @semantic-knowledge-graph-opencode and the skill tool's reported base directory. A project installation was reported to work on November 29; that record does not establish invocation or graph-construction behavior and lacks host/model versions." ;
+    rdfs:comment "Version 0.5.2. Targets OpenCode V2; installation and invocation guidance are in the platform guide." ;
     dct:source <../skills/semantic-knowledge-graph-opencode/SKILL.md>, <../docs/opencode.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:Validation, kg:Visualization ; kg:uses kg:OpenCodeGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:Development a kg:Workflow ; rdfs:label "Client-neutral agent maintenance in dev/" ;
-    rdfs:comment "Root AGENTS.md requires reading the KNOWLEDGE.ttl catalog before substantive work, then selecting relevant modules and their declared dependencies. dev/README.md and maintenance.md guide environment setup, verification, package sources, and handoff for any agent. Preserve existing user/other-agent changes and keep maintenance details out of the main README." ;
+    rdfs:comment "Client-neutral maintenance in dev/; read relevant graph modules, verify against sources, and preserve existing changes." ;
     dct:source <../AGENTS.md>, <../dev/README.md>, <../dev/maintenance.md> ;
     kg:uses kg:DevelopmentEnvironment, kg:Synchronization, kg:PythonSuite, kg:ViewerSuite, kg:ReleaseWorkflow .
 kg:DevelopmentEnvironment a kg:Dependency ; rdfs:label "Ignored dev/.venv and Node.js" ;
-    rdfs:comment "Create a machine-local virtual environment with the selected compatible Python interpreter and install dev/requirements.txt there. Invoke it directly (Scripts/python.exe on Windows); do not alter the user's active environment. Node.js 22+ runs viewer tests with built-in modules and no npm dependencies." ;
+    rdfs:comment "Use ignored dev/.venv for Python dependencies, preserving the user environment; Node 22+ tests use built-in modules." ;
     dct:source <../dev/maintenance.md>, <../dev/requirements.txt>, <../.gitignore> ; kg:uses kg:RDFLib .
 kg:Synchronization a kg:Workflow ; rdfs:label "Synchronize authoritative shared artifacts into packages" ;
-    rdfs:comment "dev/build.py copies shared scripts/assets, runtime requirements, modular and visualization references, plus root LICENSE, into all three packages. It discovers managed scripts/assets recursively, removes obsolete managed files, excludes Python caches, rejects managed symlinks, and supports file/directory transitions. --check reports differences without writing. Platform-specific content outside the managed paths is preserved." ;
+    rdfs:comment "Copy authoritative shared artifacts into all packages; remove obsolete managed files and preserve platform-specific content. --check is read-only." ;
     dct:source <../dev/build.py>, <../dev/maintenance.md> ;
     kg:produces kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:verifiedBy kg:PackageTests, kg:SynchronizationTests .
 kg:PythonSuite a kg:Workflow ; rdfs:label "Local Python unit, CLI, and package verification" ;
-    rdfs:comment "From the repository root, run dev/.venv/bin/python -m unittest discover -s dev/tests -v. Discovery includes all three client suites. PyYAML supports metadata tests; runtime RDFLib is included through dev requirements. Python discovery does not run JavaScript tests." ;
+    rdfs:comment "Local unit, CLI, and platform package checks; JavaScript tests run separately." ;
     dct:source <../dev/tests/README.md>, <../dev/requirements.txt> ;
     kg:provides kg:GraphTests, kg:CLITests, kg:ModularTests, kg:PackageTests, kg:SynchronizationTests ; kg:constrainedBy kg:TestLimits .
 kg:GraphTests a kg:Workflow ; rdfs:label "RDF tool regressions" ;
-    rdfs:comment "Exercise connectivity, local definitions, typed and bare numeric lexical identity, blank-node determinism, source/import handling, export escaping, generic grouping, self-loops, output aliases, and input overwrite protection. The fixture queue is synthetic software-test material, not a reasoning evaluation." ;
+    rdfs:comment "Synthetic regressions for RDF identity, validation, escaping, layouts, and file protection." ;
     dct:source <../dev/tests/test_graph_tools.py>, <../dev/tests/fixtures/queue.ttl>, <../dev/tests/fixtures/queue-reference.md> ; kg:checks kg:GraphIO, kg:Validation, kg:Exporter .
 kg:CLITests a kg:Workflow ; rdfs:label "Public graph-tool command checks" ;
-    rdfs:comment "Run actual CLI commands from isolated directories to check exit codes, reports, paths with spaces, Turtle regardless of extension, selected/default formats, invalid inputs, and replacement behavior." ;
+    rdfs:comment "Exercise real tool commands, exit codes, paths, formats, invalid inputs, and replacement behavior." ;
     dct:source <../dev/tests/test_cli.py> ; kg:checks kg:Validator, kg:Exporter .
 kg:ModularTests a kg:Workflow ; rdfs:label "Explicit module loading and combined-export checks" ;
-    rdfs:comment "A synthetic catalog and two modules check local file links, per-file validation, shared concept identity, separate/combined exports, distinct per-document blank nodes, numeric spellings, prefix collisions, repeated paths, deterministic input ordering, catalog/module overwrite protection, and no outputs after missing/invalid module failure." ;
+    rdfs:comment "Check catalog links, per-file validity, module union identity, deterministic exports, and input protection." ;
     dct:source <../dev/tests/test_modular_graphs.py>, <../dev/tests/fixtures/modular/KNOWLEDGE.ttl>, <../dev/tests/fixtures/modular/knowledge/delivery.ttl>, <../dev/tests/fixtures/modular/knowledge/recovery.ttl> ;
     kg:checks kg:ModularConstruction, kg:GraphIO, kg:ModuleAssembly ; kg:constrainedBy kg:TestLimits .
 kg:PackageTests a kg:Workflow ; rdfs:label "Package contracts and authoritative-copy checks" ;
-    rdfs:comment "Check metadata and shared versions, local guide/skill links, platform invocation metadata, and dev/build.py --check. Graph/CLI/viewer tests exercise the Codex copy of shared code; equality checks extend that implementation coverage to other copies without simulating live clients." ;
+    rdfs:comment "Check metadata, links, versions, and shared-copy equality; no live-client simulation." ;
     dct:source <../dev/tests/test_packages.py>, <../dev/tests/skill_checks.py>, <../dev/tests/codex/test_codex_skill.py>, <../dev/tests/claude-code/test_claude_code_skill.py>, <../dev/tests/opencode/test_opencode_skill.py> ;
     kg:checks kg:Synchronization, kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:constrainedBy kg:TestLimits .
 kg:SynchronizationTests a kg:Workflow ; rdfs:label "Build CLI against miniature repositories" ;
-    rdfs:comment "Cover missing/stale/new/obsolete outputs, source failures including unreadable directories, preservation of platform-specific files, Python cache exclusion, and managed file/directory replacement including cached contents. Run in temporary repositories." ;
+    rdfs:comment "Temporary repositories test missing, stale, new, obsolete, and unreadable files plus file/directory transitions." ;
     dct:source <../dev/tests/test_sync_packages.py> ; kg:checks kg:Synchronization .
 kg:ViewerSuite a kg:Workflow ; rdfs:label "Node.js viewer unit tests" ;
-    rdfs:comment "Run node --test dev/tests/test_viewer.cjs. Tests execute JavaScript with minimal DOM substitutes for syntax, search/ranking, bounds, zoom, literals, neighborhoods, triple counts, self-loops, XML escaping, and measured export bounds with cleanup." ;
+    rdfs:comment "Node tests use DOM substitutes for search, neighborhoods, zoom, literals, loops, and SVG bounds." ;
     dct:source <../dev/tests/test_viewer.cjs>, <../dev/tests/README.md> ; kg:checks kg:Viewer ; kg:constrainedBy kg:TestLimits .
 kg:TestLimits a kg:Constraint ; rdfs:label "Software checks and empirical reasoning questions differ" ;
-    rdfs:comment "Software tests do not demonstrate graph factual accuracy, model-chosen modular boundaries, selective retrieval quality, or reasoning benefits. Real clients and instruction-file behavior need manual checks; Node substitutes do not establish browser rendering, gestures, downloads, accessibility, or readability. No CI workflow is maintained." ;
+    rdfs:comment "Software tests do not establish graph accuracy, reasoning benefits, client integration, or actual browser behavior. No CI." ;
     dct:source <../dev/tests/README.md>, <../dev/maintenance.md>, <../docs/working-hypotheses.md> .
 kg:ReleaseWorkflow a kg:Workflow ; rdfs:label "Iteration commits and milestone tags" ;
-    rdfs:comment "Installations follow main. Use commits for iteration and tags for milestones; align quoted SKILL.md metadata versions when tagging and verify locally. GitHub releases and ZIP assets are not maintained. Shared sources and package copies belong together in commits." ;
+    rdfs:comment "Install from main; group prompt changes into versioned milestone tags. Shared sources and copies commit together; no release assets." ;
     dct:source <../dev/maintenance.md> ; kg:uses kg:Synchronization, kg:PythonSuite, kg:ViewerSuite .

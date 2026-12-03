@@ -4,48 +4,48 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 
 kg:Construction a kg:Workflow ; rdfs:label "Construct a source-grounded graph" ;
-    rdfs:comment "The agent reads the requested resources, discovers concepts and relationships, supplies concise meanings and source links, then defines the introduced vocabulary. Resource scope and representation qualifications belong in the request." ;
+    rdfs:comment "Discover concepts and relationships from requested resources; add concise meanings, source links, and emergent vocabulary definitions." ;
     dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md>, <../docs/codex.md> ;
     kg:uses kg:EmergentVocabulary, kg:SourceRepresentation, kg:RDFSchema ;
     kg:provides kg:SingleGraphConstruction, kg:ModularConstruction ;
     kg:followedBy kg:Validation ; kg:constrainedBy kg:DestinationProtection .
 kg:SingleGraphConstruction a kg:Workflow ; rdfs:label "Default single connected Turtle graph" ;
-    rdfs:comment "Without a modular request, save one connected graph at the requested destination, default KNOWLEDGE.ttl. Include introduced RDF Schema definitions in that file." ;
+    rdfs:comment "Default output: one connected Turtle graph with embedded vocabulary definitions, saved to KNOWLEDGE.ttl unless specified." ;
     dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
     kg:produces kg:KnowledgeGraph ; kg:uses kg:Construction .
 kg:KnowledgeGraph a kg:Artifact ; rdfs:label "Explicit concepts and relationships" ;
-    rdfs:comment "Turtle represents a subject's meaningful structure with concise descriptions and access to supporting sources. The intended use is LLM reasoning, followed optionally by visualization as a separate task." ;
+    rdfs:comment "Explicit concepts and relationships with concise meanings and source links for LLM reasoning." ;
     dct:source <../README.md> ; kg:uses kg:Provenance ; kg:constrainedBy kg:Connectivity .
 kg:ModularConstruction a kg:Workflow ; rdfs:label "Optional catalog plus related Turtle graphs" ;
-    rdfs:comment "Requests such as Use modular graphs replace the single-file output requirement with a catalog and modules. Meaningful boundaries emerge unless user-defined; they are not arbitrary file-size or directory divisions. Common source, definition, and host destination rules still apply. During conversion, review project loading instructions that reference the graph; update them for catalog-first selective loading when authorized, or report the needed change." ;
+    rdfs:comment "Optional catalog plus connected topic graphs with emergent boundaries. When converting, update existing loading instructions if authorized; otherwise report the change needed." ;
     dct:source <../shared/references/modular-graphs.md>, <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-claude-code/SKILL.md>, <../skills/semantic-knowledge-graph-opencode/SKILL.md> ;
     kg:produces kg:GraphCatalog, kg:GraphModule ; kg:uses kg:CrossModuleIdentity ;
     kg:followedBy kg:Validation ; kg:constrainedBy kg:DestinationProtection .
 kg:GraphCatalog a kg:Artifact ; rdfs:label "Index of graph subjects and relationships" ;
-    rdfs:comment "Saved at the requested destination, default KNOWLEDGE.ttl. Describes module file links, subjects, concise meanings, relationships and definition dependencies, with a dictionary for its introduced terms. Descriptions support task-based selection without first reading module contents; required definition dependencies are distinguished from related modules offering optional context. Catalog vocabulary is not fixed by a parser contract." ;
+    rdfs:comment "Module paths, subjects, selection descriptions, and relationships. Distinguish required definitions from optional context; no fixed catalog vocabulary." ;
     dct:source <../shared/references/modular-graphs.md> ; kg:uses kg:GraphModule, kg:RDFSchema ; kg:constrainedBy kg:Connectivity .
 kg:GraphModule a kg:Artifact ; rdfs:label "Separately readable connected Turtle graph" ;
-    rdfs:comment "Defaults to knowledge/ beside the catalog. Retains cross-module relationships and shared concept identifiers; defines introduced vocabulary locally or identifies a shared-definition module as a dependency in the catalog." ;
+    rdfs:comment "Connected topic graph, normally in knowledge/, retaining shared identifiers and cross-module relationships. Vocabulary definitions may reside in a declared dependency." ;
     dct:source <../shared/references/modular-graphs.md> ; kg:uses kg:KnowledgeGraph, kg:CrossModuleIdentity ; kg:constrainedBy kg:Connectivity .
 kg:CrossModuleIdentity a kg:Principle ; rdfs:label "Consistent identifiers across graph files" ;
-    rdfs:comment "Explicit namespaces or base IRIs keep shared concepts from changing identity across directories. Blank nodes stay local to their document; using the same local blank-node spelling in different files does not establish shared identity." ;
+    rdfs:comment "Use consistent IRIs across files. Blank-node identifiers are document-local and cannot establish shared identity." ;
     dct:source <../shared/references/modular-graphs.md>, <../shared/scripts/graph_io.py> .
 kg:DestinationProtection a kg:Constraint ; rdfs:label "Respect existing destinations and host guidance files" ;
-    rdfs:comment "Ask how to handle existing affected graph files unless the user already authorized the action. Codex/OpenCode write AGENTS.md only when requested and preserve applicable guidance as valid Turtle comments or statements. Claude keeps graph data outside CLAUDE.md and adds a plain read instruction there only when requested." ;
+    rdfs:comment "Ask before changing existing graph destinations unless authorized. Codex/OpenCode preserve guidance when writing requested AGENTS.md; Claude keeps Turtle outside CLAUDE.md." ;
     dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md>, <../skills/semantic-knowledge-graph-opencode/references/construction-template.md>, <../skills/semantic-knowledge-graph-claude-code/references/construction-template.md> .
 kg:GraphLoading a kg:Workflow ; rdfs:label "Bring graph contents into agent context" ;
-    rdfs:comment "A file reference is not automatic inclusion. Read a separate Turtle file explicitly or use an authorized platform-specific instruction-file arrangement. Graph contents consume context once read." ;
+    rdfs:comment "Read graph files explicitly or through authorized platform instructions; a file reference alone does not include its contents." ;
     dct:source <../docs/codex.md>, <../docs/claude-code.md>, <../docs/opencode.md> ;
     kg:uses kg:CodexGraphLoading, kg:ClaudeGraphLoading, kg:OpenCodeGraphLoading, kg:CatalogLoading ; kg:constrainedBy kg:ContextCost .
 kg:CatalogLoading a kg:Workflow ; rdfs:label "Read the catalog and select relevant modules" ;
-    rdfs:comment "Use the agent's existing file tools to read selected modules and declared dependencies. Reading a catalog does not load its modules or remove material already in context. The skill does not introduce an automatic retrieval framework." ;
+    rdfs:comment "Read the catalog, relevant modules, and required definitions using existing file tools. Reading does not evict earlier context." ;
     dct:source <../shared/references/modular-graphs.md> ; kg:uses kg:GraphCatalog, kg:GraphModule, kg:GraphLoading .
 kg:CodexGraphLoading a kg:Workflow ; rdfs:label "Codex loading and instruction-prefix limits" ;
-    rdfs:comment "Ask Codex to read a separate graph. If the graph is explicitly saved to AGENTS.md, start a new session for instruction loading. The guide describes project_doc_max_bytes, default 32 KiB, and an optional 131072-byte configuration; caching depends on eligible matching prefixes rather than filenames." ;
+    rdfs:comment "Separate graphs require reading. Requested AGENTS.md loading starts in a new session and is subject to project_doc_max_bytes; caching depends on matching prefixes." ;
     dct:source <../docs/codex.md> ; kg:uses kg:KnowledgeGraph, kg:CodexPackage ; kg:constrainedBy kg:ContextCost .
 kg:ClaudeGraphLoading a kg:Workflow ; rdfs:label "Claude Code separate-file loading" ;
-    rdfs:comment "Read the graph explicitly, or add an authorized plain instruction in CLAUDE.md naming when to read it. Turtle @ directives can collide with imports; the guide records version-specific filename/extension observations rather than universal behavior. Read again after /clear or in a new session." ;
+    rdfs:comment "Keep Turtle outside CLAUDE.md to avoid import collisions; use explicit reads or authorized plain loading instructions. Reload after /clear or a new session." ;
     dct:source <../docs/claude-code.md> ; kg:uses kg:KnowledgeGraph, kg:ClaudePackage ; kg:constrainedBy kg:ContextCost .
 kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode explicit read or instruction-file loading" ;
-    rdfs:comment "A separate graph is not loaded just because it exists. Ask OpenCode to read it or add an authorized AGENTS.md read instruction. A graph explicitly saved to an applicable AGENTS.md uses instruction-file loading instead; the guide targets the OpenCode V2 skill interface." ;
+    rdfs:comment "Read separate graphs explicitly or through authorized AGENTS.md instructions. The guide targets OpenCode V2." ;
     dct:source <../docs/opencode.md> ; kg:uses kg:KnowledgeGraph, kg:OpenCodePackage ; kg:constrainedBy kg:ContextCost .

@@ -108,5 +108,11 @@ Use commits for iteration and tags for milestones. Before tagging, align each
 package's quoted `metadata.version` with the tag and verify the commit locally.
 Installations follow `main`; GitHub releases and ZIP assets are not maintained.
 
+Treat prompts as part of the implementation. Use a patch version for behavioral
+clarifications or corrections, and a minor version for new capabilities or substantial
+behavior changes. Formatting, typos, and user-facing documentation edits alone do not
+need a version bump. Group related prompt changes into meaningful tagged milestones
+rather than versioning every edit.
+
 The [working hypotheses](../docs/working-hypotheses.md) guide practical exploration.
 Software verification and investigation of reasoning benefits are separate activities.

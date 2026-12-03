@@ -1,0 +1,40 @@
+# Uses definitions in vocabulary.ttl; named references to workflows connect topics.
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:ReasoningHypothesis a kg:Hypothesis ; rdfs:label "Explicit structure may support LLM reasoning" ;
+    rdfs:comment "The project's open hypothesis is that explicit concepts and relationships in context may help an LLM reason across a corpus and find relevant supporting detail. Task benefit and benefit caused specifically by graph structure are distinct questions." ;
+    dct:source <../README.md>, <../docs/working-hypotheses.md> ;
+    kg:uses kg:EmergentVocabulary, kg:Provenance ; kg:constrainedBy kg:ContextCost ;
+    kg:explores kg:ModularContextTradeoff, kg:CrossModelUse, kg:PruningAndMerging, kg:PracticalExploration .
+kg:EmergentVocabulary a kg:Principle ; rdfs:label "Let organization emerge from the material" ;
+    rdfs:comment "Rules, timelines, examples, hierarchies, and other structures are chosen where they express the material's meaning. Definitions describe the resulting vocabulary rather than imposing a fixed domain ontology in advance." ;
+    dct:source <../docs/working-hypotheses.md>, <../skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
+    kg:uses kg:RDFSchema ; kg:provides kg:Construction .
+kg:RDFSchema a kg:Concept ; rdfs:label "RDF Schema as an embedded dictionary" ;
+    rdfs:comment "Introduced classes and properties receive definitions making their intended meanings explicit. Single graphs keep these in the same Turtle file; modular graphs may identify a shared-definition graph as a dependency." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md>, <../shared/references/modular-graphs.md> .
+kg:Provenance a kg:Principle ; rdfs:label "Sources and derived interpretations" ;
+    rdfs:comment "A concept can link to supporting files, URLs, or passages. Statements or conclusions may receive their own source or derivation relationships where useful. No mandatory provenance vocabulary or SHACL profile is imposed." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:SourceRepresentation, kg:RDFSchema .
+kg:SourceRepresentation a kg:Principle ; rdfs:label "Represent meaning and retain access to detail" ;
+    rdfs:comment "Graph descriptions are concise interpretations, not copies of full source contents. Following a source link requires retrieval; linked contents do not automatically enter context. Internal vocabulary and structural nodes can be meaningful through their descriptions and relationships alone." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md>, <../docs/working-hypotheses.md> ;
+    kg:constrainedBy kg:ContextCost .
+kg:ContextCost a kg:Constraint ; rdfs:label "Balance graph detail against context and retrieval cost" ;
+    rdfs:comment "Structure consumes tokens and can introduce distracting connections. The useful amount of meaning in context depends on task and corpus scale. File bytes are not a reliable token count." ;
+    dct:source <../docs/working-hypotheses.md>, <../docs/claude-code.md> .
+kg:ModularContextTradeoff a kg:Hypothesis ; rdfs:label "Catalog-guided loading can save context or hide connections" ;
+    rdfs:comment "A catalog keeps subjects and inter-graph relationships in context while selected modules supply detail. Connections may be missed if the catalog does not reveal a relevant module; modular output is not assumed universally better than one graph." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:ContextCost, kg:CatalogLoading, kg:GraphCatalog .
+kg:CrossModelUse a kg:Hypothesis ; rdfs:label "A larger model's graph may help a smaller model" ;
+    rdfs:comment "Organization and larger-model synthesis may both contribute to an improvement. Construction errors can transfer alongside useful knowledge." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:ReasoningHypothesis .
+kg:PruningAndMerging a kg:Concept ; rdfs:label "Preserving meaning when pruning or merging" ;
+    rdfs:comment "Connection count alone cannot identify safe removals. Merging can require reconciling different identifiers for one concept, shared identifiers with different meanings, property collisions, and differences in detail." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:CrossModuleIdentity, kg:Provenance .
+kg:PracticalExploration a kg:Workflow ; rdfs:label "Use demanding problems to explore the hypothesis" ;
+    rdfs:comment "The immediate direction is practical work requiring interacting constraints and connections across sources. Software verification and investigation of reasoning benefits are separate activities." ;
+    dct:source <../docs/working-hypotheses.md>, <../dev/maintenance.md> ;
+    kg:uses kg:ReasoningHypothesis ; kg:constrainedBy kg:TestLimits .

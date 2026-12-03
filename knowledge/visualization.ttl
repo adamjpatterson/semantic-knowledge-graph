@@ -1,0 +1,54 @@
+# Uses vocabulary.ttl. RDF parsing and union details are in rdf-processing.ttl.
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:Visualization a kg:Workflow ; rdfs:label "Optional visualization after construction and validation" ;
+    rdfs:comment "Use the ordinary visualization prompt with an existing graph path, formats, and output directory. Defaults are all supported formats and visualizations/. Generating files requires Python/RDFLib, not a browser or Mermaid installation." ;
+    dct:source <../shared/references/visualization-template.md>, <../shared/references/visualization-tools.md> ;
+    kg:implementedBy kg:Exporter ; kg:uses kg:KnowledgeGraph, kg:ModuleAssembly ;
+    kg:produces kg:HTMLView, kg:SVGView, kg:MermaidView, kg:MarkdownView ; kg:constrainedBy kg:VisualizationLimits .
+kg:Exporter a kg:Component ; rdfs:label "export_graph.py" ;
+    rdfs:comment "Outputs HTML, SVG, Mermaid, and Markdown for the supplied graph, or for an explicitly listed union of modules. Default filenames derive from the input/catalog stem; --stem and --title customize them. --formats selects outputs and --force permits replacing existing output files." ;
+    dct:source <../shared/scripts/export_graph.py>, <../shared/references/visualization-tools.md> ;
+    kg:uses kg:GraphIO, kg:Viewer, kg:DisplayLayout ; kg:requires kg:RDFLib ;
+    kg:constrainedBy kg:FileProtection ; kg:verifiedBy kg:GraphTests, kg:CLITests, kg:ModularTests .
+kg:ModuleAssembly a kg:Workflow ; rdfs:label "Agent gathers modules for a combined view" ;
+    rdfs:comment "If the requested input is a catalog, the agent reads it and resolves all its module paths. The exporter receives the catalog plus --modules files, uses the catalog for output naming/protection, and exports module contents without catalog metadata. It infers no catalog vocabulary and follows no source links. Omit --modules for a catalog-only view or use an individual module as the input." ;
+    dct:source <../shared/references/modular-graphs.md>, <../shared/references/visualization-tools.md>, <../shared/scripts/export_graph.py> ;
+    kg:uses kg:GraphCatalog, kg:GraphModule, kg:ModuleUnion ; kg:constrainedBy kg:FileProtection ; kg:verifiedBy kg:ModularTests .
+kg:HTMLView a kg:Artifact ; rdfs:label "Self-contained offline HTML" ;
+    rdfs:comment "Embeds all exported triples and full RDF term identities as JSON, escaped against script termination. Works without server, CDN, network access, or JavaScript package installation; a browser is needed to interact with the view." ;
+    dct:source <../shared/scripts/export_graph.py>, <../shared/assets/viewer.html> ; kg:uses kg:Viewer, kg:LexicalPreservation .
+kg:SVGView a kg:Artifact ; rdfs:label "Complete static SVG" ;
+    rdfs:comment "One directed edge per triple, including curved self-loops. Shortened node labels have full RDF term tooltips; edge tooltips include full predicate IRIs. XML-forbidden characters become visible Unicode escapes while the HTML dataset retains original terms." ;
+    dct:source <../shared/scripts/export_graph.py> ; kg:uses kg:DisplayLayout, kg:LexicalPreservation .
+kg:MermaidView a kg:Artifact ; rdfs:label "Mermaid source and renderer configuration" ;
+    rdfs:comment "Produces a complete .mmd flowchart with literal datatype/language identity, one edge per triple, and escaping for label syntax. Also writes .mermaid-config.json sized for graph text/edge counts. Rendering requires a compatible Mermaid host and its limits still apply." ;
+    dct:source <../shared/scripts/export_graph.py>, <../shared/references/visualization-tools.md> ; kg:constrainedBy kg:VisualizationLimits .
+kg:MarkdownView a kg:Artifact ; rdfs:label "Markdown wrapper for Mermaid" ;
+    rdfs:comment "Contains counts and a safely fenced Mermaid block with renderer configuration beside it. The HTML viewer visualizes RDF directly and does not depend on Mermaid." ;
+    dct:source <../shared/scripts/export_graph.py> ; kg:uses kg:MermaidView .
+kg:DisplayLayout a kg:Principle ; rdfs:label "Deterministic grouping is not semantic distance" ;
+    rdfs:comment "Exporter coordinates cluster by RDF type with deterministic colors and radial positions. Viewer overview/neighborhood positions use rings. Neither infers domain roles from names or represents a semantic-distance metric." ;
+    dct:source <../shared/scripts/export_graph.py>, <../shared/assets/viewer.html>, <../dev/tests/test_graph_tools.py> .
+kg:Viewer a kg:Component ; rdfs:label "Offline interactive graph viewer" ;
+    rdfs:comment "Supports pan, zoom, resource search, selected-node RDF facts, and current-view SVG export. Self-relationships use curved loops. Node radius varies by selection/view size, not proportionally to incident edge count." ;
+    dct:source <../shared/assets/viewer.html> ;
+    kg:provides kg:ViewModes, kg:ResourceSearch, kg:NodeDetails, kg:CurrentViewSVG ;
+    kg:uses kg:DisplayLayout ; kg:verifiedBy kg:ViewerSuite ; kg:constrainedBy kg:VisualizationLimits .
+kg:ViewModes a kg:Concept ; rdfs:label "Overview, neighborhood, resources, and complete views" ;
+    rdfs:comment "Overview shows up to 60 highly connected resources. Selected neighborhood shows a resource and adjacent resources; a selected literal retains its linked resources. All resources excludes literals; Complete graph includes every subject/object term and one edge per triple. Modes change visibility, not embedded graph data." ;
+    dct:source <../shared/assets/viewer.html>, <../dev/tests/test_viewer.cjs> ; kg:uses kg:HTMLView .
+kg:ResourceSearch a kg:Workflow ; rdfs:label "Search labels and RDF identifiers" ;
+    rdfs:comment "Trim whitespace and search case-insensitively across nonliteral node labels and identifiers. Exact label matches rank first, then shorter labels; show up to 40 matches and report the count. Literal values are excluded from search." ;
+    dct:source <../shared/assets/viewer.html>, <../dev/tests/test_viewer.cjs> ; kg:uses kg:NodeDetails .
+kg:NodeDetails a kg:Artifact ; rdfs:label "Selected resource or literal facts" ;
+    rdfs:comment "Shows full RDF term, type/group, and incident triple count with incoming/outgoing facts. Self-triples count once. Literal details preserve datatype and language, and linked resource buttons navigate to another neighborhood." ;
+    dct:source <../shared/assets/viewer.html>, <../dev/tests/test_viewer.cjs> ; kg:uses kg:LexicalPreservation .
+kg:CurrentViewSVG a kg:Workflow ; rdfs:label "Export the complete selected view as SVG" ;
+    rdfs:comment "Clone the current view, remove the pan/zoom transform, restore labels, measure final label/loop bounds in a hidden attached element, add padding and styles, and download SVG. Offscreen nodes remain included. Cleanup occurs even when measurement fails." ;
+    dct:source <../shared/assets/viewer.html>, <../dev/tests/test_viewer.cjs> ; kg:produces kg:SVGView ; kg:constrainedBy kg:TestLimits .
+kg:VisualizationLimits a kg:Constraint ; rdfs:label "Display and rendering limits" ;
+    rdfs:comment "Dense graphs can be unreadable as static images and expensive or impractical for Mermaid. HTML search and neighborhoods can help. Unit tests inspect data and selected JavaScript behavior, not actual browser rendering, gesture behavior, downloads, accessibility, or visual readability." ;
+    dct:source <../shared/references/visualization-tools.md>, <../dev/tests/README.md> .

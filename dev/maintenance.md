@@ -6,8 +6,9 @@ in `dev/`; keep user documentation focused on installing and using the skills.
 ## Starting or resuming work
 
 Inspect the current branch, working tree, and relevant source files before editing.
-Preserve existing user and other-agent changes. The repository graph is a navigation
-map; source files determine current behavior when the two disagree.
+Preserve existing user and other-agent changes. The repository graph catalog is a navigation map: select relevant modules and
+their definition dependencies. Source files determine current behavior when the
+graph and implementation disagree.
 
 Update affected documentation and repository graph entries when moving files or
 changing behavior. Keep durable maintenance decisions here so a later agent can
@@ -56,11 +57,18 @@ Python discovery includes all three platform suites but does not run the JavaScr
 tests. See [test coverage and limits](tests/README.md).
 There is no CI workflow or automated browser test.
 
-When changing the repository graph, also validate it:
+When changing repository knowledge, validate the catalog and run the same command
+on each module listed in its `cat:file` entries:
 
 ```bash
 dev/.venv/bin/python shared/scripts/validate_graph.py KNOWLEDGE.ttl
 ```
+
+Check that catalog file links resolve, declared subjects are described in their
+modules, and dependency entries identify existing catalog entries. Source links in
+modules resolve from `knowledge/`. Definitions live in `knowledge/vocabulary.ttl`;
+`--namespace` checks on an individual module do not load those definitions. Keep
+the catalog and affected modules together in commits.
 
 ## Package sources
 

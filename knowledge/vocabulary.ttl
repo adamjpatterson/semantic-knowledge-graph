@@ -1,0 +1,46 @@
+# Shared dictionary for the repository graphs. Topic graphs refer to these definitions.
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:Concept a rdfs:Class ; rdfs:label "Concept" ;
+    rdfs:comment "An interpretable repository idea, mechanism, or artifact." ;
+    dct:source <../docs/working-hypotheses.md> .
+kg:Artifact a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Artifact" ;
+    rdfs:comment "A graph, representation, or report produced or consumed by a workflow." .
+kg:Workflow a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Workflow" ;
+    rdfs:comment "A documented activity or executable process." .
+kg:Component a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Component" ;
+    rdfs:comment "An implementation module or viewer supporting workflows." .
+kg:Package a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Package" ;
+    rdfs:comment "An independently installable agent-specific skill distribution." .
+kg:Principle a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Principle" ;
+    rdfs:comment "A design choice governing construction or interpretation." .
+kg:Constraint a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Constraint" ;
+    rdfs:comment "A requirement, qualification, or boundary on behavior or evidence." .
+kg:Dependency a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Dependency" ;
+    rdfs:comment "Software required by repository tools or development checks." .
+kg:Hypothesis a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Hypothesis" ;
+    rdfs:comment "A revisable proposition rather than a demonstrated reasoning benefit." .
+
+kg:provides a rdf:Property ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ;
+    rdfs:label "provides" ; rdfs:comment "Offers a capability, constituent workflow, package, or view." .
+kg:uses a rdf:Property ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ;
+    rdfs:label "uses" ; rdfs:comment "Consumes, relies on, or applies another concept." .
+kg:produces a rdf:Property ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ;
+    rdfs:label "produces" ; rdfs:comment "Creates an artifact, representation, report, or package copy." .
+kg:requires a rdf:Property ; rdfs:domain kg:Concept ; rdfs:range kg:Dependency ;
+    rdfs:label "requires" ; rdfs:comment "Needs a software dependency to execute." .
+kg:implementedBy a rdf:Property ; rdfs:domain kg:Workflow ; rdfs:range kg:Component ;
+    rdfs:label "implemented by" ; rdfs:comment "Identifies the component supporting a workflow." .
+kg:constrainedBy a rdf:Property ; rdfs:domain kg:Concept ; rdfs:range kg:Constraint ;
+    rdfs:label "constrained by" ; rdfs:comment "Qualifies interpretation or behavior with a requirement or limitation." .
+kg:verifiedBy a rdf:Property ; rdfs:domain kg:Concept ; rdfs:range kg:Workflow ;
+    rdfs:label "verified by" ; rdfs:comment "Identifies software checks covering behavior within their stated limits; not proof of reasoning efficacy." .
+kg:checks a rdf:Property ; rdfs:domain kg:Workflow ; rdfs:range kg:Concept ;
+    rdfs:label "checks" ; rdfs:comment "Names an artifact, contract, or structural property examined by a workflow." .
+kg:followedBy a rdf:Property ; rdfs:domain kg:Workflow ; rdfs:range kg:Workflow ;
+    rdfs:label "followed by" ; rdfs:comment "Names the subsequent stage prescribed by the workflow." .
+kg:explores a rdf:Property ; rdfs:domain kg:Concept ; rdfs:range kg:Concept ;
+    rdfs:label "explores" ; rdfs:comment "Identifies an open research question or practical investigation." .

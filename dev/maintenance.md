@@ -1,70 +1,84 @@
 # Maintenance
 
-## Software tests
+Run the commands below from the repository root. Keep maintenance tooling and notes
+in `dev/`; keep user documentation focused on installing and using the skills.
 
-Keep development dependencies in `dev/.venv`; do not install them into the user's
-active environment. Create it with the user's selected Python interpreter (Python
-3.10+). The environment is local, ignored by Git, and recreated on each machine.
-Do not commit it or copy it between machines.
+## Environment
 
-From the repository root, create the environment once:
+Use Python 3.10+ and Node.js 22+. Python development dependencies belong in the
+Git-ignored `dev/.venv`, not the user's active environment.
+
+If the environment is absent, create it with the user's selected Python interpreter:
 
 ```bash
 python -m venv dev/.venv
 ```
 
-Then install or update dependencies and run the tests directly with its interpreter;
-activation is unnecessary. Node.js 22+ must also be available.
+Install dependencies when creating the environment or changing requirements:
 
 ```bash
 dev/.venv/bin/python -m pip install -r dev/requirements.txt
+```
+
+Invoke this interpreter directly; activation is unnecessary. On Windows, substitute
+`dev/.venv/Scripts/python.exe`. Recreate the environment on each machine rather than
+copying or committing it.
+
+`dev/requirements.txt` includes the shared runtime requirements plus PyYAML for metadata
+tests. RDFLib is the only direct Python runtime dependency. Node runs the viewer tests
+using built-in modules; there are no npm dependencies.
+
+## Verification
+
+Before pushing, run all three checks:
+
+```bash
+dev/.venv/bin/python dev/build.py --check
 dev/.venv/bin/python -m unittest discover -s dev/tests -v
 node --test dev/tests/test_viewer.cjs
 ```
 
-On Windows, use `dev/.venv/Scripts/python.exe` in place of `dev/.venv/bin/python`.
+All commands must succeed. Python discovery includes all three platform suites but
+does not run the JavaScript tests. See [test coverage and limits](tests/README.md).
+There is no CI workflow or automated browser test.
 
-Run both test commands locally before pushing changes. See
-[tests/README.md](tests/README.md) for coverage and verification limits. No browser
-is required for these checks.
-
-## Runtime dependencies
-
-Only RDFLib is a runtime dependency (`rdflib>=7.1,<8`). The generated HTML viewer works
-offline. Scripts read explicitly supplied local Turtle files and do not dereference
-source URLs or imports. Use trusted graph inputs and normal resource limits for very
-large files.
-
-## Maintaining all packages
-
-Edit common Python scripts, viewer, runtime requirements, and visualization references
-in `shared/`. The root `LICENSE` is the source for package licenses. Synchronize the
-installable copies with:
+When changing the repository graph, also validate it:
 
 ```bash
-python dev/build.py
-python dev/build.py --check
+dev/.venv/bin/python shared/scripts/validate_graph.py KNOWLEDGE.ttl
 ```
 
-`--check` reports stale, missing, or obsolete copies without changing files.
-The `scripts/` and `assets/` directories in each package are fully managed: new
-shared files are copied automatically, and obsolete package files are removed when
-synchronizing. Only the named visualization references, requirements, and license
-are managed outside those directories. The script uses
-only the Python standard library and can run from any working directory.
-Commit the shared sources and package copies together; installing a skill does not
-require running the script. Platform-specific instructions and construction templates are maintained
-separately in each package.
+## Package sources
 
-## Milestone tags
+| Content | Authoritative location |
+| --- | --- |
+| Common Python tools, viewer, runtime requirements, visualization references | `shared/` |
+| Package licenses | Root `LICENSE` |
+| Agent-specific instructions, construction templates, invocation metadata | Each package under `skills/` |
+| Build tooling, development requirements, tests | `dev/` |
 
-Use commits for iteration and tags for milestones. When tagging a version, align the
-quoted `metadata.version` in each package's `SKILL.md` with the tag and confirm both local test suites
-pass for that commit. Installations follow `main`, which can include changes since
-the last tag. GitHub releases and ZIP assets are not part of the current workflow.
+After editing shared content, synchronize the installable copies:
 
-## Practical exploration
+```bash
+dev/.venv/bin/python dev/build.py
+```
 
-Exploration will proceed through demanding applications that require reasoning across
-many interacting concepts and constraints. The [working hypotheses](../docs/working-hypotheses.md)
-record the open questions. Software tests check the tools' behavior separately.
+The build script discovers files under shared `scripts/` and `assets/`. Their package
+counterparts are fully managed: new files are copied and obsolete files removed.
+Outside those trees, only the license, requirements, and two visualization references
+listed in `build.py` are managed. Platform-specific content elsewhere is preserved.
+`--check` reports differences without writing. The script uses only the standard
+library and resolves repository paths independently of the working directory.
+
+Commit shared sources and generated package copies together. Installed packages are
+self-contained and do not require `dev/` or a build step. Edit platform-specific
+instructions separately and keep their common intent aligned.
+
+## Milestones
+
+Use commits for iteration and tags for milestones. Before tagging, align each
+package's quoted `metadata.version` with the tag and verify the commit locally.
+Installations follow `main`; GitHub releases and ZIP assets are not maintained.
+
+The [working hypotheses](../docs/working-hypotheses.md) guide practical exploration.
+Software verification and investigation of reasoning benefits are separate activities.

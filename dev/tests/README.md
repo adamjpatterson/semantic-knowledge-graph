@@ -1,49 +1,40 @@
-# Test suite
+# Tests
 
-Use the isolated environment described in [maintenance.md](../maintenance.md).
-Run from the repository root with Node.js 22+ available:
+Use the environment and verification commands in [maintenance.md](../maintenance.md).
 
-```bash
-dev/.venv/bin/python -m unittest discover -s dev/tests -v
-node --test dev/tests/test_viewer.cjs
-```
+## Coverage map
 
-On Windows, use `dev/.venv/Scripts/python.exe` for the Python command.
-
-Both commands must exit successfully. Discovery from `dev/tests` includes the
-package suites in `codex/`, `claude-code/`, and `opencode/`. The Python runner does not
-invoke or silently skip the JavaScript suite. Node.js and PyYAML are development
-requirements; graph export needs only Python and RDFLib.
-
-| Suite | Contract checked |
+| Suite | Behavior checked |
 | --- | --- |
-| `test_graph_tools.py` | Structural validation, RDF preservation, deterministic exports, escaping, file protection, and generic display grouping |
-| `test_cli.py` | Public command exit codes and JSON reports, default and selected outputs, paths with spaces, Turtle in `AGENTS.md`, and failure behavior |
-| `codex/test_codex_skill.py` | Codex package: supported frontmatter fields and metadata types, `agents/openai.yaml` invocation, and local links in its skill and guide |
-| `claude-code/test_claude_code_skill.py` | Claude Code package: supported frontmatter fields and metadata types, `${CLAUDE_SKILL_DIR}` paths, guide invocation, and local links in its skill and guide |
-| `opencode/test_opencode_skill.py` | OpenCode package: supported frontmatter fields and metadata types, `@`-ID invocation in the guide, and local links in its skill and guide |
-| `test_sync_packages.py` | Synchronization CLI: missing and stale copies, new shared files, obsolete managed outputs, preservation of platform-specific files, missing sources, unreadable directories, file/directory transitions, and Python cache exclusion |
-| `test_packages.py` | Cross-package: shared version, package copies matching authoritative shared sources, and local links in the root README |
-| `test_viewer.cjs` | JavaScript syntax, case-insensitive resource search, result ordering and selection, large-graph bounds calculations, search result counts, zoom scale limits, literal datatype and language display, selected-node triple counts, SVG text escaping, and self-relationship loop geometry |
+| `test_graph_tools.py` | Connectivity, local definitions, RDF identity and lexical spellings, deterministic exports, escaping, file protection, grouping, self-loops |
+| `test_cli.py` | Exit codes, JSON reports, format selection, paths with spaces, Turtle in `AGENTS.md`, invalid inputs, replacement policy |
+| `test_sync_packages.py` | Missing/stale/new/obsolete copies, platform-file preservation, source failures, file/directory transitions, Python caches |
+| `test_packages.py` | Shared versions, synchronization check, root README links |
+| `codex/test_codex_skill.py` | Frontmatter, invocation metadata, local skill and guide links |
+| `claude-code/test_claude_code_skill.py` | Frontmatter, skill-directory paths, invocation, local links |
+| `opencode/test_opencode_skill.py` | Frontmatter, skill-ID invocation, local links |
+| `test_viewer.cjs` | Syntax, resource search, ordering, large bounds, zoom, literal display and neighborhoods, triple counts, self-loops, SVG escaping and export sizing |
 
-File-writing tests use temporary directories. Fixtures are synthetic and contain
-no personal materials. Existing regressions should be retained when behavior is
-refactored; add tests for demonstrated failures or public behavior, rather than
-exact documentation wording or layout coordinates.
+The graph-tool, CLI, and viewer suites exercise the Codex package's shared code.
+Package consistency checks establish that the other packages contain identical
+copies. Platform-specific instruction tests inspect metadata and text, not live agents.
 
-The viewer unit tests execute its search and bounds functions in Node.js with
-minimal DOM substitutes. They do not verify browser rendering, pan/zoom gestures,
-SVG downloads, accessibility, or visual readability. The export tests verify
-Mermaid source generation but do not render it with Mermaid. These suites also
-do not assess graph factual accuracy or the agent's construction quality.
+## Test design
 
-Run both suites locally before pushing changes.
+Use temporary directories for file-writing tests and synthetic fixtures for source
+material. `fixtures/queue.ttl` and `fixtures/queue-reference.md` describe a fictional
+API; other tests create small graphs for specific cases.
 
-The CLI, graph-tool, and JavaScript suites exercise the Codex copy of the shared
-implementation. The package check invokes the synchronization script in `--check` mode to establish
-that all three packages contain the
-scripts and viewer from `shared/`. Run `python dev/build.py` after editing shared sources;
-add `--check` to check copies without writing files.
-Platform-specific agent behavior, including instruction-file handling, requires manual
-checks; documentation text assertions
-do not establish that behavior.
+Retain regressions when refactoring. Add tests for demonstrated failures and observable
+behavior rather than exact prose or incidental layout coordinates. The synchronization
+suite runs the real build CLI against isolated miniature repositories.
+
+## Verification limits
+
+Viewer tests execute JavaScript with minimal DOM substitutes. Browser rendering,
+gestures, actual downloads, accessibility, and visual readability require manual
+checks. Export tests inspect Mermaid source without rendering it.
+
+Live agent installation, invocation, and instruction-file loading require manual
+checks. Software tests do not establish graph factual accuracy, construction quality,
+or improved LLM reasoning.

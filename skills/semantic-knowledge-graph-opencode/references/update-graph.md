@@ -6,6 +6,9 @@ within that scope. Apply any qualifications in the request. Resolve relative res
 paths from the containing graph file. Ask for clarification only if the target cannot
 be determined from the request or Headers.
 
+Apply the construction guidance's repository discovery rules when reviewing sources,
+including explicit scope overrides and existing links to ignored files.
+
 Preserve the Headers; revise them when the user changes the resource or scope.
 RDF parsing and serialization discard comments, so retain them explicitly when
 using those tools. Apply [the construction template](construction-template.md)'s

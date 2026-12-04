@@ -235,6 +235,10 @@ tools](../skills/semantic-knowledge-graph-codex/references/visualization-tools.m
 - **Resource access:** The agent needs access to the resource or supplied materials.
 - **Scope:** The construction request or existing Headers should identify the
   resource and intended scope clearly enough for the agent to determine what to model.
+- **Repository sources:** Untracked files ignored by Git are excluded by default.
+  Tracked files remain eligible even if they match ignore patterns. Explicitly
+  requested files or directories can override this default; the Headers record the
+  selection rule and any overrides.
 - **Destination:** If none is specified, the skill uses `KNOWLEDGE.ttl`. If the
   destination already exists, the agent asks whether to update it, replace it,
   or use another path, unless the user has already specified how to proceed.

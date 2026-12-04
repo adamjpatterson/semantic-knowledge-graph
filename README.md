@@ -26,7 +26,7 @@ development of this skill.
 - [OpenCode installation and usage](docs/opencode.md)
 
 By default, the skill creates one connected graph, saved to `KNOWLEDGE.ttl`.
-Add **“Use modular graphs.”** to your request to create a catalog and related graphs
+Add “Use modular graphs” to your request to create a catalog and related graphs
 in a companion `knowledge/` directory, which an agent can load as needed. The skill
 also provides tools for visualizing both single and modular graphs.
 

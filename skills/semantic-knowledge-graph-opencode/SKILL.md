@@ -5,7 +5,7 @@ license: MIT
 compatibility: Designed for OpenCode. Python 3.10+ and RDFLib are required for validation and visualization.
 metadata:
   author: Adam Patterson
-  version: "0.6.3"
+  version: "0.6.4"
 ---
 
 # Semantic Knowledge Graph

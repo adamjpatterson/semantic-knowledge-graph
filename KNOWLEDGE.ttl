@@ -1,5 +1,6 @@
 # Resource: repository rooted at ./
 # Scope: maintained skills, shared tools, documentation, development tooling, and tests; excludes generated views, installed copies, caches, and local environments.
+# Excludes Git-ignored untracked files unless explicitly included; tracked files remain eligible within the scope above.
 # Repository graph catalog, constructed December 2, 2026 from current repository sources.
 # Read this catalog first; load selected graphs and their definition dependencies.
 @prefix cat: <urn:semantic-knowledge-graph:catalog:> .

@@ -35,7 +35,7 @@ kg:DisplayLayout a kg:Principle ; rdfs:label "Deterministic grouping is not sema
 kg:Viewer a kg:Component ; rdfs:label "Offline interactive graph viewer" ;
     rdfs:comment "Pan, zoom, search, RDF details, neighborhoods, and SVG download. Node radius reflects selection/view size, not degree." ;
     dct:source <../shared/assets/viewer.html> ;
-    kg:provides kg:ViewModes, kg:ResourceSearch, kg:NodeDetails, kg:CurrentViewSVG ;
+    kg:provides kg:ViewModes, kg:ResourceSearch, kg:NodeDetails, kg:CurrentViewSVG, kg:ViewerHelp ;
     kg:uses kg:DisplayLayout ; kg:verifiedBy kg:ViewerSuite ; kg:constrainedBy kg:VisualizationLimits .
 kg:ViewModes a kg:Concept ; rdfs:label "Overview, neighborhood, resources, and complete views" ;
     rdfs:comment "Overview: up to 60 highly connected resources. Neighborhood: selected node and neighbors. All resources: no literals. Complete: every subject/object node and triple." ;
@@ -52,3 +52,7 @@ kg:CurrentViewSVG a kg:Workflow ; rdfs:label "Export the complete selected view 
 kg:VisualizationLimits a kg:Constraint ; rdfs:label "Display and rendering limits" ;
     rdfs:comment "Dense graphs can overwhelm static/Mermaid views. Unit tests do not establish browser rendering or usability." ;
     dct:source <../shared/references/visualization-tools.md>, <../dev/tests/README.md> .
+
+kg:ViewerHelp a kg:Artifact ; rdfs:label "Collapsible in-app Help" ;
+    rdfs:comment "View meanings, search, navigation, RDF facts, and SVG download guidance remain available after node selection." ;
+    dct:source <../shared/assets/viewer.html> ; kg:uses kg:ViewModes, kg:ResourceSearch, kg:CurrentViewSVG .

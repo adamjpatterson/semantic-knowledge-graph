@@ -39,7 +39,7 @@ cat:Processing a cat:Graph ;
     cat:relatedTo cat:Construction, cat:Visualization, cat:Maintenance .
 cat:Visualization a cat:Graph ;
     rdfs:label "Combined exports and offline exploration" ;
-    rdfs:comment "Combined exports, offline viewer behavior, layout, and output protection." ;
+    rdfs:comment "Combined exports, offline viewer behavior and Help, layout, and output protection." ;
     cat:file <knowledge/visualization.ttl> ;
     cat:subject kg:Visualization, kg:Exporter, kg:Viewer, kg:ModuleAssembly ;
     cat:dependsOn cat:Vocabulary ;

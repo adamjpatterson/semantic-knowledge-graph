@@ -6,11 +6,10 @@ These notes describe the ideas guiding this project.
 
 ## Structure and emergence
 
-**The structure itself may help a large language model reason about a corpus and
-find relevant supporting detail.** A graph can bring concepts, dependencies,
-exceptions, and other relationships into context without including every source
-detail. Each corpus has its own shape; allowing the model to discover that shape
-may reveal connections that a prescribed organization would miss.
+The structure itself may help a large language model reason about a corpus and
+find relevant supporting detail. **Each corpus has its own shape**; allowing the
+model to discover that shape may reveal connections that a prescribed organization
+would miss.
 
 The skill gives the model room to develop vocabulary and organization from the
 material. Rules, timelines, examples, hierarchies, or other structures can emerge
@@ -18,30 +17,44 @@ where they express meaning. Iteration can refine that organization as understand
 develops.
 
 The current prompt asks the agent to describe introduced classes and properties
-using RDF Schema after the vocabulary emerges. These definitions are included in
-the same Turtle file and make intended meanings explicit without requiring a fixed
-domain ontology.
+using RDF Schema after the vocabulary emerges. These definitions appear alongside
+the concepts they describe, or in a shared vocabulary module for modular graphs.
+They make intended meanings explicit without requiring a fixed domain ontology.
 
 Whether a graph-assisted workflow helps accomplish a task is distinct from whether
 graph structure itself causes the benefit. The hypothesis remains open.
 
+### Open questions
+
+- Which benefits come from explicit relationships, synthesis, or additional analysis?
+- Which structures emerge usefully across different kinds of material?
+- How does iteration change the graph’s usefulness?
+
+## Practical application
+
 The immediate direction is practical use on demanding problems requiring many
 interacting constraints and connections across sources.
 
+### Open questions
+
+- Does a graph linked to accessible sources help with difficult tasks compared with
+  working from those sources directly?
+
 ## Sources and provenance
 
-The graph carries concise meanings and links to supporting files, URLs, or passages.
-Following a source link requires retrieval; the linked contents are not automatically
-included in context.
-
-**A node need not link outside the graph to be meaningful. Vocabulary definitions,
-groupings, and structural nodes may be defined entirely by their descriptions and
-relationships within the graph.**
+The nodes in the graph carry concise meanings and may link to supporting files,
+URLs, or passages. **A node need not link outside the graph to be meaningful.**
+Vocabulary definitions, groupings, _routers_, and structural nodes may be defined
+entirely by their descriptions and relationships within the graph.
 
 Provenance tells us where information came from. The graph can link a concept to a
 source or give a particular statement its own node, with links to its sources.
 **It can also show when a conclusion was drawn by combining information from
 several sources.**
+
+### Open questions
+
+- How much meaning belongs in context, and when is retrieval more useful?
 
 ## Context scale and cross-model use
 
@@ -53,6 +66,11 @@ A larger model could organize material into a graph that a smaller model then us
 An improvement could come from the organization, the larger model's synthesis, or
 both. Errors in construction could transfer as well.
 
+### Open questions
+
+- Does structured context remain useful as the corpus and graph grow?
+- Can a larger model’s graph help a smaller model reason about the material?
+
 ## Modular organization
 
 A catalog can keep the subjects and relationships of several graphs in context while
@@ -61,25 +79,27 @@ but useful connections could be missed if the catalog does not reveal when anoth
 graph is relevant. Single and modular graphs offer different ways to explore that
 balance; neither organization is assumed to improve reasoning in every task.
 
-## Pruning and merging
+### Open questions
+
+- When does selective loading from a graph catalog preserve or obscure useful
+  connections compared with reading one graph?
+
+## Pruning
 
 Pruning may reduce context cost, but removing concepts, relationships, or descriptions
 can erase important exceptions and qualifications. Connection count alone does not
 identify what can be removed without losing useful meaning.
 
+### Open questions
+
+- How does pruning change the graph’s usefulness?
+
+## Merging
+
 Merging graphs may reveal relationships across resources. It may also require
 reconciling different identifiers for the same concept, shared identifiers with
 different meanings, property collisions, and differences in detail.
 
-## Open questions
+### Open questions
 
-- Does a graph linked to accessible sources help with difficult tasks compared with
-  working from those sources directly?
-- Which benefits come from explicit relationships, synthesis, or additional analysis?
-- Which structures emerge usefully across different kinds of material?
-- How much meaning belongs in context, and when is retrieval more useful?
-- Does structured context remain useful as the corpus and graph grow?
-- Can a larger model's graph help a smaller model reason about the material?
-- How do iteration, pruning, and merging change the graph's usefulness?
-- When does selective loading from a graph catalog preserve or obscure useful
-  connections compared with reading one graph?
+- How does merging change the graph’s usefulness?

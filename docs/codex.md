@@ -1,6 +1,13 @@
 # Semantic Knowledge Graph for Codex
 
-These instructions target `main` as an installation source.
+Construct a semantic knowledge graph using Codex.
+
+## Introduction
+
+By default, the skill creates one connected graph, saved to `KNOWLEDGE.ttl`. It supports
+optionally creating a catalog and related modular graphs in a companion `knowledge/`
+directory, which an agent can load as needed. It also provides tools for visualizing
+both single and modular graphs.
 
 ## Install the skill
 
@@ -49,11 +56,11 @@ Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]
 
 #### Anatomy of the creation prompt
 
-| Part             | Example                               | Purpose                                                                                              |
-| ---------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                               |
-| Resource         | `[resource]`                          | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
-| Destination      | `Save it to [destination]`            | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
+| Part | Example | Purpose |
+| ------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent |
+| Resource | `[resource]` | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
+| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 | Graph organization | `Use modular graphs.` | Optionally creates a catalog and related graphs; one graph is the default |
 
 #### Examples
@@ -68,7 +75,7 @@ Or, using a short page about the history of the Web:
 
 ### How it works
 
-#### Graph structure
+#### Default graph structure
 
 By default, the skill creates a single, connected Turtle graph to support reasoning
 by a large language model. It represents key concepts and relationships with concise descriptions
@@ -77,50 +84,41 @@ prescribed ontology. After the vocabulary emerges, the agent describes its intro
 classes and properties using RDF Schema in the same Turtle file, making their intended
 meanings explicit.
 
+#### Modular graphs
+
 With **modular graphs**, the destination holds a catalog describing the subjects,
 locations, and relationships of related Turtle graphs. Those graphs are saved in
 `knowledge/` beside the catalog unless you choose another directory:
 
 ```text
-KNOWLEDGE.ttl
-knowledge/
-  architecture.ttl
-  concurrency.ttl
-  testing.ttl
+.
+├── KNOWLEDGE.ttl
+└── knowledge/
+    ├── architecture.ttl
+    ├── concurrency.ttl
+    └── testing.ttl
 ```
 
 These names are illustrative. Boundaries emerge from the material unless you specify
 divisions. Shared concepts retain consistent identifiers across files. The catalog
 provides enough meaning to select graphs without reproducing their contents.
 
-#### Saving the graph
+### Load the graph
 
-The default destination is `KNOWLEDGE.ttl`. If the destination already exists, the
-agent asks whether to update it, replace it, or use another path, unless you have
-already specified how to proceed. For modular output, this applies to the catalog
-and affected module files.
+#### Load the graph manually
 
-The skill writes `AGENTS.md` only when explicitly requested. When an existing
-`AGENTS.md` is updated or replaced with authorization, applicable project guidance is
-preserved as Turtle comments or graph statements, keeping the complete file valid
-Turtle.
-
-#### Loading the graph
-
-For modular output, read the catalog first, then ask the agent to select and read
-graphs relevant to the task, including any dependencies described in the catalog.
-Reading the catalog does not automatically load the modules. Modules already read
-remain in the current context unless the host replaces or compacts it.
-
-For a graph saved separately, ask Codex to read it when needed:
+Ask Codex to read it when needed:
 
 > Read KNOWLEDGE.ttl in full.
 
-If you save the graph to `AGENTS.md`, start a new Codex session for it to load as
-project instructions.
+#### Load the graph using your agent's instruction mechanism
 
-Platform-specific considerations for that destination appear under [Configuration and
-troubleshooting](#configuration-and-troubleshooting).
+You can add an instruction to `AGENTS.md` asking Codex to read the graph at the
+start of a session. The skill keeps graph data in separate Turtle files.
+
+You can also manually embed the validated graph in a fenced section of `AGENTS.md`.
+Remember to update the embedded copy whenever you update `KNOWLEDGE.ttl`. Validation
+and visualization use the separate Turtle files.
 
 ### Work with the graph
 
@@ -128,10 +126,6 @@ After constructing the graph and loading it into context, continue with the task
 is intended to support. For a graph of a software repository, for example:
 
 > Review this repository for bugs involving interactions between components. Use the knowledge graph to guide the investigation, consult the source files for implementation details, and verify findings with reproductions or tests where possible.
-
-The graph provides an organization of the material to build on during the work.
-Source files remain available for detail and verification. If the investigation
-reveals an error or omission in the graph, discuss revising it as a separate task.
 
 ### Update the graph
 
@@ -150,7 +144,7 @@ stay stable where meanings remain the same; the organization can evolve.
 #### Anatomy of the update prompt
 
 | Part | Purpose |
-| --- | --- |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
 | Skill invocation | Selects the installed skill using your agent's syntax |
 | Graph path | Identifies the existing graph, or the catalog for modular graphs; replace `KNOWLEDGE.ttl` with your path |
 
@@ -178,84 +172,28 @@ Use $semantic-knowledge-graph-codex to visualize [graph path] as [formats]. Save
 
 #### Anatomy of the visualization prompt
 
-| Part             | Example                               | Purpose                                                                                         |
+| Part | Example | Purpose |
 | ---------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                          |
-| Graph path       | `[graph path]`                        | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` or a Turtle-formatted `AGENTS.md` |
-| Formats          | `[formats]`                           | Chooses HTML, SVG, Mermaid, Markdown, or a combination                                          |
-| Output directory | `[output directory]`                  | Optionally chooses where to save the generated views; defaults to `visualizations/`             |
+| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` |
+| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
+| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 For example:
 
 > Use $semantic-knowledge-graph-codex to visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
-Generating the files does not require a browser. If one is available, open the HTML to
-explore the graph offline. Alternatively, use an SVG-capable viewer for the static
-diagram or a Mermaid-capable viewer for the Mermaid exports.
+Open the generated HTML file to explore the graph offline. Its **Help** section
+explains the views, search, navigation, and SVG download.
 
-The HTML viewer embeds everything it needs: no server, network access, JavaScript
-package installation, or CDN is needed. Search for an entity, click a node to inspect
-its neighbors and RDF facts, drag to pan, and scroll to zoom. Choose a view according to
-what you want to explore:
-
-| View                      | Shows                                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------ |
-| **Overview**              | Up to 60 resources with the most connections, and the relationships between them           |
-| **Selected neighborhood** | The selected node and its directly connected resources; selecting a node opens this view   |
-| **All resources**         | Every nonliteral subject/object node and the relationships between those nodes             |
-| **Complete graph**        | Every subject/object node, including literal values, with one directed edge per RDF triple |
-
-Literal values include text, numbers, and dates. All triples remain embedded in the
-HTML; the view changes only what is displayed. **Export view as SVG** saves all nodes
-and edges in the selected view, including those outside the visible area after panning
-or zooming. Selecting a node also shows its number of connected RDF triples in the
-details panel.
-
-Output filenames follow the input graph name. Existing outputs require an explicit
-replacement request or a different output directory or filename stem.
-
-Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid `.md`,
-and Mermaid host configuration `.mermaid-config.json`, alongside HTML. The HTML
-visualizes the RDF directly and is independent of Mermaid.
-
-Large graphs may be too dense for a useful static image. Use search and local
-neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay out even
-when syntax is valid; see [visualization
-tools](../skills/semantic-knowledge-graph-codex/references/visualization-tools.md).
-
-## Assumptions and limitations
-
-- **Resource access:** The agent needs access to the resource or supplied materials.
-- **Scope:** The construction request or existing Headers should identify the
-  resource and intended scope clearly enough for the agent to determine what to model.
-- **Repository sources:** Untracked files ignored by Git are excluded by default.
-  Tracked files remain eligible even if they match ignore patterns. Explicitly
-  requested files or directories can override this default; the Headers record the
-  selection rule and any overrides.
-- **Destination:** If none is specified, the skill uses `KNOWLEDGE.ttl`. If the
-  destination already exists, the agent asks whether to update it, replace it,
-  or use another path, unless the user has already specified how to proceed.
-- **Visualization input:** The supplied graph must be Turtle, regardless of its
-  filename.
-- **Helper requirements:** Validation and visualization require Python 3.10+
-  and RDFLib in an available Python environment.
-- **Validation limits:** Structural checks do not establish factual correctness
-  or completeness.
-- **Visualization limits:** Large graphs can be difficult to read in static
-  views or impractical to render with Mermaid.
-- **LLM reasoning:** Supporting reasoning by a large language model is an
-  intended outcome, not a measured guarantee. A source link does not supply the
-  source’s contents; the graph needs enough meaning for interpretation, and the
-  agent needs access to retrieve further detail. See the
-  [working hypothesis and considerations](working-hypotheses.md).
+Alternatively, use an SVG-capable viewer for the static diagram or a Mermaid-capable
+viewer for Mermaid exports. Large graphs may be too dense for a useful static image.
 
 ## Configuration and troubleshooting
 
-### Codex
+### Manually embedding a graph in AGENTS.md
 
-#### Choosing AGENTS.md as the destination
-
-Saving the graph to `AGENTS.md` may be preferable when it should inform every session:
+A manually embedded copy can inform every session:
 Codex loads applicable `AGENTS.md` instructions at startup, placing the graph early in
 context rather than after a later file-reading tool call. Keeping that content stable
 can improve opportunities for prompt-prefix cache reuse. Caching is based on matching
@@ -264,10 +202,10 @@ hit; other included content can also be cached. See the [Codex instruction
 guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and [prompt-caching
 guide](https://developers.openai.com/api/docs/guides/prompt-caching).
 
-#### A graph saved to AGENTS.md is not fully loaded
+### An embedded graph is not fully loaded
 
 Codex's `project_doc_max_bytes` setting limits the combined instruction content loaded
-from applicable instruction files; the default is 32 KiB. A large graph saved to
+from applicable instruction files; the default is 32 KiB. A large graph embedded in
 `AGENTS.md` can exceed that limit. This is an instruction-loading limit, not a Turtle
 file-size or prompt-cache limit.
 
@@ -280,6 +218,5 @@ project_doc_max_bytes = 131072
 
 Choose a value that accommodates the graph and other applicable instructions.
 Alternatively, keep the graph in a separate Turtle file and use a short `AGENTS.md`
-instruction asking the agent to read it when needed. A reference to the file does not
-automatically include its contents in the prompt. See the [Codex AGENTS.md
+instruction asking the agent to read it when needed. See the [Codex AGENTS.md
 guide](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance).

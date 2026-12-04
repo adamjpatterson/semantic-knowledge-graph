@@ -1,34 +1,35 @@
 # Semantic Knowledge Graph for Claude Code
 
-These instructions target `main` as an installation source.
+Construct a semantic knowledge graph using Claude Code.
+
+## Introduction
+
+By default, the skill creates one connected graph, saved to `KNOWLEDGE.ttl`. It supports
+optionally creating a catalog and related modular graphs in a companion `knowledge/`
+directory, which an agent can load as needed. It also provides tools for visualizing
+both single and modular graphs.
 
 ## Install the skill
 
 Choose either the [user-level installation](#user-level-installation) or the
-[project-level installation](#project-level-installation) to avoid duplicate entries.
+[project-level installation](#project-level-installation). If both exist, Claude Code
+runs the user-level copy, so a project-level copy would be silently ignored.
 
 ### User-level installation
 
-For use across projects, clone this repository and copy the package into
-`~/.claude/skills/`:
+Enter this in Claude Code for use across projects:
 
-```bash
-git clone https://github.com/adamjpatterson/semantic-knowledge-graph.git
-mkdir -p "$HOME/.claude/skills"
-cp -R semantic-knowledge-graph/skills/semantic-knowledge-graph-claude-code "$HOME/.claude/skills/"
+```text
+Install the semantic-knowledge-graph-claude-code skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-claude-code, into ~/.claude/skills/semantic-knowledge-graph-claude-code. Include the complete package and preserve any existing local edits.
 ```
 
 ### Project-level installation
 
-From the destination project's root, copy the package into `.claude/skills/`:
+Open Claude Code in the destination project and enter:
 
-```bash
-mkdir -p .claude/skills
-cp -R /path/to/semantic-knowledge-graph/skills/semantic-knowledge-graph-claude-code .claude/skills/
+```text
+Install the semantic-knowledge-graph-claude-code skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-claude-code, into this project's .claude/skills/semantic-knowledge-graph-claude-code. Include the complete package and preserve any existing local edits.
 ```
-
-The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
-`references/`, `scripts/`, and `assets/`.
 
 ### Post-installation steps
 
@@ -58,11 +59,11 @@ To create a catalog and separately loadable graphs instead of one graph, add
 
 #### Anatomy of the creation prompt
 
-| Part             | Example                            | Purpose                                                                                              |
-| ---------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Skill invocation | `/semantic-knowledge-graph-claude-code` | Runs the skill; Claude may also select it automatically from a request that matches its description  |
-| Resource         | `[resource]`                       | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
-| Destination      | `Save it to [destination]`         | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                      |
+| Part | Example | Purpose |
+| ------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skill invocation | `/semantic-knowledge-graph-claude-code` | Selects the skill; invocation syntax may vary by agent |
+| Resource | `[resource]` | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
+| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
 | Graph organization | `Use modular graphs.` | Optionally creates a catalog and related graphs; one graph is the default |
 
 #### Examples
@@ -77,7 +78,7 @@ Or, using a short page about the history of the Web:
 
 ### How it works
 
-#### Graph structure
+#### Default graph structure
 
 By default, the skill creates a single, connected Turtle graph to support reasoning
 by a large language model. It represents key concepts and relationships with concise descriptions
@@ -86,57 +87,50 @@ prescribed ontology. After the vocabulary emerges, the agent describes its intro
 classes and properties using RDF Schema in the same Turtle file, making their intended
 meanings explicit.
 
+#### Modular graphs
+
 With **modular graphs**, the destination holds a catalog describing the subjects,
 locations, and relationships of related Turtle graphs. Those graphs are saved in
 `knowledge/` beside the catalog unless you choose another directory:
 
 ```text
-KNOWLEDGE.ttl
-knowledge/
-  architecture.ttl
-  concurrency.ttl
-  testing.ttl
+.
+├── KNOWLEDGE.ttl
+└── knowledge/
+    ├── architecture.ttl
+    ├── concurrency.ttl
+    └── testing.ttl
 ```
 
 These names are illustrative. Boundaries emerge from the material unless you specify
 divisions. Shared concepts retain consistent identifiers across files. The catalog
 provides enough meaning to select graphs without reproducing their contents.
 
-#### Saving the graph
+### Load the graph
 
-The default destination is `KNOWLEDGE.ttl`. If the destination already exists, the
-agent asks whether to update it, replace it, or use another path, unless you have
-already specified how to proceed. For modular output, this applies to the catalog
-and affected module files.
+#### Load the graph manually
 
-The skill keeps the graph itself outside `CLAUDE.md`. When explicitly requested, it can
-add a plain instruction there to read the separate graph file; see [Why not
-CLAUDE.md](#why-not-claudemd).
+Ask Claude Code to read it when needed:
 
-#### Loading the graph
+> Read KNOWLEDGE.ttl in full.
 
-For modular output, read the catalog first, then ask the agent to select and read
-graphs relevant to the task, including any dependencies described in the catalog.
-Reading the catalog does not automatically load the modules. Modules already read
-remain in the current context unless the host replaces or compacts it.
+#### Load the graph using your agent's instruction mechanism
 
-Claude Code does not load the graph automatically. Choose one of these:
+You can add an instruction to `CLAUDE.md` asking Claude Code to read the graph at the
+start of a session. The skill keeps graph data in separate Turtle files.
 
-- **Load it manually.** Ask Claude to read it when you need it:
+In supported sessions, Claude Code 2.1.277 and later can read `AGENTS.md`, so a
+read instruction there can also serve Codex and OpenCode. By default, this applies
+when no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working
+directory or its ancestors. The Project instructions setting can change which files
+load. See [AGENTS.md in the Claude Code memory
+guide](https://code.claude.com/docs/en/memory#agents-md).
 
-  > Read KNOWLEDGE.ttl in full.
-
-- **Add an instruction to `CLAUDE.md`.** Claude sees the instruction in every
-  session and reads the graph when it judges the graph relevant. Name the
-  situations that call for it, and write the filename without a leading `@`:
-
-  ```markdown
-  The project's knowledge graph is in KNOWLEDGE.ttl (Turtle). Read it before
-  answering questions about the project's concepts.
-  ```
-
-Either way, the graph's contents occupy context only in the session where Claude reads
-them. After `/clear` or in a new session, Claude needs to read it again.
+You can also manually embed the validated graph in a fenced section of `CLAUDE.md`.
+Claude Code does not parse `@` imports inside fenced code blocks, so Turtle directives
+there are safe. An embedded graph occupies context in every session. Remember to update
+the embedded copy whenever you update `KNOWLEDGE.ttl`. Validation and visualization use
+the separate Turtle files.
 
 ### Work with the graph
 
@@ -144,10 +138,6 @@ After constructing the graph and loading it into context, continue with the task
 is intended to support. For a graph of a software repository, for example:
 
 > Review this repository for bugs involving interactions between components. Use the knowledge graph to guide the investigation, consult the source files for implementation details, and verify findings with reproductions or tests where possible.
-
-The graph provides an organization of the material to build on during the work.
-Source files remain available for detail and verification. If the investigation
-reveals an error or omission in the graph, discuss revising it as a separate task.
 
 ### Update the graph
 
@@ -166,7 +156,7 @@ stay stable where meanings remain the same; the organization can evolve.
 #### Anatomy of the update prompt
 
 | Part | Purpose |
-| --- | --- |
+| ---------------- | -------------------------------------------------------------------------------------------------------- |
 | Skill invocation | Selects the installed skill using your agent's syntax |
 | Graph path | Identifies the existing graph, or the catalog for modular graphs; replace `KNOWLEDGE.ttl` with your path |
 
@@ -194,107 +184,36 @@ Use an existing Turtle graph as the input:
 
 #### Anatomy of the visualization prompt
 
-| Part             | Example                            | Purpose                                                                             |
-| ---------------- | ---------------------------------- | ----------------------------------------------------------------------------------- |
-| Skill invocation | `/semantic-knowledge-graph-claude-code` | Runs the skill                                                                      |
-| Graph path       | `[graph path]`                     | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl`                       |
-| Formats          | `[formats]`                        | Chooses HTML, SVG, Mermaid, Markdown, or a combination                              |
-| Output directory | `[output directory]`               | Optionally chooses where to save the generated views; defaults to `visualizations/` |
+| Part | Example | Purpose |
+| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Skill invocation | `/semantic-knowledge-graph-claude-code` | Selects the skill; invocation syntax may vary by agent |
+| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` |
+| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
+| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 For example:
 
 > /semantic-knowledge-graph-claude-code Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
 
-Generating the files does not require a browser. If one is available, open the HTML to
-explore the graph offline. Alternatively, use an SVG-capable viewer for the static
-diagram or a Mermaid-capable viewer for the Mermaid exports.
+Open the generated HTML file to explore the graph offline. Its **Help** section
+explains the views, search, navigation, and SVG download.
 
-The HTML viewer embeds everything it needs: no server, network access, JavaScript
-package installation, or CDN is needed. Search for an entity, click a node to inspect
-its neighbors and RDF facts, drag to pan, and scroll to zoom. Choose a view according to
-what you want to explore:
-
-| View                      | Shows                                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------ |
-| **Overview**              | Up to 60 resources with the most connections, and the relationships between them           |
-| **Selected neighborhood** | The selected node and its directly connected resources; selecting a node opens this view   |
-| **All resources**         | Every nonliteral subject/object node and the relationships between those nodes             |
-| **Complete graph**        | Every subject/object node, including literal values, with one directed edge per RDF triple |
-
-Literal values include text, numbers, and dates. All triples remain embedded in the
-HTML; the view changes only what is displayed. **Export view as SVG** saves all nodes
-and edges in the selected view, including those outside the visible area after panning
-or zooming. Selecting a node also shows its number of connected RDF triples in the
-details panel.
-
-Output filenames follow the input graph name. Existing outputs require an explicit
-replacement request or a different output directory or filename stem.
-
-Available exports include a complete static SVG, Mermaid `.mmd`, fenced Mermaid `.md`,
-and Mermaid host configuration `.mermaid-config.json`, alongside HTML. The HTML
-visualizes the RDF directly and is independent of Mermaid.
-
-Large graphs may be too dense for a useful static image. Use search and local
-neighborhoods in HTML. Mermaid has host size limits and can be expensive to lay out even
-when syntax is valid; see [visualization
-tools](../skills/semantic-knowledge-graph-claude-code/references/visualization-tools.md).
-
-## Assumptions and limitations
-
-- **Resource access:** The agent needs access to the resource or supplied materials.
-- **Scope:** The construction request or existing Headers should identify the
-  resource and intended scope clearly enough for the agent to determine what to model.
-- **Repository sources:** Untracked files ignored by Git are excluded by default.
-  Tracked files remain eligible even if they match ignore patterns. Explicitly
-  requested files or directories can override this default; the Headers record the
-  selection rule and any overrides.
-- **Destination:** If none is specified, the skill uses `KNOWLEDGE.ttl`. If the
-  destination already exists, the agent asks whether to update it, replace it,
-  or use another path, unless the user has already specified how to proceed.
-- **Visualization input:** The supplied graph must be Turtle, regardless of its
-  filename.
-- **Helper requirements:** Validation and visualization require Python 3.10+
-  and RDFLib in an available Python environment.
-- **Validation limits:** Structural checks do not establish factual correctness
-  or completeness.
-- **Visualization limits:** Large graphs can be difficult to read in static
-  views or impractical to render with Mermaid.
-- **LLM reasoning:** Supporting reasoning by a large language model is an
-  intended outcome, not a measured guarantee. A source link does not supply the
-  source’s contents; the graph needs enough meaning for interpretation, and the
-  agent needs access to retrieve further detail. See the
-  [working hypothesis and considerations](working-hypotheses.md).
+Alternatively, use an SVG-capable viewer for the static diagram or a Mermaid-capable
+viewer for Mermaid exports. Large graphs may be too dense for a useful static image.
 
 ## Configuration and troubleshooting
 
-### Claude Code
+### Loading through CLAUDE.md
 
-#### Why not CLAUDE.md
+Prefer a plain instruction to read `KNOWLEDGE.ttl`, without a leading `@`.
+Outside code spans and fenced blocks, Claude Code treats `@path` as a file import, so
+Turtle directives such as `@prefix` can collide with its import syntax.
 
-In `CLAUDE.md`, a word beginning with `@` imports another file (see the [Claude Code
-memory guide](https://code.claude.com/docs/en/memory)). Turtle directives such as
-`@prefix` and `@base` can therefore collide with file-import syntax. A `CLAUDE.md`
-loaded at launch also consumes context in every session, whether or not the graph is
-relevant.
+Claude Code reloads project-root `CLAUDE.md` in a new session, after `/clear`, and
+after `/compact`. Separate Turtle files are not automatically reread after clearing
+or compacting the session. Ask Claude to read the graph again when needed.
 
-An earlier check with Claude Code 2.1.287 found that a `CLAUDE.md` containing `@prefix`
-loaded normally when no file named `prefix` existed. When a file with that name was
-present alongside it, Claude Code imported its contents. This is a potential filename
-collision, not evidence that Turtle always fails to load. `@base` and language tags were
-not tested.
+### The graph is large
 
-In a check with Claude Code 2.1.332, an `@KNOWLEDGE.ttl` line in `CLAUDE.md` loaded
-nothing, while the same import of a `.txt` copy loaded its contents. That version appears
-to import only files with recognized text extensions, excluding `.ttl`; the [Claude Code
-memory guide](https://code.claude.com/docs/en/memory) does not document such a
-restriction, so other versions may differ. Importing the graph under an extension that
-loads would expose its directives to the same parsing, because imported files can
-themselves import other files. Use one of the options in [Loading the graph](#loading-the-graph) instead.
-
-#### The graph is large
-
-Reading a graph consumes context; the amount depends on its contents and the model’s
-tokenizer. File size alone does not provide a reliable token count. Large files may need
-to be read in parts, and context may later be compacted. If the graph is too large to
-read in full, ask Claude to search or query it for the parts you need, for example with
-an RDFLib SPARQL query.
+Reading a graph consumes context. If it is too large to read in full, use modular
+graphs or ask the agent to search or query it for the parts needed.

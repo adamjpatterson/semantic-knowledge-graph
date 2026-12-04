@@ -23,13 +23,6 @@ Open Codex in the destination project and enter:
 Use $skill-installer to install the semantic-knowledge-graph-codex skill from adamjpatterson/semantic-knowledge-graph, path skills/semantic-knowledge-graph-codex, using --ref main into this project's .agents/skills directory using --dest.
 ```
 
-### Manual installation
-
-Clone this repository, then copy `skills/semantic-knowledge-graph-codex/` into
-`~/.agents/skills/` for personal use or `.agents/skills/` in your project. The
-destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`, `agents/`,
-`references/`, `scripts/`, and `assets/`.
-
 ### Post-installation steps
 
 Restart Codex if the installed skill does not appear.

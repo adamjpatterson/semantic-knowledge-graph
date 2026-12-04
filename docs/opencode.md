@@ -25,19 +25,6 @@ Open OpenCode in the destination project and enter:
 Install the semantic-knowledge-graph-opencode skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-opencode, into this project's .opencode/skills/semantic-knowledge-graph-opencode. Include the complete package and preserve any existing local edits.
 ```
 
-### Manual installation
-
-Alternatively, clone this repository and copy the complete
-`skills/semantic-knowledge-graph-opencode/` folder into
-`~/.config/opencode/skills/` for personal use or `.opencode/skills/` in your project.
-
-The destination folder must contain `SKILL.md`, `LICENSE`, `requirements.txt`,
-`references/`, `scripts/`, and `assets/`.
-
-OpenCode also discovers skills in `~/.agents/skills/` and `.agents/skills/`, so
-copying the package there works as well. See the [OpenCode skills
-guide](https://opencode.ai/docs/skills/) for discovery rules and precedence.
-
 ### Post-installation steps
 
 Restart OpenCode if the installed skill does not appear.

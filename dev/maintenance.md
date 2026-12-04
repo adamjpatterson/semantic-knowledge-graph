@@ -1,55 +1,64 @@
 # Maintenance
 
-Run the commands below from the repository root. Keep maintenance tooling and notes
-in `dev/`; keep user documentation focused on installing and using the skills.
+Commands run from the repository root. Apply these instructions in any agent client.
 
-## Starting or resuming work
+## Resume work
 
-Inspect the current branch, working tree, and relevant source files before editing.
-Preserve existing user and other-agent changes. The repository graph catalog is a navigation map: select relevant modules and
-their definition dependencies. Source files determine current behavior when the
-graph and implementation disagree.
+Read root `AGENTS.md` and the `KNOWLEDGE.ttl` catalog; select task-relevant modules
+and their definition dependencies. Inspect the branch, working tree, and sources.
+Preserve existing user and other-agent edits. When graph claims disagree with source
+files, verify against the sources and correct affected claims.
 
-Update affected documentation when moving files or changing behavior. Update
-`KNOWLEDGE.ttl` and affected modules when changes alter the concepts, relationships,
-or navigation they describe. Keep descriptions concise and verify them against
-current sources. Routine wording, formatting, and commit-history changes do not
-require graph updates.
-
-Keep durable maintenance decisions here so a later agent can resume without the
-original conversation.
+Keep user guides focused on installation and usage. Put durable development decisions
+in `dev/`; report transient progress in the handoff.
 
 ## Environment
 
-Use Python 3.10+ and Node.js 22+. Python development dependencies belong in the
-Git-ignored `dev/.venv`, not the user's active environment.
-
-Check the available interpreter and Node versions. Honor the user's selected Python
-interpreter when one is specified; otherwise use an available compatible interpreter.
-If the environment is absent, create it with that interpreter (`python` below is an
-example command name):
+Use Python 3.10+ and Node.js 22+. Respect a user-selected compatible Python interpreter.
+Keep development dependencies in ignored `dev/.venv`, not the user's active environment.
+If absent, create it with the selected interpreter (`python` below is illustrative):
 
 ```bash
 python -m venv dev/.venv
-```
-
-Install dependencies when creating the environment or changing requirements:
-
-```bash
 dev/.venv/bin/python -m pip install -r dev/requirements.txt
 ```
 
-Invoke this interpreter directly; activation is unnecessary. On Windows, substitute
-`dev/.venv/Scripts/python.exe`. Recreate the environment on each machine rather than
-copying or committing it.
+Invoke that interpreter directly; activation is unnecessary. On Windows, use
+`dev/.venv/Scripts/python.exe`. Recreate environments per machine; do not copy them.
+Read environment packages only when diagnosing dependencies, not as project sources.
 
-`dev/requirements.txt` includes the shared runtime requirements plus PyYAML for metadata
-tests. RDFLib is the only direct Python runtime dependency. Node runs the viewer tests
-using built-in modules; there are no npm dependencies.
+`dev/requirements.txt` includes runtime RDFLib and development PyYAML. Reinstall
+requirements when they change or the environment is incompatible. Node tests use
+built-in modules; no npm dependencies are needed.
+
+## Authoritative sources
+
+| Content | Edit here |
+| --- | --- |
+| Shared graph tools, viewer, requirements, and shared references | `shared/` |
+| Package license | Root `LICENSE` |
+| Agent entry points, construction templates, invocation metadata | Each package under `skills/` |
+| Development tooling and tests | `dev/` |
+
+After changing managed sources, synchronize package copies:
+
+```bash
+dev/.venv/bin/python dev/build.py
+```
+
+`dev/build.py` defines managed content. It discovers files recursively in shared
+`scripts/` and `assets/`, removes obsolete managed package files, and ignores Python
+caches. Outside those trees, only explicitly listed files are managed. Preserve
+platform-specific content; keep its common intent aligned across packages.
+
+`--check` reports differences without writing. The build script uses the standard
+library and works independently of the working directory. Installed packages are
+self-contained: no development directory or build step is needed to use them.
+Commit authoritative sources and synchronized copies together.
 
 ## Verification
 
-Before pushing, run all three checks:
+Run relevant checks while working. Before pushing, run all three:
 
 ```bash
 dev/.venv/bin/python dev/build.py --check
@@ -57,67 +66,40 @@ dev/.venv/bin/python -m unittest discover -s dev/tests -v
 node --test dev/tests/test_viewer.cjs
 ```
 
-Check each command’s result and report failures or checks that could not run.
-Python discovery includes all three platform suites but does not run the JavaScript
-tests. See [test coverage and limits](tests/README.md).
-There is no CI workflow or automated browser test.
+Check every result. Python discovery includes all client suites but not JavaScript.
+[Tests](tests/README.md) maps behaviors to suites and describes their limits. There
+is no CI or automated browser test. Report checks actually performed and failures
+or unavailable checks; distinguish structural tests from live client/browser testing.
 
-When changing repository knowledge, validate the catalog and run the same command
-on each module listed in its `cat:file` entries:
+## Repository graph maintenance
+
+Update `KNOWLEDGE.ttl` and affected modules when concepts, relationships, behavior,
+or navigation change. Keep descriptions concise and source-grounded. Routine wording,
+formatting, and commit-history changes do not require graph edits.
+
+After graph edits, validate the catalog and each module in its `cat:file` entries:
 
 ```bash
 dev/.venv/bin/python shared/scripts/validate_graph.py KNOWLEDGE.ttl
 ```
 
-Check that catalog file links resolve, declared subjects are described in their
-modules, and dependency entries identify existing catalog entries. Source links in
-modules resolve from `knowledge/`. Definitions live in `knowledge/vocabulary.ttl`;
-`--namespace` checks on an individual module do not load those definitions. Keep
-the catalog and affected modules together in commits.
+Repeat with each module path. Separately check that catalog file links resolve,
+listed subjects occur in their modules, and dependencies identify existing entries.
+Source links in modules resolve from `knowledge/`. Check shared definitions across
+modules when vocabulary changes: per-file `--namespace` does not load definitions
+from `knowledge/vocabulary.ttl`. Keep affected catalog and module changes together.
 
-## Package sources
+## Commit, version, and handoff
 
-| Content | Authoritative location |
-| --- | --- |
-| Common Python tools, viewer, runtime requirements, modular and visualization references | `shared/` |
-| Package licenses | Root `LICENSE` |
-| Agent-specific instructions, construction templates, invocation metadata | Each package under `skills/` |
-| Build tooling, development requirements, tests | `dev/` |
+Follow user instructions for committing and pushing. Use commits for iteration and
+tags for milestones. Installations follow `main`; no GitHub releases or ZIP assets.
 
-After editing shared content, synchronize the installable copies:
+Prompts are implementation. Use a patch for behavioral clarifications/corrections,
+and a minor version for new capabilities or substantial behavior changes. Formatting,
+typos, and user-facing documentation alone do not need a bump. Group related prompt
+changes into milestones rather than versioning every edit. Before tagging, align all
+quoted `metadata.version` values with the tag and verify locally.
 
-```bash
-dev/.venv/bin/python dev/build.py
-```
-
-The build script discovers files under shared `scripts/` and `assets/`. Their package
-counterparts are fully managed: new files are copied and obsolete files removed.
-Outside those trees, only the license, requirements, and shared references
-listed in `dev/build.py` are managed. Platform-specific content elsewhere is preserved.
-`--check` reports differences without writing. The script uses only the standard
-library and resolves repository paths independently of the working directory.
-
-Commit shared sources and generated package copies together. Installed packages are
-self-contained and do not require `dev/` or a build step. Edit platform-specific
-instructions separately and keep their common intent aligned.
-
-## Commit and handoff
-
-Follow the user’s instructions for committing and pushing. Report the resulting
-changes, verification performed, remaining work, and commit/push status. Keep
-transient progress in the handoff rather than accumulating status files in `dev/`.
-
-## Milestones
-
-Use commits for iteration and tags for milestones. Before tagging, align each
-package's quoted `metadata.version` with the tag and verify the commit locally.
-Installations follow `main`; GitHub releases and ZIP assets are not maintained.
-
-Treat prompts as part of the implementation. Use a patch version for behavioral
-clarifications or corrections, and a minor version for new capabilities or substantial
-behavior changes. Formatting, typos, and user-facing documentation edits alone do not
-need a version bump. Group related prompt changes into meaningful tagged milestones
-rather than versioning every edit.
-
-The [working hypotheses](../docs/working-hypotheses.md) guide practical exploration.
-Software verification and investigation of reasoning benefits are separate activities.
+Report changes, review scope, verification, remaining work, and commit/push status.
+The [working hypotheses](../docs/working-hypotheses.md) guide practical exploration;
+software correctness checks do not demonstrate reasoning benefits.

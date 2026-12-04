@@ -8,7 +8,7 @@ Use the environment and verification commands in [maintenance.md](../maintenance
 | --- | --- |
 | `test_graph_tools.py` | Connectivity, local definitions, RDF identity and lexical spellings, deterministic exports, escaping, file protection, grouping, self-loops |
 | `test_modular_graphs.py` | Catalog file links, independent validation, combined module exports, shared IRIs, document-scoped blank nodes, lexical preservation, input protection, and no implicit loading |
-| `test_cli.py` | Exit codes, JSON reports, format selection, paths with spaces, Turtle in `AGENTS.md`, invalid inputs, replacement policy |
+| `test_cli.py` | Exit codes, JSON reports, format selection, paths with spaces, Turtle regardless of filename, invalid inputs, replacement policy |
 | `test_sync_packages.py` | Missing/stale/new/obsolete copies, platform-file preservation, source failures, file/directory transitions, Python caches |
 | `test_packages.py` | Shared versions, synchronization check, root README links |
 | `codex/test_codex_skill.py` | Frontmatter, invocation metadata, local skill and guide links |

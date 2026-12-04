@@ -59,8 +59,8 @@ The default destination is `KNOWLEDGE.ttl`.
 If the destination already exists, ask whether to update it, replace it, or use
 another path before writing, unless the user has already specified how to proceed.
 
-Do not save the graph itself to `CLAUDE.md`: Turtle directives such as `@prefix`
-can collide with Claude Code’s file-import syntax. If the user requests that
-destination, explain the issue and propose a Turtle path such as `KNOWLEDGE.ttl`
-instead. When explicitly requested, add a plain instruction to `CLAUDE.md` to
-read the separate graph file, preserving existing project guidance.
+Keep graph data in separate Turtle files. Do not write graph contents into agent
+instruction files such as `AGENTS.md` or `CLAUDE.md`. If requested as a graph
+destination, explain the separation and propose a Turtle file instead. A plain
+instruction to read the graph may be added or updated only when requested or
+otherwise authorized; preserve existing project guidance.

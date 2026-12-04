@@ -14,12 +14,7 @@ metadata:
 
 Use [the construction prompt](references/construction-template.md), replacing
 `[resource]` and `[destination]` with the user's choices. Default to
-`KNOWLEDGE.ttl`. Do not save the graph itself to `CLAUDE.md`. When explicitly
-requested, add a plain instruction there to read the separate graph file.
-
-After creating a graph, tell the user that later sessions do not load it
-automatically: they can ask Claude to read it, or add an instruction to
-`CLAUDE.md` to read it when relevant.
+`KNOWLEDGE.ttl`; keep graph data outside agent instruction files.
 
 When the user requests modular graphs, such as “Use modular graphs.”, apply
 [the modular instructions](references/modular-graphs.md) in place of the
@@ -35,8 +30,8 @@ Run structural validation after construction or updates to check Turtle syntax a
 connectivity, and address any reported errors before delivery.
 
 Use an available Python 3.10+ environment, respecting the user’s chosen
-environment. Install RDFLib from `${CLAUDE_SKILL_DIR}/requirements.txt` only if
-missing. Use the chosen graph path:
+environment. Check that RDFLib satisfies `${CLAUDE_SKILL_DIR}/requirements.txt`;
+install from that file if missing or incompatible. Use the chosen graph path:
 
 ```bash
 python "${CLAUDE_SKILL_DIR}/scripts/validate_graph.py" KNOWLEDGE.ttl

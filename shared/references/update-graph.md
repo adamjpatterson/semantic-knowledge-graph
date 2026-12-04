@@ -12,8 +12,8 @@ including explicit scope overrides and existing links to ignored files.
 Preserve the Headers; revise them when the user changes the resource or scope.
 RDF parsing and serialization discard comments, so retain them explicitly when
 using those tools. Apply [the construction template](construction-template.md)'s
-guidance on emergent structure, concise descriptions, source links, and host-specific
-destination handling.
+guidance on emergent structure, concise descriptions, source links, and destination
+handling.
 Apply the current construction guidance to the existing graph, including improvements
 introduced since it was created.
 

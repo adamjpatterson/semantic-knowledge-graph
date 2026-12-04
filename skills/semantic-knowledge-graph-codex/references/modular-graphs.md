@@ -43,7 +43,7 @@ When converting an existing graph to modular form, check for project instruction
 that reference it. If updating those instructions is authorized, revise them to read
 the catalog first, then relevant modules and their dependencies. Otherwise, report
 the needed change. Do not create new project loading instructions unless requested;
-retain the host-specific destination rules in the construction template.
+keep graph data outside instruction files as described in the construction template.
 
 Link the catalog and module directory and report the files checked.
 

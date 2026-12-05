@@ -1,6 +1,6 @@
 # Working hypotheses
 
-November 29, 2026 · Updated December 2, 2026
+November 29, 2026 · Updated December 5, 2026
 
 These notes describe the ideas guiding this project.
 
@@ -16,6 +16,13 @@ material. Rules, timelines, examples, hierarchies, or other structures can emerg
 where they express meaning. Iteration can refine that organization as understanding
 develops.
 
+Some nodes may help organize reasoning rather than represent concrete entities.
+We use *routers* as a working term for nodes whose relationships direct attention
+toward relevant concepts, questions, or paths through the material. For example,
+a concurrency-concerns node could connect locking, cache invalidation, and thread
+safety. This is a possible role that can emerge, not a required node type; being
+abstract alone does not make a node a router.
+
 The current prompt asks the agent to describe introduced classes and properties
 using RDF Schema after the vocabulary emerges. These definitions appear alongside
 the concepts they describe, or in a shared vocabulary module for modular graphs.
@@ -29,6 +36,8 @@ graph structure itself causes the benefit. The hypothesis remains open.
 - Which benefits come from explicit relationships, synthesis, or additional analysis?
 - Which structures emerge usefully across different kinds of material?
 - How does iteration change the graph’s usefulness?
+- When do routing nodes help a model discover useful connections, and when do they
+  add unnecessary structure?
 
 ## Practical application
 

@@ -85,9 +85,9 @@ dev/.venv/bin/python shared/scripts/validate_graph.py KNOWLEDGE.ttl
 
 Repeat with each module path. Separately check that catalog file links resolve,
 listed subjects occur in their modules, and dependencies identify existing entries.
-Source links in modules resolve from `knowledge/`. Check shared definitions across
+Source links in modules resolve from `.knowledge/`. Check shared definitions across
 modules when vocabulary changes: per-file `--namespace` does not load definitions
-from `knowledge/vocabulary.ttl`. Keep affected catalog and module changes together.
+from `.knowledge/vocabulary.ttl`. Keep affected catalog and module changes together.
 
 ## Commit, version, and handoff
 

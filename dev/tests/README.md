@@ -26,9 +26,10 @@ Platform-specific instruction tests inspect metadata and text, not live agents.
 Use temporary directories for file-writing tests and synthetic fixtures for source
 material. `fixtures/queue.ttl` and `fixtures/queue-reference.md` describe a fictional
 API. `fixtures/modular/` supplies a catalog and two related graphs for checking
-the existing tools with explicit modular inputs; these are software fixtures, not
-evaluations of model-generated segmentation. Other tests create small graphs for
-specific cases.
+the existing tools with explicit modular inputs. Temporary projects also exercise
+hidden `.knowledge/`, visible `knowledge/`, and custom module directories. These are
+software fixtures, not evaluations of model-generated segmentation. Other tests
+create small graphs for specific cases.
 
 Retain regressions when refactoring. Add tests for demonstrated failures and observable
 behavior rather than exact prose or incidental layout coordinates. The synchronization

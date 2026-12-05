@@ -37,6 +37,37 @@ class ModularGraphTests(unittest.TestCase):
                 report = validate(load_graph(path), [str(QUEUE)])
                 self.assertTrue(report['valid'], report)
 
+    def test_catalog_modules_export_from_hidden_legacy_and_custom_directories(self):
+        for location in ('.knowledge', 'knowledge', 'custom modules'):
+            with self.subTest(location=location), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                modules = root / location
+                modules.mkdir()
+                catalog = root / 'KNOWLEDGE.ttl'
+                catalog.write_text(
+                    (FIXTURE / 'KNOWLEDGE.ttl').read_text(encoding='utf-8')
+                    .replace('knowledge/', location.replace(' ', '%20') + '/'),
+                    encoding='utf-8')
+                for source in (FIXTURE / 'knowledge').glob('*.ttl'):
+                    (modules / source.name).write_bytes(source.read_bytes())
+                graph = load_graph(catalog)
+                paths = [Path(unquote(urlparse(str(file)).path))
+                         for file in graph.objects(None, CATALOG.file)]
+                self.assertEqual(len(paths), 2)
+                for path in paths:
+                    self.assertTrue(path.is_file())
+                    self.assertTrue(validate(load_graph(path))['valid'])
+                expected = load_graphs(paths)
+                result = subprocess.run(
+                    [sys.executable, str(PACKAGE / 'scripts/export_graph.py'),
+                     str(catalog), '--modules', *map(str, paths), '--formats', 'html',
+                     '--output-dir', str(root / 'views')],
+                    cwd=temp, capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                report = json.loads(result.stdout)
+                self.assertEqual(report['triples'], len(expected))
+                self.assertTrue((root / 'views/KNOWLEDGE.html').is_file())
+
     def test_shared_concept_identity_is_preserved_across_module_files(self):
         delivery = load_graph(FIXTURE / 'knowledge/delivery.ttl')
         recovery = load_graph(FIXTURE / 'knowledge/recovery.ttl')

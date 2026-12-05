@@ -6,16 +6,10 @@ within that scope. Apply any qualifications in the request. Resolve relative res
 paths from the containing graph file. Ask for clarification only if the target cannot
 be determined from the request or Headers.
 
-Apply the construction guidance's repository discovery rules when reviewing sources,
-including explicit scope overrides and existing links to ignored files.
-
 Preserve the Headers; revise them when the user changes the resource or scope.
 RDF parsing and serialization discard comments, so retain them explicitly when
-using those tools. Apply [the construction template](construction-template.md)'s
-guidance on emergent structure, concise descriptions, source links, and destination
-handling.
-Apply the current construction guidance to the existing graph, including improvements
-introduced since it was created.
+using those tools. Apply the current [construction guidance](construction-template.md),
+including source discovery, representation, and destination handling.
 
 Revise affected concepts, relationships, and definitions; remove obsolete claims
 and repair references to them. Preserve identifiers where meanings remain the same.
@@ -23,9 +17,10 @@ Allow the organization to evolve when the material warrants it. Preserve unrelat
 content unless the requested change requires broader revision.
 
 When the supplied path is a catalog, review its recorded resource and scope and
-update affected modules as well as catalog entries. Read required definition
-dependencies. Check cross-module references and update catalog descriptions, paths,
-and dependencies when affected.
+update affected modules as well as catalog entries. Follow existing catalog paths;
+relocate modules only when requested. Read required definition dependencies. Check
+cross-module references and update catalog descriptions, paths, and dependencies
+when affected.
 Follow [the modular instructions](modular-graphs.md) when changing between single
 and modular organization.
 

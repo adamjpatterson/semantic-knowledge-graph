@@ -5,7 +5,7 @@ Construct a semantic knowledge graph using Claude Code.
 ## Introduction
 
 By default, the skill creates one connected graph, saved to `KNOWLEDGE.ttl`. It supports
-optionally creating a catalog and related modular graphs in a companion `knowledge/`
+optionally creating a catalog and related modular graphs in a companion `.knowledge/`
 directory, which an agent can load as needed. It also provides tools for visualizing
 both single and modular graphs.
 
@@ -91,12 +91,12 @@ meanings explicit.
 
 With **modular graphs**, the destination holds a catalog describing the subjects,
 locations, and relationships of related Turtle graphs. Those graphs are saved in
-`knowledge/` beside the catalog unless you choose another directory:
+`.knowledge/` beside the catalog unless you choose another directory:
 
 ```text
 .
 ├── KNOWLEDGE.ttl
-└── knowledge/
+└── .knowledge/
     ├── architecture.ttl
     ├── concurrency.ttl
     └── testing.ttl

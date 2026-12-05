@@ -34,6 +34,14 @@ Use $skill-installer to install the semantic-knowledge-graph-codex skill from ad
 
 Restart Codex if the installed skill does not appear.
 
+### Update the skill
+
+Enter this in your agent:
+
+```text
+Update the installed semantic-knowledge-graph-codex skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-codex. Keep its current installation location and preserve any local edits.
+```
+
 ## Use the skill
 
 ### Create the graph

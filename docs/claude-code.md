@@ -37,6 +37,14 @@ Claude Code detects new skills in these directories during a session; if the ski
 does not appear, run `/reload-skills` or restart Claude Code. See the [Claude Code skills
 guide](https://code.claude.com/docs/en/skills).
 
+### Update the skill
+
+Enter this in your agent:
+
+```text
+Update the installed semantic-knowledge-graph-claude-code skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-claude-code. Keep its current installation location and preserve any local edits.
+```
+
 ## Use the skill
 
 ### Create the graph

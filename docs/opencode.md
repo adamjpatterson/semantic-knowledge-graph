@@ -36,6 +36,14 @@ Install the semantic-knowledge-graph-opencode skill from https://github.com/adam
 
 Restart OpenCode if the installed skill does not appear.
 
+### Update the skill
+
+Enter this in your agent:
+
+```text
+Update the installed semantic-knowledge-graph-opencode skill from https://github.com/adamjpatterson/semantic-knowledge-graph, branch main, directory skills/semantic-knowledge-graph-opencode. Keep its current installation location and preserve any local edits.
+```
+
 ## Use the skill
 
 ### Create the graph

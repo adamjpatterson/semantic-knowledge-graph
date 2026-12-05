@@ -25,7 +25,7 @@ kg:GraphCatalog a kg:Artifact ; rdfs:label "Index of graph subjects and relation
     rdfs:comment "Module paths, subjects, selection descriptions, and relationships. Distinguish required definitions from optional context; no fixed catalog vocabulary." ;
     dct:source <../shared/references/modular-graphs.md> ; kg:uses kg:GraphModule, kg:RDFSchema ; kg:constrainedBy kg:Connectivity .
 kg:GraphModule a kg:Artifact ; rdfs:label "Separately readable connected Turtle graph" ;
-    rdfs:comment "Connected topic graph, normally in knowledge/, retaining shared identifiers and cross-module relationships. Vocabulary definitions may reside in a declared dependency." ;
+    rdfs:comment "Connected topic graph, normally in .knowledge/, retaining shared identifiers and cross-module relationships. Vocabulary definitions may reside in a declared dependency." ;
     dct:source <../shared/references/modular-graphs.md> ; kg:uses kg:KnowledgeGraph, kg:CrossModuleIdentity ; kg:constrainedBy kg:Connectivity .
 kg:CrossModuleIdentity a kg:Principle ; rdfs:label "Consistent identifiers across graph files" ;
     rdfs:comment "Use consistent IRIs across files. Blank-node identifiers are document-local and cannot establish shared identity." ;
@@ -51,7 +51,7 @@ kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode explicit read or in
     dct:source <../docs/opencode.md> ; kg:uses kg:KnowledgeGraph, kg:OpenCodePackage ; kg:constrainedBy kg:ContextCost .
 
 kg:GraphUpdate a kg:Workflow ; rdfs:label "Revise an existing graph" ;
-    rdfs:comment "Review the recorded resource and scope unless qualified by the request; revise affected claims and definitions. Preserve identifiers where meanings persist, update changed Headers and catalog entries, and validate." ;
+    rdfs:comment "Review the recorded resource and scope unless qualified by the request; revise affected claims and definitions. Preserve identifiers where meanings persist; relocate modules only when requested. Update Headers and catalog entries, and validate." ;
     dct:source <../shared/references/update-graph.md>, <../docs/codex.md>, <../docs/claude-code.md>, <../docs/opencode.md> ;
     kg:uses kg:Construction, kg:CrossModuleIdentity, kg:GraphHeaders ; kg:followedBy kg:Validation ;
     kg:constrainedBy kg:DestinationProtection .

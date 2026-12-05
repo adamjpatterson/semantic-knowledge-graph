@@ -20,8 +20,8 @@ Some nodes may help organize reasoning rather than represent concrete entities.
 We use *routers* as a working term for nodes whose relationships direct attention
 toward relevant concepts, questions, or paths through the material. For example,
 a concurrency-concerns node could connect locking, cache invalidation, and thread
-safety. This is a possible role that can emerge, not a required node type; being
-abstract alone does not make a node a router.
+safety. Routing is a role that may emerge in the graph. We do not prescribe a
+router node type, and being abstract alone does not make a node a router.
 
 The current prompt asks the agent to describe introduced classes and properties
 using RDF Schema after the vocabulary emerges. These definitions appear alongside

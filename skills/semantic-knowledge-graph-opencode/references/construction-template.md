@@ -13,23 +13,14 @@ Replace square-bracket placeholders with the resource and output path.
 Let the graph’s organization emerge from the material. Include rules, timelines,
 examples, hierarchies, or other structures where they help represent its meaning.
 
-Where useful, connect concepts across the supplied materials to make implicit
-relationships explicit, while distinguishing interpretation from directly supported
+**Connect meaningfully related concepts even when the source material does not
+explicitly link them.** Distinguish inferred relationships from directly supported
 statements.
+
+Let properties emerge from the relationships they express.
 
 After the graph’s vocabulary emerges, describe its introduced classes and properties
 in the same Turtle file using RDF Schema, making their intended meanings explicit.
-
-## Repository discovery
-
-When discovering sources in a Git repository, exclude Git-ignored untracked files
-by default; tracked files remain eligible even if they match ignore patterns.
-Explicitly requested files or directories override this default within the requested
-scope. For example, `git ls-files --cached --others --exclude-standard` lists
-tracked and nonignored untracked files. Outside Git, use the requested scope without
-assuming ignore rules. Review existing links to newly ignored sources rather than
-silently removing them. Record the ignore selection rule and any intentional scope
-overrides in the graph Headers.
 
 ## Source representation
 

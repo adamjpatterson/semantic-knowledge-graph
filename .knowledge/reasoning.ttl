@@ -9,7 +9,7 @@ kg:ReasoningHypothesis a kg:Hypothesis ; rdfs:label "Explicit structure may supp
     kg:uses kg:EmergentVocabulary, kg:Provenance ; kg:constrainedBy kg:ContextCost ;
     kg:explores kg:ModularContextTradeoff, kg:CrossModelUse, kg:PruningAndMerging, kg:PracticalExploration .
 kg:EmergentVocabulary a kg:Principle ; rdfs:label "Let organization emerge from the material" ;
-    rdfs:comment "Let organization arise from the material; define the resulting vocabulary rather than impose a domain ontology." ;
+    rdfs:comment "Let organization and properties emerge from the material and relationships expressed; define the resulting vocabulary rather than impose a domain ontology." ;
     dct:source <../docs/working-hypotheses.md>, <../skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
     kg:uses kg:RDFSchema ; kg:provides kg:Construction .
 kg:RDFSchema a kg:Concept ; rdfs:label "RDF Schema as an embedded dictionary" ;

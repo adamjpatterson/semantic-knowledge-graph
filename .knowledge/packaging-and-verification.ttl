@@ -8,15 +8,15 @@ kg:Repository a kg:Concept ; rdfs:label "Semantic Knowledge Graph skill reposito
     dct:source <../README.md>, <../AGENTS.md> ; dct:license <../LICENSE> ;
     kg:provides kg:CodexPackage, kg:ClaudePackage, kg:OpenCodePackage ; kg:uses kg:Development, kg:Synchronization ; kg:explores kg:ReasoningHypothesis .
 kg:CodexPackage a kg:Package ; rdfs:label "semantic-knowledge-graph-codex" ;
-    rdfs:comment "Version 0.8.0. Invoke with $semantic-knowledge-graph-codex; personal/project .agents/skills installation." ;
+    rdfs:comment "Version 0.9.0. Invoke with $semantic-knowledge-graph-codex; personal/project .agents/skills installation." ;
     dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-codex/agents/openai.yaml>, <../docs/codex.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:GraphUpdate, kg:Validation, kg:Visualization ; kg:uses kg:CodexGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:ClaudePackage a kg:Package ; rdfs:label "semantic-knowledge-graph-claude-code" ;
-    rdfs:comment "Version 0.8.0. Invoke with /semantic-knowledge-graph-claude-code; personal/project .claude/skills installation." ;
+    rdfs:comment "Version 0.9.0. Invoke with /semantic-knowledge-graph-claude-code; personal/project .claude/skills installation." ;
     dct:source <../skills/semantic-knowledge-graph-claude-code/SKILL.md>, <../docs/claude-code.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:GraphUpdate, kg:Validation, kg:Visualization ; kg:uses kg:ClaudeGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:OpenCodePackage a kg:Package ; rdfs:label "semantic-knowledge-graph-opencode" ;
-    rdfs:comment "Version 0.8.0. Targets OpenCode V2; installation and invocation guidance are in the platform guide." ;
+    rdfs:comment "Version 0.9.0. Targets OpenCode V2; installation and invocation guidance are in the platform guide." ;
     dct:source <../skills/semantic-knowledge-graph-opencode/SKILL.md>, <../docs/opencode.md> ;
     kg:provides kg:Construction, kg:ModularConstruction, kg:GraphUpdate, kg:Validation, kg:Visualization ; kg:uses kg:OpenCodeGraphLoading ; kg:verifiedBy kg:PackageTests .
 kg:Development a kg:Workflow ; rdfs:label "Client-neutral agent maintenance in dev/" ;

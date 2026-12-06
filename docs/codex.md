@@ -62,14 +62,17 @@ To create a catalog and separately loadable graphs instead of one graph, add
 Use $semantic-knowledge-graph-codex to construct a knowledge graph of [resource]. Save it to [destination]. Use modular graphs.
 ```
 
+**Before committing or sharing a graph, review it for information you do not intend
+to disclose, including information derived from Git-ignored resources.**
+
 #### Anatomy of the creation prompt
 
-| Part | Example | Purpose |
+| Part               | Example                               | Purpose                                                                                                                                                                                                                                     |
 | ------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent |
-| Resource | `[resource]` | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
-| Destination | `Save it to [destination]` | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl` |
-| Graph organization | `Use modular graphs.` | Optionally creates a catalog and related graphs; one graph is the default |
+| Skill invocation   | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                                                                                                                                                                                      |
+| Resource           | `[resource]`                          | The material to model, such as a directory, book, documentation site, language, or API. Include any scope or representation requirements, such as “Use only this page” or “Link to source files rather than embedding their full contents.” |
+| Destination        | `Save it to [destination]`            | Optionally chooses the output path; defaults to `KNOWLEDGE.ttl`                                                                                                                                                                             |
+| Graph organization | `Use modular graphs.`                 | Optionally creates a catalog and related graphs; one graph is the default                                                                                                                                                                   |
 
 #### Examples
 
@@ -151,10 +154,10 @@ stay stable where meanings remain the same; the organization can evolve.
 
 #### Anatomy of the update prompt
 
-| Part | Purpose |
+| Part             | Purpose                                                                                                  |
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
-| Skill invocation | Selects the installed skill using your agent's syntax |
-| Graph path | Identifies the existing graph, or the catalog for modular graphs; replace `KNOWLEDGE.ttl` with your path |
+| Skill invocation | Selects the installed skill using your agent's syntax                                                    |
+| Graph path       | Identifies the existing graph, or the catalog for modular graphs; replace `KNOWLEDGE.ttl` with your path |
 
 You can qualify the request with a specific correction or a new resource or scope.
 The agent updates the Headers when you change the target and asks for clarification
@@ -180,12 +183,12 @@ Use $semantic-knowledge-graph-codex to visualize [graph path] as [formats]. Save
 
 #### Anatomy of the visualization prompt
 
-| Part | Example | Purpose |
-| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent |
-| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` |
-| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
-| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
+| Part             | Example                               | Purpose                                                                             |
+| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------------- |
+| Skill invocation | `Use $semantic-knowledge-graph-codex` | Selects the skill; invocation syntax may vary by agent                              |
+| Graph path       | `[graph path]`                        | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl`                       |
+| Formats          | `[formats]`                           | Chooses HTML, SVG, Mermaid, Markdown, or a combination                              |
+| Output directory | `[output directory]`                  | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 For example:
 

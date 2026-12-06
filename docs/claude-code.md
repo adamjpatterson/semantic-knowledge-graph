@@ -65,6 +65,9 @@ To create a catalog and separately loadable graphs instead of one graph, add
 /semantic-knowledge-graph-claude-code Construct a knowledge graph of [resource]. Save it to [destination]. Use modular graphs.
 ```
 
+**Before committing or sharing a graph, review it for information you do not intend
+to disclose, including information derived from Git-ignored resources.**
+
 #### Anatomy of the creation prompt
 
 | Part | Example | Purpose |

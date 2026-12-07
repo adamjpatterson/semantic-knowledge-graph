@@ -7,7 +7,8 @@ Commands run from the repository root. Apply these instructions in any agent cli
 Read root `AGENTS.md` and the `KNOWLEDGE.ttl` catalog; select task-relevant modules
 and their definition dependencies. Inspect the branch, working tree, and sources.
 Preserve existing user and other-agent edits. When graph claims disagree with source
-files, verify against the sources and correct affected claims.
+files, verify against the sources. Correct graph claims only during a user-requested
+or approved graph update.
 
 Keep user guides focused on installation and usage. Put durable development decisions
 in `dev/`; report transient progress in the handoff.
@@ -73,9 +74,11 @@ or unavailable checks; distinguish structural tests from live client/browser tes
 
 ## Repository graph maintenance
 
-Update `KNOWLEDGE.ttl` and affected modules when concepts, relationships, behavior,
-or navigation change. Keep descriptions concise and source-grounded. Routine wording,
-formatting, and commit-history changes do not require graph edits.
+Update `KNOWLEDGE.ttl` and affected modules only when the user requests or approves
+it. Do not refresh the graph automatically after repository changes. Suggest an
+update at a meaningful milestone or when stale graph information affects the task,
+then wait for approval. Once authorized, complete the affected catalog and module
+changes together. Keep descriptions concise and source-grounded.
 
 After graph edits, validate the catalog and each module in its `cat:file` entries:
 

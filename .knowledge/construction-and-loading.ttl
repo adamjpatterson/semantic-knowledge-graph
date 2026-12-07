@@ -51,12 +51,16 @@ kg:OpenCodeGraphLoading a kg:Workflow ; rdfs:label "OpenCode explicit read or in
     dct:source <../docs/opencode.md> ; kg:uses kg:KnowledgeGraph, kg:OpenCodePackage ; kg:constrainedBy kg:ContextCost .
 
 kg:GraphUpdate a kg:Workflow ; rdfs:label "Revise an existing graph" ;
-    rdfs:comment "Review the recorded resource and scope unless qualified by the request; revise affected claims and definitions. Preserve identifiers where meanings persist; relocate modules only when requested. Update Headers and catalog entries, and validate." ;
+    rdfs:comment "After user authorization, review the recorded resource and scope, including additions and removals. Revise affected claims, definitions, Headers, and catalog entries; retain stable identifiers and validate. One request covers affected modules." ;
     dct:source <../shared/references/update-graph.md>, <../docs/codex.md>, <../docs/claude-code.md>, <../docs/opencode.md> ;
     kg:uses kg:Construction, kg:CrossModuleIdentity, kg:GraphHeaders ; kg:followedBy kg:Validation ;
-    kg:constrainedBy kg:DestinationProtection .
+    kg:constrainedBy kg:DestinationProtection, kg:GraphUpdateAuthorization .
 
 kg:GraphHeaders a kg:Concept ; rdfs:label "Resource and scope Headers" ;
     rdfs:comment "Turtle comments record the update target and selection rules; relative resource paths resolve from the containing graph file. Catalogs carry Headers for modular graphs. Preserve comments across serialization and revise the target when requested." ;
     dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md>, <../shared/references/update-graph.md> ;
     kg:uses kg:GraphUpdate, kg:GraphCatalog .
+
+kg:GraphUpdateAuthorization a kg:Constraint ; rdfs:label "User-triggered graph maintenance" ;
+    rdfs:comment "Update only on an explicit user request or approval, not automatically after project edits. Suggest an update at a meaningful milestone or when stale information affects the task, then wait for approval." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-claude-code/SKILL.md>, <../skills/semantic-knowledge-graph-opencode/SKILL.md>, <../shared/references/update-graph.md>, <../dev/maintenance.md> .

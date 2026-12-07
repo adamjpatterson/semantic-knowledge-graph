@@ -21,7 +21,7 @@ kg:ModuleUnion a kg:Workflow ; rdfs:label "Union explicit module files without m
     kg:uses kg:LocalLoading, kg:CrossModuleIdentity, kg:LexicalPreservation ;
     kg:verifiedBy kg:ModularTests .
 kg:Validation a kg:Workflow ; rdfs:label "Validate syntax and resource connectivity" ;
-    rdfs:comment "After construction, check nonempty Turtle and one resource component per file. Agents also check catalog links and descriptions." ;
+    rdfs:comment "After construction or an authorized update, check nonempty Turtle and one resource component per file. Agents separately check catalog links, descriptions, and dependencies." ;
     dct:source <../shared/scripts/validate_graph.py>, <../shared/references/modular-graphs.md>, <../skills/semantic-knowledge-graph-codex/SKILL.md> ;
     kg:implementedBy kg:Validator ; kg:uses kg:LocalLoading, kg:ResourceConnectivity, kg:LocalDefinitions ;
     kg:produces kg:ValidationReport ; kg:constrainedBy kg:ValidationLimits ;

@@ -1,5 +1,8 @@
 # Update the graph
 
+Proceed only after the user requests or approves the update. A request covers
+the affected catalog and modules; do not ask again for each file.
+
 Read the existing file, including its Headers. By default, review the current
 material identified by `# Resource:` and `# Scope:`, including additions and removals
 within that scope. Apply any qualifications in the request. Resolve relative resource

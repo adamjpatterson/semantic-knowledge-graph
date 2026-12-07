@@ -1,6 +1,6 @@
 # Resource: repository rooted at ./
 # Scope: maintained skills, shared tools, documentation, development tooling, and tests; excludes generated views, installed copies, caches, and local environments.
-# Repository graph catalog, constructed December 2, 2026 from current repository sources.
+# Repository graph catalog, constructed December 2, 2026; reviewed December 7, 2026.
 # Read this catalog first; load selected graphs and their definition dependencies.
 @prefix cat: <urn:semantic-knowledge-graph:catalog:> .
 @prefix kg: <urn:semantic-knowledge-graph:> .
@@ -17,16 +17,16 @@ cat:RepositoryCatalog a cat:Catalog ;
 
 cat:Reasoning a cat:Graph ;
     rdfs:label "Reasoning, representation, and open hypotheses" ;
-    rdfs:comment "Emergence, provenance, context cost, cross-model use, pruning, and merging; open hypotheses rather than measured benefits." ;
+    rdfs:comment "Emergent vocabulary and routing roles, provenance, context scale, cross-model use, pruning, and merging; open hypotheses." ;
     cat:file <.knowledge/reasoning.ttl> ;
-    cat:subject kg:ReasoningHypothesis, kg:EmergentVocabulary, kg:Provenance ;
+    cat:subject kg:ReasoningHypothesis, kg:EmergentVocabulary, kg:ReasoningRouter, kg:Provenance ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Construction, cat:Processing, cat:Maintenance .
 cat:Construction a cat:Graph ;
     rdfs:label "Construction modes and agent context loading" ;
-    rdfs:comment "Construction and updates using resource/scope Headers; single or modular organization, shared identity, and platform-specific context loading." ;
+    rdfs:comment "Construction and user-authorized updates using resource/scope Headers; single or modular organization, shared identity, and platform-specific context loading." ;
     cat:file <.knowledge/construction-and-loading.ttl> ;
-    cat:subject kg:Construction, kg:ModularConstruction, kg:GraphUpdate, kg:GraphHeaders, kg:GraphLoading ;
+    cat:subject kg:Construction, kg:ModularConstruction, kg:GraphUpdate, kg:GraphUpdateAuthorization, kg:GraphHeaders, kg:GraphLoading ;
     cat:dependsOn cat:Vocabulary ;
     cat:relatedTo cat:Reasoning, cat:Processing, cat:Visualization, cat:Maintenance .
 cat:Processing a cat:Graph ;

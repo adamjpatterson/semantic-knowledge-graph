@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.10+ and RDFLib are required for validation and visualization.
 metadata:
   author: Adam Patterson
-  version: "0.9.0"
+  version: "0.9.1"
 ---
 
 # Semantic Knowledge Graph
@@ -22,7 +22,10 @@ construction template's single-file output requirement. Keep its other guidance.
 
 ## Update the graph
 
-When asked to revise an existing graph, follow [the update guidance](references/update-graph.md).
+Update an existing graph only when the user explicitly requests or approves it;
+do not refresh it automatically after project changes. Suggest an update only at a
+meaningful milestone or when stale graph information affects the task, and wait for
+approval. Once authorized, follow [the update guidance](references/update-graph.md).
 
 ## Validate the graph
 

@@ -140,6 +140,10 @@ is intended to support. For a graph of a software repository, for example:
 
 ### Update the graph
 
+Graph updates require your request or approval; project edits do not trigger them
+automatically. The agent may suggest an update at a meaningful milestone or when
+stale graph information affects the task, then waits for approval.
+
 The graph's **Headers** are Turtle `# Resource:` and `# Scope:` comments recording
 what it models. For modular graphs, they appear in the catalog. Relative resource
 paths resolve from the file containing the Headers.

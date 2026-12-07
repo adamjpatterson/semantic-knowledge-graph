@@ -6,7 +6,7 @@
 kg:ReasoningHypothesis a kg:Hypothesis ; rdfs:label "Explicit structure may support LLM reasoning" ;
     rdfs:comment "Explicit structure in context may aid corpus reasoning; task benefit and benefit caused by structure are separate questions." ;
     dct:source <../README.md>, <../docs/working-hypotheses.md> ;
-    kg:uses kg:EmergentVocabulary, kg:Provenance ; kg:constrainedBy kg:ContextCost ;
+    kg:uses kg:EmergentVocabulary, kg:ReasoningRouter, kg:Provenance ; kg:constrainedBy kg:ContextCost ;
     kg:explores kg:ModularContextTradeoff, kg:CrossModelUse, kg:PruningAndMerging, kg:PracticalExploration .
 kg:EmergentVocabulary a kg:Principle ; rdfs:label "Let organization emerge from the material" ;
     rdfs:comment "Let organization and properties emerge from the material and relationships expressed; define the resulting vocabulary rather than impose a domain ontology." ;
@@ -38,3 +38,8 @@ kg:PracticalExploration a kg:Workflow ; rdfs:label "Use demanding problems to ex
     rdfs:comment "Explore demanding tasks with interacting constraints; software tests do not measure reasoning benefits." ;
     dct:source <../docs/working-hypotheses.md>, <../dev/maintenance.md> ;
     kg:uses kg:ReasoningHypothesis ; kg:constrainedBy kg:TestLimits .
+
+kg:ReasoningRouter a kg:Concept ; rdfs:label "Emergent routing role" ;
+    rdfs:comment "Relationships can direct attention toward relevant concepts, questions, and paths. Routing is an emergent role, not a required node type; abstraction alone does not establish it." ;
+    dct:source <../docs/working-hypotheses.md> ;
+    kg:uses kg:EmergentVocabulary, kg:SourceRepresentation ; kg:constrainedBy kg:ContextCost .

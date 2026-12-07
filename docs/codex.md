@@ -9,6 +9,12 @@ optionally creating a catalog and related modular graphs in a companion `.knowle
 directory, which an agent can load as needed. It also provides tools for visualizing
 both single and modular graphs.
 
+## Contents
+
+- [Install the skill](#install-the-skill)
+- [Use the skill](#use-the-skill)
+- [Configuration and troubleshooting](#configuration-and-troubleshooting)
+
 ## Install the skill
 
 Choose either the [user-level installation](#user-level-installation) or the

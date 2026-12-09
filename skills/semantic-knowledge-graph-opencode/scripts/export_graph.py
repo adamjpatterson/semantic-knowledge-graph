@@ -56,8 +56,9 @@ def graph_data(graph, title):
         label = labels[0] if labels else term_label(graph, term)
         if isinstance(term, Literal):
             label = term.n3()
-        nodes.append({'id': ids[term], 'label': label, 'term': term.n3(), 'kind': kind,
-                      'group': group, 'color': color})
+        name = 'Literal' if isinstance(term, Literal) else term_label(graph, term)
+        nodes.append({'id': ids[term], 'name': name, 'label': label, 'term': term.n3(),
+                      'kind': kind, 'group': group, 'color': color})
     # Radial clusters are a deterministic grouping, not a semantic-distance metric.
     groups = sorted({n['group'] for n in nodes})
     population = Counter(n['group'] for n in nodes)

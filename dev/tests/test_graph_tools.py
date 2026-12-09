@@ -58,6 +58,8 @@ class GraphToolsTests(unittest.TestCase):
             reconstructed.add((from_n3(data['nodes'][a]['term']), URIRef(predicate), from_n3(data['nodes'][b]['term'])))
         self.assertEqual(set(self.graph), set(reconstructed))
         self.assertEqual(len(data['edges']), len(self.graph))
+        self.assertTrue(all(node['name'] for node in data['nodes']))
+        self.assertEqual({node['name'] for node in data['nodes'] if node['kind'] == 'Literal'}, {'Literal'})
 
     def test_loading_and_export_preserve_distinct_literal_spellings(self):
         with tempfile.TemporaryDirectory() as directory:

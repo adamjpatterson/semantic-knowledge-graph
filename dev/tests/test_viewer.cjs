@@ -94,7 +94,7 @@ test('literal facts show RDF datatype and language qualifications', () => {
   const box = {children: [], replaceChildren() { this.children = []; },
     append(child) { this.children.push(child); }};
   const nodes = [
-    {label: 'Subject', term: '<urn:subject>', kind: 'Resource'},
+    {name: 'ex:subject', label: 'Subject', term: '<urn:subject>', kind: 'Resource'},
     {label: '01', term: '"01"^^<http://www.w3.org/2001/XMLSchema#integer>', kind: 'Literal'},
     {label: 'bonjour', term: '"bonjour"@fr', kind: 'Literal'},
   ];
@@ -117,8 +117,8 @@ test('details count incoming, outgoing, and self-referencing triples once each',
   const box = {children: [], replaceChildren() { this.children = []; },
     append(child) { this.children.push(child); }};
   const context = vm.createContext({
-    nodes: [{label: 'Subject', term: '<urn:subject>', kind: 'Resource'},
-      {label: 'Other', term: '<urn:other>', kind: 'Resource'}],
+    nodes: [{name: 'ex:subject', label: 'Subject', term: '<urn:subject>', kind: 'Resource'},
+      {name: 'ex:other', label: 'Other', term: '<urn:other>', kind: 'Resource'}],
     adjacency: [[0, 1, 2], [0, 1]],
     edges: [[0, 1, 'outgoing', null, 'outgoing'],
       [1, 0, 'incoming', null, 'incoming'], [0, 0, 'self', null, 'self']],
@@ -130,10 +130,12 @@ test('details count incoming, outgoing, and self-referencing triples once each',
   const end = script.indexOf('function search()', start);
   vm.runInContext(script.slice(start, end), context);
   vm.runInContext('details(0)', context);
-  assert.equal(box.children[1].textContent, 'Resource · 3 connected RDF triples');
+  assert.equal(box.children[0].textContent, 'ex:subject');
+  assert.equal(box.children[1].textContent, 'Subject');
+  assert.equal(box.children[2].textContent, 'Resource · 3 connected RDF triples');
   assert.equal(box.children.filter(child => child.className === 'fact').length, 3);
   vm.runInContext('adjacency[0] = [2]; details(0)', context);
-  assert.equal(box.children[1].textContent, 'Resource · 1 connected RDF triple');
+  assert.equal(box.children[2].textContent, 'Resource · 1 connected RDF triple');
 });
 
 test('self relationships render as loops while ordinary relationships remain lines', () => {

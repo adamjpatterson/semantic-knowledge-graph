@@ -110,6 +110,9 @@ test('literal facts show RDF datatype and language qualifications', () => {
   const values = box.children.filter(child => child.className === 'fact')
     .flatMap(row => row.children.filter(child => child.tag === 'pre').map(child => child.textContent));
   assert.deepEqual(values.sort(), [nodes[1].term, nodes[2].term].sort());
+  const targets = box.children.filter(child => child.className === 'fact')
+    .map(row => row.children[0].children[0].textContent);
+  assert.deepEqual(targets.sort(), [nodes[1].term, nodes[2].term].sort());
 });
 
 
@@ -133,7 +136,10 @@ test('details count incoming, outgoing, and self-referencing triples once each',
   assert.equal(box.children[0].textContent, 'ex:subject');
   assert.equal(box.children[1].textContent, 'Subject');
   assert.equal(box.children[2].textContent, 'Resource · 3 connected RDF triples');
-  assert.equal(box.children.filter(child => child.className === 'fact').length, 3);
+  const facts = box.children.filter(child => child.className === 'fact');
+  assert.equal(facts.length, 3);
+  assert.deepEqual(facts.map(row => [row.children[0].textContent, row.children[0].children[0].textContent]),
+    [['→ outgoing · ', 'ex:other'], ['→ self · ', 'ex:subject'], ['← incoming · ', 'ex:other']]);
   vm.runInContext('adjacency[0] = [2]; details(0)', context);
   assert.equal(box.children[2].textContent, 'Resource · 1 connected RDF triple');
 });

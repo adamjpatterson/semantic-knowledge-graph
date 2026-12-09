@@ -1,0 +1,28 @@
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+kg:Concept a rdfs:Class ; rdfs:label "Concept" ; rdfs:comment "Meaningful idea, process, or artifact in this repository." .
+kg:Workflow a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Workflow" ; rdfs:comment "Documented activity or executable process." .
+kg:Artifact a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Artifact" ; rdfs:comment "Graph, view, package, or report produced or used by a workflow." .
+kg:Component a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Component" ; rdfs:comment "Implementation element that supports a workflow." .
+kg:Principle a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Principle" ; rdfs:comment "Interpretive or design rule for graph work." .
+kg:Constraint a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Constraint" ; rdfs:comment "Requirement or limit on behavior and evidence." .
+kg:Hypothesis a rdfs:Class ; rdfs:subClassOf kg:Concept ; rdfs:label "Hypothesis" ; rdfs:comment "Open proposition about effects of graph use." .
+kg:uses a rdf:Property ; rdfs:label "uses" ; rdfs:comment "Applies or relies on another concept." .
+kg:provides a rdf:Property ; rdfs:label "provides" ; rdfs:comment "Offers a capability or artifact." .
+kg:produces a rdf:Property ; rdfs:label "produces" ; rdfs:comment "Creates an artifact or report." .
+kg:implementedBy a rdf:Property ; rdfs:label "implemented by" ; rdfs:comment "Names a supporting implementation component." .
+kg:constrainedBy a rdf:Property ; rdfs:label "constrained by" ; rdfs:comment "Points to a requirement or interpretive limit." .
+kg:verifiedBy a rdf:Property ; rdfs:label "verified by" ; rdfs:comment "Identifies a check of software behavior within its limits." .
+kg:explores a rdf:Property ; rdfs:label "explores" ; rdfs:comment "Relates a workflow or hypothesis to an open question." .
+kg:precedes a rdf:Property ; rdfs:label "precedes" ; rdfs:comment "Places one workflow before another." .
+
+kg:uses rdfs:domain kg:Concept .
+kg:provides rdfs:domain kg:Concept .
+kg:produces rdfs:domain kg:Concept .
+kg:implementedBy rdfs:domain kg:Workflow .
+kg:constrainedBy rdfs:domain kg:Concept .
+kg:verifiedBy rdfs:domain kg:Concept .
+kg:explores rdfs:domain kg:Concept .
+kg:precedes rdfs:domain kg:Workflow .

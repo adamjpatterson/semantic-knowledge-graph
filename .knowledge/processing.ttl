@@ -1,0 +1,35 @@
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:GraphIO a kg:Component ; rdfs:label "Local RDF graph IO" ;
+    rdfs:comment "Shared helpers load Turtle locally, preserve lexical literal forms, canonicalize graphs, and measure resource connectivity." ;
+    dct:source <../shared/scripts/graph_io.py> ; kg:provides kg:LocalParsing, kg:ModuleUnion, kg:ResourceConnectivity ;
+    kg:verifiedBy kg:GraphTests .
+kg:LocalParsing a kg:Workflow ; rdfs:label "Parse a supplied local Turtle file" ;
+    rdfs:comment "Uses the resolved file URI as base and does not fetch linked sources or imports." ;
+    dct:source <../shared/scripts/graph_io.py> ; kg:implementedBy kg:GraphIO ; kg:uses kg:LexicalIdentity .
+kg:LexicalIdentity a kg:Principle ; rdfs:label "Preserve literal spellings" ;
+    rdfs:comment "Custom parser handling retains numeric lexical spellings, datatypes, and language tags that RDFLib may otherwise normalize." ;
+    dct:source <../shared/scripts/graph_io.py>, <../dev/tests/test_graph_tools.py> ; kg:uses kg:SharedIdentity .
+kg:ModuleUnion a kg:Workflow ; rdfs:label "Union explicit local modules" ;
+    rdfs:comment "Shared IRIs coalesce across files while blank nodes remain document-local." ;
+    dct:source <../shared/scripts/graph_io.py>, <../dev/tests/test_modular_graphs.py> ;
+    kg:uses kg:LocalParsing, kg:SharedIdentity ; kg:verifiedBy kg:ModularTests .
+kg:ResourceConnectivity a kg:Workflow ; rdfs:label "Find resource components" ;
+    rdfs:comment "Traverse URI and blank-node subject-object links; predicate positions and literals do not connect resources." ;
+    dct:source <../shared/scripts/graph_io.py> ; kg:uses kg:GraphIO .
+kg:Validation a kg:Workflow ; rdfs:label "Structural Turtle validation" ;
+    rdfs:comment "Checks a nonempty local graph and one resource component; optional namespace check looks for definitions in the supplied file only." ;
+    dct:source <../shared/scripts/validate_graph.py>, <../skills/semantic-knowledge-graph-codex/SKILL.md> ;
+    kg:implementedBy kg:Validator ; kg:uses kg:LocalParsing, kg:ResourceConnectivity ;
+    kg:produces kg:ValidationReport ; kg:constrainedBy kg:ValidationLimit ; kg:verifiedBy kg:GraphTests, kg:ModularTests .
+kg:Validator a kg:Component ; rdfs:label "validate_graph.py CLI" ;
+    rdfs:comment "Emits a JSON structural report and success or failure exit status." ;
+    dct:source <../shared/scripts/validate_graph.py> ; kg:uses kg:GraphIO .
+kg:ValidationReport a kg:Artifact ; rdfs:label "JSON validation report" ;
+    rdfs:comment "Records triples, nodes, components, undefined local terms, imports, errors, warnings, and limits." ;
+    dct:source <../shared/scripts/validate_graph.py> ; kg:uses kg:Validation .
+kg:ValidationLimit a kg:Constraint ; rdfs:label "Structure does not certify truth" ;
+    rdfs:comment "The validator does not establish factual accuracy, coverage, execution, or OWL consistency." ;
+    dct:source <../shared/scripts/validate_graph.py> .

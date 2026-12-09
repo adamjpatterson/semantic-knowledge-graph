@@ -1,0 +1,30 @@
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:ReasoningHypothesis a kg:Hypothesis ; rdfs:label "Explicit relationships may aid LLM reasoning" ;
+    rdfs:comment "The effect of graph structure on reasoning remains an open question, separate from task benefit due to extra synthesis." ;
+    dct:source <../docs/working-hypotheses.md>, <../README.md> ;
+    kg:uses kg:EmergentStructure, kg:Provenance ; kg:explores kg:ContextTradeoff, kg:CrossModelUse .
+kg:EmergentStructure a kg:Principle ; rdfs:label "Let graph structure emerge from sources" ;
+    rdfs:comment "Concepts, relationships, and routing roles emerge from the material; describe introduced vocabulary with RDF Schema." ;
+    dct:source <../docs/working-hypotheses.md>, <../skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
+    kg:uses kg:VocabularyDefinitions ; kg:provides kg:Construction .
+kg:VocabularyDefinitions a kg:Principle ; rdfs:label "Describe vocabulary in the graph" ;
+    rdfs:comment "Define introduced classes and properties where used or in a declared shared definition module." ;
+    dct:source <../docs/working-hypotheses.md>, <../shared/references/modular-graphs.md> .
+kg:Provenance a kg:Principle ; rdfs:label "Connect claims to supporting sources" ;
+    rdfs:comment "Link concepts or individual claims to sources; conclusions may combine several sources. Internal nodes can be meaningful without external links." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:SourceLinks .
+kg:SourceLinks a kg:Principle ; rdfs:label "Keep source detail accessible" ;
+    rdfs:comment "Use concise descriptions and links rather than copying full source contents into the graph." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md> .
+kg:ContextTradeoff a kg:Hypothesis ; rdfs:label "Context cost and selective loading" ;
+    rdfs:comment "Catalog-guided loading may reduce initial context cost but hide useful connections; excess structure can distract." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:ModularGraph, kg:GraphLoading .
+kg:CrossModelUse a kg:Hypothesis ; rdfs:label "Graphs may transfer organization between models" ;
+    rdfs:comment "A larger model's graph might help a smaller model, while construction errors could transfer too." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:ReasoningHypothesis .
+kg:PruningAndMerging a kg:Hypothesis ; rdfs:label "Pruning and merging can alter meaning" ;
+    rdfs:comment "Pruning may erase qualifications; merging may require reconciliation of identifiers, properties, and detail." ;
+    dct:source <../docs/working-hypotheses.md> ; kg:uses kg:SharedIdentity, kg:Provenance .

@@ -1,0 +1,44 @@
+# Resource: repository rooted at ./
+# Scope: current skill packages, shared graph tools and references, user guides, research notes, and agent-managed development; excludes generated views, caches, local environments, and test fixtures as domain evidence.
+@prefix cat: <urn:semantic-knowledge-graph:catalog:> .
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+cat:Repository a cat:Catalog ; rdfs:label "Repository knowledge graph" ;
+    rdfs:comment "Select a topic module and its definition dependency; follow source links for implementation detail." ;
+    dct:source <README.md>, <AGENTS.md> ;
+    cat:hasGraph cat:Ideas, cat:Construction, cat:Processing, cat:Delivery, cat:Maintenance, cat:Vocabulary .
+
+cat:Ideas a cat:Graph ; rdfs:label "Reasoning ideas and evidence" ;
+    rdfs:comment "Emergent representation, provenance, and open questions about reasoning with graphs." ;
+    cat:file <.knowledge/ideas.ttl> ; cat:subject kg:ReasoningHypothesis, kg:EmergentStructure ;
+    cat:dependsOn cat:Vocabulary ; cat:relatedTo cat:Construction, cat:Maintenance .
+cat:Construction a cat:Graph ; rdfs:label "Graph construction and loading" ;
+    rdfs:comment "Single and modular graph creation, updates, identity, and context loading across agent clients." ;
+    cat:file <.knowledge/construction.ttl> ; cat:subject kg:Construction, kg:ModularGraph, kg:GraphUpdate ;
+    cat:dependsOn cat:Vocabulary ; cat:relatedTo cat:Ideas, cat:Processing, cat:Delivery .
+cat:Processing a cat:Graph ; rdfs:label "Local RDF processing and validation" ;
+    rdfs:comment "RDF parsing, literal and blank-node identity, module union, and structural validation." ;
+    cat:file <.knowledge/processing.ttl> ; cat:subject kg:GraphIO, kg:Validation ;
+    cat:dependsOn cat:Vocabulary ; cat:relatedTo cat:Construction, cat:Delivery, cat:Maintenance .
+cat:Delivery a cat:Graph ; rdfs:label "Visualization and exported views" ;
+    rdfs:comment "Separate visualization workflow, ttl-explorer, and offline HTML with SVG download." ;
+    cat:file <.knowledge/delivery.ttl> ; cat:subject kg:Visualization, kg:HTMLViewer ;
+    cat:dependsOn cat:Vocabulary ; cat:relatedTo cat:Construction, cat:Processing .
+cat:Maintenance a cat:Graph ; rdfs:label "Packages and development verification" ;
+    rdfs:comment "Three installable agent skills, shared authoritative sources, synchronized copies, and local checks." ;
+    cat:file <.knowledge/maintenance.ttl> ; cat:subject kg:Repository, kg:PackageSync, kg:Verification ;
+    cat:dependsOn cat:Vocabulary ; cat:relatedTo cat:Ideas, cat:Construction, cat:Processing .
+cat:Vocabulary a cat:Graph ; rdfs:label "Shared vocabulary" ;
+    rdfs:comment "Definitions of the classes and properties used by the topic modules." ;
+    cat:file <.knowledge/vocabulary.ttl> ; cat:subject kg:Concept, kg:uses .
+
+cat:Catalog a rdfs:Class ; rdfs:label "Catalog" ; rdfs:comment "Index of separately readable topic graphs." .
+cat:Graph a rdfs:Class ; rdfs:label "Graph entry" ; rdfs:comment "Description and location of a topic graph." .
+cat:hasGraph a rdf:Property ; rdfs:label "has graph" ; rdfs:comment "Lists a graph in the catalog." ; rdfs:domain cat:Catalog ; rdfs:range cat:Graph .
+cat:file a rdf:Property ; rdfs:label "file" ; rdfs:comment "Relative Turtle file path resolved from this catalog." ; rdfs:domain cat:Graph .
+cat:subject a rdf:Property ; rdfs:label "subject" ; rdfs:comment "Principal concept covered by a module." ; rdfs:domain cat:Graph .
+cat:dependsOn a rdf:Property ; rdfs:label "definition dependency" ; rdfs:comment "Module whose definitions are needed to interpret this module." ; rdfs:domain cat:Graph ; rdfs:range cat:Graph .
+cat:relatedTo a rdf:Property ; rdfs:label "related graph" ; rdfs:comment "Optional module useful for a cross-topic question." ; rdfs:domain cat:Graph ; rdfs:range cat:Graph .

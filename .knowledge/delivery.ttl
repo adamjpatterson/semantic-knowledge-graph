@@ -1,0 +1,24 @@
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:Visualization a kg:Workflow ; rdfs:label "Separate graph visualization task" ;
+    rdfs:comment "After graph creation and validation, a requested export produces an offline HTML viewer." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../shared/references/visualization-tools.md> ;
+    kg:uses kg:ModularGraph, kg:ModuleUnion ; kg:implementedBy kg:Exporter ; kg:produces kg:HTMLViewer .
+kg:Exporter a kg:Component ; rdfs:label "export_graph.py wrapper" ;
+    rdfs:comment "Passes input, module directory, output directory, stem, and replacement options to ttl-explorer." ;
+    dct:source <../shared/scripts/export_graph.py>, <../shared/requirements.txt> ;
+    kg:uses kg:TtlExplorer ; kg:constrainedBy kg:OutputProtection ; kg:verifiedBy kg:CLITests .
+kg:TtlExplorer a kg:Component ; rdfs:label "ttl-explorer dependency" ;
+    rdfs:comment "Runtime package that creates the interactive offline HTML graph view." ;
+    dct:source <../shared/requirements.txt>, <../shared/references/visualization-tools.md> ; kg:produces kg:HTMLViewer .
+kg:HTMLViewer a kg:Artifact ; rdfs:label "Offline interactive HTML graph" ;
+    rdfs:comment "Supports search, RDF fact inspection, navigation, and SVG download of the current view." ;
+    dct:source <../shared/references/visualization-tools.md> ; kg:uses kg:SVGDownload .
+kg:SVGDownload a kg:Workflow ; rdfs:label "Export current view as SVG" ;
+    rdfs:comment "Browser viewer action saves the current graph view as SVG." ;
+    dct:source <../shared/references/visualization-tools.md> ; kg:uses kg:HTMLViewer .
+kg:OutputProtection a kg:Constraint ; rdfs:label "Require explicit output replacement" ;
+    rdfs:comment "The wrapper passes --force only when requested by its caller." ;
+    dct:source <../shared/scripts/export_graph.py>, <../shared/references/visualization-tools.md> .

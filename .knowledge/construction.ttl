@@ -1,0 +1,38 @@
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:Construction a kg:Workflow ; rdfs:label "Construct a connected source-grounded graph" ;
+    rdfs:comment "Model key meanings and relationships in Turtle, distinguish inferred links, and retain source access." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md> ;
+    kg:uses kg:EmergentStructure, kg:Provenance, kg:GraphHeaders ; kg:provides kg:SingleGraph, kg:ModularGraph ;
+    kg:precedes kg:Validation ; kg:constrainedBy kg:DestinationProtection .
+kg:SingleGraph a kg:Artifact ; rdfs:label "Single connected Turtle graph" ;
+    rdfs:comment "Default construction output is KNOWLEDGE.ttl unless another path is chosen." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md> ; kg:uses kg:VocabularyDefinitions .
+kg:ModularGraph a kg:Artifact ; rdfs:label "Catalog and topic modules" ;
+    rdfs:comment "A catalog describes linked topic modules, their subjects, required definition dependencies, and optional related graphs." ;
+    dct:source <../shared/references/modular-graphs.md> ;
+    kg:uses kg:SharedIdentity, kg:VocabularyDefinitions ; kg:precedes kg:Validation .
+kg:SharedIdentity a kg:Principle ; rdfs:label "Stable cross-module identifiers" ;
+    rdfs:comment "Use shared IRIs across files; blank nodes remain local to their source files." ;
+    dct:source <../shared/references/modular-graphs.md>, <../shared/scripts/graph_io.py> ; kg:uses kg:ModularGraph .
+kg:GraphHeaders a kg:Principle ; rdfs:label "Resource and scope comments" ;
+    rdfs:comment "Top-level Turtle comments record the resource and selection rules; modular catalogs carry these headers." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md> ; kg:uses kg:GraphUpdate .
+kg:DestinationProtection a kg:Constraint ; rdfs:label "Respect existing destinations" ;
+    rdfs:comment "Ask for a choice before replacing an existing graph destination unless the user already specified one; keep graph data outside instruction files." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/references/construction-template.md> .
+kg:GraphUpdate a kg:Workflow ; rdfs:label "User-authorized graph revision" ;
+    rdfs:comment "Review resource scope, additions, removals, stable IDs, and affected modules after a user requests or approves an update." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../shared/references/update-graph.md>, <../dev/maintenance.md> ;
+    kg:uses kg:GraphHeaders, kg:SharedIdentity ; kg:precedes kg:Validation ; kg:constrainedBy kg:UpdateAuthorization .
+kg:UpdateAuthorization a kg:Constraint ; rdfs:label "Graph updates require user authorization" ;
+    rdfs:comment "Repository edits alone do not trigger an automatic graph refresh." ;
+    dct:source <../dev/maintenance.md> .
+kg:GraphLoading a kg:Workflow ; rdfs:label "Select graph context for agent work" ;
+    rdfs:comment "Read a catalog, relevant modules, and declared definition dependencies; use linked sources for current detail." ;
+    dct:source <../AGENTS.md>, <../shared/references/modular-graphs.md> ; kg:uses kg:ModularGraph, kg:SourceLinks .
+kg:ClientLoading a kg:Workflow ; rdfs:label "Agent-specific graph context loading" ;
+    rdfs:comment "Codex, Claude Code, and OpenCode guides describe explicit reads and applicable instruction-file behavior." ;
+    dct:source <../docs/codex.md>, <../docs/claude-code.md>, <../docs/opencode.md> ; kg:uses kg:GraphLoading, kg:AgentPackages .

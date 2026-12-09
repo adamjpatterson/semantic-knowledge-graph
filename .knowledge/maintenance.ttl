@@ -1,0 +1,39 @@
+@prefix kg: <urn:semantic-knowledge-graph:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+kg:Repository a kg:Concept ; rdfs:label "Semantic Knowledge Graph repository" ;
+    rdfs:comment "Distributes graph skills for three agent clients, with shared tools and agent-managed development." ;
+    dct:source <../README.md>, <../AGENTS.md> ; kg:provides kg:AgentPackages ;
+    kg:uses kg:PackageSync, kg:Verification ; kg:explores kg:ReasoningHypothesis .
+kg:AgentPackages a kg:Artifact ; rdfs:label "Codex, Claude Code, and OpenCode skill packages" ;
+    rdfs:comment "Three installable packages expose aligned graph construction, update, validation, and visualization workflows with client-specific entry points." ;
+    dct:source <../skills/semantic-knowledge-graph-codex/SKILL.md>, <../skills/semantic-knowledge-graph-claude-code/SKILL.md>, <../skills/semantic-knowledge-graph-opencode/SKILL.md> ;
+    kg:provides kg:Construction, kg:GraphUpdate, kg:Validation, kg:Visualization ; kg:uses kg:SharedSources, kg:ClientLoading .
+kg:SharedSources a kg:Artifact ; rdfs:label "Authoritative shared references and tools" ;
+    rdfs:comment "Shared scripts, requirements, and references are authoritative for synchronized package copies." ;
+    dct:source <../dev/maintenance.md>, <../shared/scripts/graph_io.py>, <../shared/references/modular-graphs.md> ; kg:uses kg:PackageSync .
+kg:PackageSync a kg:Workflow ; rdfs:label "Synchronize package copies" ;
+    rdfs:comment "dev/build.py copies managed shared files into each package; --check reports differences without writing." ;
+    dct:source <../dev/build.py>, <../dev/maintenance.md> ;
+    kg:uses kg:SharedSources ; kg:produces kg:AgentPackages ; kg:verifiedBy kg:SyncTests .
+kg:DevelopmentEnvironment a kg:Constraint ; rdfs:label "Use dev/.venv for development" ;
+    rdfs:comment "Keep Python dependencies and tests in the ignored development virtual environment; Python 3.10+ is required." ;
+    dct:source <../dev/maintenance.md>, <../dev/requirements.txt> .
+kg:Verification a kg:Workflow ; rdfs:label "Local software verification" ;
+    rdfs:comment "Run build synchronization check and relevant Python unit tests; software tests do not demonstrate reasoning benefits." ;
+    dct:source <../dev/maintenance.md>, <../dev/tests/README.md> ;
+    kg:uses kg:GraphTests, kg:ModularTests, kg:CLITests, kg:SyncTests ;
+    kg:constrainedBy kg:DevelopmentEnvironment, kg:ValidationLimit .
+kg:GraphTests a kg:Workflow ; rdfs:label "Graph tool regressions" ;
+    rdfs:comment "Test RDF loading, identity, validation, and exported graph behavior." ;
+    dct:source <../dev/tests/test_graph_tools.py> ; kg:uses kg:GraphIO, kg:Validator .
+kg:ModularTests a kg:Workflow ; rdfs:label "Modular graph regressions" ;
+    rdfs:comment "Test catalog links, local module loading, identity, and combined exports with fixtures." ;
+    dct:source <../dev/tests/test_modular_graphs.py> ; kg:uses kg:ModularGraph, kg:ModuleUnion .
+kg:CLITests a kg:Workflow ; rdfs:label "Public CLI checks" ;
+    rdfs:comment "Test validator and exporter commands, paths, exits, and output behavior." ;
+    dct:source <../dev/tests/test_cli.py> ; kg:uses kg:Validator, kg:Exporter .
+kg:SyncTests a kg:Workflow ; rdfs:label "Package synchronization checks" ;
+    rdfs:comment "Test build planning and package contracts against authoritative files." ;
+    dct:source <../dev/tests/test_sync_packages.py>, <../dev/tests/test_packages.py> ; kg:uses kg:PackageSync .

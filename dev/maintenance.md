@@ -15,7 +15,7 @@ in `dev/`; report transient progress in the handoff.
 
 ## Environment
 
-Use Python 3.10+ and Node.js 22+. Respect a user-selected compatible Python interpreter.
+Use Python 3.10+. Respect a user-selected compatible Python interpreter.
 Keep development dependencies in ignored `dev/.venv`, not the user's active environment.
 If absent, create it with the selected interpreter (`python` below is illustrative):
 
@@ -28,15 +28,15 @@ Invoke that interpreter directly; activation is unnecessary. On Windows, use
 `dev/.venv/Scripts/python.exe`. Recreate environments per machine; do not copy them.
 Read environment packages only when diagnosing dependencies, not as project sources.
 
-`dev/requirements.txt` includes runtime RDFLib and development PyYAML. Reinstall
-requirements when they change or the environment is incompatible. Node tests use
-built-in modules; no npm dependencies are needed.
+`dev/requirements.txt` includes runtime RDFLib and ttl-explorer, plus development
+PyYAML. Reinstall requirements when they change or the environment is incompatible.
+The ttl-explorer dependency provides and tests the browser viewer.
 
 ## Authoritative sources
 
 | Content | Edit here |
 | --- | --- |
-| Shared graph tools, viewer, requirements, and shared references | `shared/` |
+| Shared graph tools, exporter, requirements, and shared references | `shared/` |
 | Package license | Root `LICENSE` |
 | Agent entry points, construction templates, invocation metadata | Each package under `skills/` |
 | Development tooling and tests | `dev/` |
@@ -59,15 +59,14 @@ Commit authoritative sources and synchronized copies together.
 
 ## Verification
 
-Run relevant checks while working. Before pushing, run all three:
+Run relevant checks while working. Before pushing, run both:
 
 ```bash
 dev/.venv/bin/python dev/build.py --check
 dev/.venv/bin/python -m unittest discover -s dev/tests -v
-node --test dev/tests/test_viewer.cjs
 ```
 
-Check every result. Python discovery includes all client suites but not JavaScript.
+Check every result. Python discovery includes all client suites.
 [Tests](tests/README.md) maps behaviors to suites and describes their limits. There
 is no CI or automated browser test. Report checks actually performed and failures
 or unavailable checks; distinguish structural tests from live client/browser testing.

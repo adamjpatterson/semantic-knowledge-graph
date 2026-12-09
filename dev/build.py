@@ -49,7 +49,7 @@ def plan(root):
     managed = {}
     for name in MANAGED_DIRECTORIES:
         directory = root / 'shared' / name
-        if not directory.is_dir():
+        if not directory.is_dir() and name != 'assets':
             raise ValueError(f'Missing shared directory: {directory}')
         managed[name] = directory_files(directory)
         sources.update({Path(name) / file: directory / file for file in managed[name]})

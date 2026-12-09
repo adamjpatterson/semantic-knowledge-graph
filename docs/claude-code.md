@@ -188,39 +188,23 @@ descriptions and dependencies when affected.
 
 ### Visualize the graph
 
-In a separate task, the agent reads the saved graph and exports the requested views. You
-can then open them in a compatible viewer.
+In a separate task, the agent reads the saved graph and generates an offline HTML viewer. You
+can then open it in a browser.
 
-The same prompt works for modular graphs: supply the catalog path, and the agent
-reads it, gathers the referenced modules, and combines their contents into one
-visualization. Shared concept identifiers appear as the same node. The catalog
-guides assembly; its metadata is not included in that combined view. You can
-explicitly request a catalog-only view or name an individual module instead.
-
-Use an existing Turtle graph as the input:
+The same prompt works for modular graphs: supply the catalog path and its
+module directory. The viewer combines the catalog and every direct-child `.ttl`
+file. To view only the catalog or a selected module, omit the module directory.
 
 ```text
-/semantic-knowledge-graph-claude-code Visualize [graph path] as [formats]. Save the views to [output directory].
+/semantic-knowledge-graph-claude-code to visualize [graph path] as an offline HTML viewer. Save it to [output directory].
 ```
-
-#### Anatomy of the visualization prompt
-
-| Part | Example | Purpose |
-| ---------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Skill invocation | `/semantic-knowledge-graph-claude-code` | Selects the skill; invocation syntax may vary by agent |
-| Graph path | `[graph path]` | Identifies the existing Turtle graph, such as `KNOWLEDGE.ttl` |
-| Formats | `[formats]` | Chooses HTML, SVG, Mermaid, Markdown, or a combination |
-| Output directory | `[output directory]` | Optionally chooses where to save the generated views; defaults to `visualizations/` |
 
 For example:
 
-> /semantic-knowledge-graph-claude-code Visualize KNOWLEDGE.ttl as HTML and SVG. Save the views to visualizations/.
+> /semantic-knowledge-graph-claude-code to visualize KNOWLEDGE.ttl with modules in .knowledge. Save the view to visualizations/.
 
-Open the generated HTML file to explore the graph offline. Its **Help** section
-explains the views, search, navigation, and SVG download.
-
-Alternatively, use an SVG-capable viewer for the static diagram or a Mermaid-capable
-viewer for Mermaid exports. Large graphs may be too dense for a useful static image.
+Open the generated HTML file to explore it offline. Its **Help** section explains
+search, navigation, RDF facts, and SVG download for the current view.
 
 ## Configuration and troubleshooting
 

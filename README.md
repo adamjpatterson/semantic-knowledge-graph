@@ -2,7 +2,7 @@
 
 Agent skills for building a **connected, emergent semantic knowledge graph** in
 [RDF](https://www.w3.org/RDF/) serialized as [Turtle](https://www.w3.org/TR/turtle/),
-with optional offline HTML, SVG, Mermaid, and Markdown views.
+with an optional offline HTML viewer and SVG download.
 
 ## Introduction
 
@@ -11,7 +11,7 @@ organization emerge from specified resources. The graph makes concepts and
 relationships explicit and links to supporting files or URLs instead of embedding
 their full contents. It can be read into context manually or loaded through an
 agent’s instruction-file mechanism. Packaged Python tools validate its structure and
-optionally export visualizations of the graph.
+optionally generate an offline HTML visualization.
 
 The motivation for this skill is to explore how making relationships explicit as a
 graph in context influences a large language model’s reasoning about a corpus of
@@ -27,7 +27,7 @@ development of this skill.
 
 All packages follow the [Agent Skills
 specification](https://agentskills.io/specification) and share identical validation and
-export scripts, viewer, and runtime requirements.
+export scripts and runtime requirements.
 
 ### What's included
 
@@ -42,8 +42,7 @@ Each skill package contains these components:
 | `references/visualization-template.md` | Prompt template for a separate visualization task |
 | `references/visualization-tools.md` | Guidance for running the Python tools |
 | `scripts/` | Python tools for reading, validating, and exporting Turtle graphs |
-| `assets/viewer.html` | Offline interactive HTML viewer used by the exporter |
-| `requirements.txt` | Python runtime dependencies |
+| `requirements.txt` | RDFLib and ttl-explorer runtime dependencies |
 | `LICENSE` | License for the skill package |
 
 ## Development

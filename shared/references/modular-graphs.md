@@ -53,12 +53,10 @@ Read the catalog first. Select modules relevant to the task and read their decla
 dependencies as needed. Follow source links for supporting detail.
 
 Visualization remains a separate task with the usual visualization prompt. When
-the supplied path is a catalog, read it and gather all module file paths it describes,
-resolving them relative to the catalog. Pass the modules to the exporter with
-`--modules` to produce one combined view of their contents. Shared concept IRIs
-become one node; the catalog's own metadata is not part of that combined graph.
-The exporter takes explicit files rather than inferring catalog vocabulary or
-following source links.
+the supplied path is a catalog, pass the directory containing its module files with
+`--module-dir`. The viewer combines the catalog with every direct-child `.ttl` file
+in that directory. Shared concept IRIs become one node; the catalog metadata is
+included. The exporter does not follow catalog links or source URLs.
 
-For a catalog-only view, omit `--modules`. For an individual module, export that
+For a catalog-only view, omit `--module-dir`. For an individual module, export that
 file directly. Follow the visualization tool reference for the command syntax.

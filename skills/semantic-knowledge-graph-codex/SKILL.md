@@ -1,11 +1,11 @@
 ---
 name: semantic-knowledge-graph-codex
-description: Build source-grounded, connected semantic knowledge graphs in single or modular form from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to offline HTML, SVG, Mermaid, and Markdown. Use when asked to construct, update, or visualize a semantic knowledge graph.
+description: Build source-grounded, connected semantic knowledge graphs in single or modular form from books, directories, documentation, or other supplied resources in Turtle, and validate or export RDF graphs to an offline HTML viewer with SVG download. Use when asked to construct, update, or visualize a semantic knowledge graph.
 license: MIT
 compatibility: Python 3.10+ and RDFLib are required for validation and visualization.
 metadata:
   author: Adam Patterson
-  version: "0.9.1"
+  version: "0.10.0"
 ---
 
 # Semantic Knowledge Graph
@@ -33,7 +33,7 @@ Run structural validation after construction or updates to check Turtle syntax a
 connectivity, and address any reported errors before delivery.
 
 Use an available Python 3.10+ environment, respecting the user’s chosen
-environment. Check that RDFLib satisfies the installed skill’s `requirements.txt`;
+environment. Check that the dependencies satisfy the installed skill’s `requirements.txt`;
 install from that file if missing or incompatible. Replace
 `<skill-dir>` with the installed skill directory and use the chosen graph path:
 
@@ -51,11 +51,11 @@ Use `--namespace` to check local definitions when needed; see
 
 Visualization is a separate task after graph creation and validation. Use
 [the visualization prompt](references/visualization-template.md) with the user's
-graph path, formats, and output directory. Follow
+graph path and output directory. Follow
 [the tool documentation](references/visualization-tools.md) to generate the views.
 
-If the input is a modular catalog, follow [the modular instructions](references/modular-graphs.md)
-to gather its module paths and export their contents as one combined view. Honor
-requests for a catalog-only or individual-module view.
+If the input is a modular catalog, pass its module directory with `--module-dir`
+to combine the catalog and direct-child Turtle files. Honor requests for a
+catalog-only or individual-module view.
 
 Link the graph or generated views and report validation results.
